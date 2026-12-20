@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>GibPlay Studios: thoughtful games, distinctive worlds</title>
-<meta name="description" content="GibPlay Studios is an independent game studio making games for iPhone and iPad. Our first released game, Bitz, is now on the App Store.">
+<meta name="description" content="GibPlay Studios is an independent game studio designing and building original games for iPhone, iPad and Android.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GibPlay Studios">
 <meta property="og:title" content="GibPlay Studios: thoughtful games, distinctive worlds">
-<meta property="og:description" content="GibPlay Studios is an independent game studio making games for iPhone and iPad. Our first released game, Bitz, is now on the App Store.">
+<meta property="og:description" content="GibPlay Studios is an independent game studio designing and building original games for iPhone, iPad and Android.">
 <meta property="og:url" content="https://gibplay.com/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://gibplay.com/assets/bitz/art/og-bitz.png">
@@ -28,9 +28,10 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" type="image/png" sizes="160x160" href="/assets/img/gibplay-logo-160.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/studio.css?v=s4">
+<link rel="stylesheet" href="/assets/css/studio.css?v=s18">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "GibPlay Studios", "url": "https://gibplay.com/", "logo": "https://gibplay.com/assets/img/gibplay-logo-512.png", "email": "info@gibplay.com"}</script>
-<script src="/assets/js/header.js?v=10"></script>
+<script src="/assets/js/header.js?v=12"></script>
+<script src="/assets/js/hero.js?v=12" defer></script>
 </head>
 <body class="theme-studio page-home">
 <!--email_off-->
@@ -67,15 +68,18 @@
     <div>
       <p class="kicker reveal"><span class="mark" aria-hidden="true"></span>GibPlay Studios · Independent game studio</p>
       <h1 id="studio-heading" class="reveal reveal-2">Thoughtful games, <span class="accent">distinctive worlds.</span></h1>
-      <p class="lede reveal reveal-3">We make games for iPhone and iPad, each with a world and a look of its own. Our first released game is Bitz, a tiny pixel cat who moves into your phone.</p>
+      <p class="lede reveal reveal-3">We design and build original games for phones and tablets, each with its own world and its own way to play.</p>
       <div class="actions reveal reveal-4">
         <a class="btn btn-primary" href="/Bitz/">Meet Bitz <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn" href="#games">See our games</a>
       </div>
-      <p class="hero-status reveal reveal-4"><span class="dot" aria-hidden="true"></span><span><strong>Bitz</strong> <span class="sep" aria-hidden="true">·</span> <a href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606">Available on the App Store</a></span></p>
+      <p class="hero-status reveal reveal-4"><span class="dot" aria-hidden="true"></span><span><strong>Bitz</strong> <span class="sep" aria-hidden="true">·</span> <a href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606">Available on the App Store</a> <span class="sep" aria-hidden="true">·</span> Coming soon to Google Play</span></p>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-  <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+    <div class="hero-carousel" data-hero role="group" aria-roledescription="carousel" aria-label="Our games">
+  <div class="hero-slides">
+    <a class="hero-slide is-active" href="/Bitz/" aria-label="Bitz: Out now">
+      <div class="hero-visual">
+        <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="g-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7ba5"/><stop offset="1" stop-color="#f2867f"/></linearGradient>
       <linearGradient id="g-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a57a"/><stop offset="1" stop-color="#f7c46a"/></linearGradient>
@@ -88,11 +92,37 @@
     <circle class="shape s-dot" cx="232" cy="414" r="12" fill="#ef7ba5"/>
     <circle class="shape s-ring" cx="214" cy="26" r="16" fill="none" stroke="#f2867f" stroke-width="6"/>
   </svg>
-  <div class="shot shot-back"><img class="pixel" src="/assets/bitz/art/theme-lanternNight.png" width="160" height="112" alt=""></div>
-  <div class="shot shot-front"><img class="pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt=""></div>
-  <div class="hero-chip"><img class="pixel" src="/assets/bitz/art/icon-192.png" width="48" height="48" alt=""><span><strong>Bitz</strong><small>Our first released game</small></span></div>
-  <img class="sprite sprite-heart pixel" src="/assets/bitz/art/heart.png" width="5" height="5" alt="">
-  <img class="sprite sprite-petal pixel" src="/assets/bitz/art/souvenir-cherryPetal.png" width="16" height="16" alt="">
+        <div class="shot shot-back"><img class="pixel" src="/assets/bitz/art/theme-lanternNight.png" width="160" height="112" alt=""></div>
+        <div class="shot shot-front"><img class="pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt=""></div>
+        <div class="hero-chip"><img class="pixel" src="/assets/bitz/art/icon-192.png" width="48" height="48" alt=""><span><strong>Bitz</strong><small>Out now</small></span></div>
+        <img class="sprite sprite-heart pixel" src="/assets/bitz/art/heart.png" width="5" height="5" alt="">
+        <img class="sprite sprite-petal pixel" src="/assets/bitz/art/souvenir-cherryPetal.png" width="16" height="16" alt="">
+      </div>
+    </a>
+    <a class="hero-slide" href="/PlanetTheory/" aria-label="Planet Theory: Coming soon">
+      <div class="hero-visual">
+        <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="p-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7ba5"/><stop offset="1" stop-color="#f2867f"/></linearGradient>
+      <linearGradient id="p-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a57a"/><stop offset="1" stop-color="#f7c46a"/></linearGradient>
+      <pattern id="p-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#2a2523" opacity=".14"/></pattern>
+    </defs>
+    <rect class="shape s-dots" x="20" y="286" width="126" height="108" fill="url(#p-dots)"/>
+    <g class="shape s-play"><path d="M300 52 L300 268 L486 160 Z" fill="url(#p-play)" stroke="url(#p-play)" stroke-width="44" stroke-linejoin="round"/></g>
+    <circle class="shape s-sun" cx="92" cy="96" r="62" fill="url(#p-sun)" opacity=".9"/>
+    <rect class="shape s-square" x="440" y="352" width="40" height="40" rx="10" fill="#f7c46a" transform="rotate(14 460 372)"/>
+    <circle class="shape s-dot" cx="232" cy="414" r="12" fill="#ef7ba5"/>
+    <circle class="shape s-ring" cx="214" cy="26" r="16" fill="none" stroke="#f2867f" stroke-width="6"/>
+  </svg>
+        <div class="shot shot-planet"><div class="game-art soon-art"><div class="orbit"><img src="/assets/planet-theory/planet-theory.jpg" alt="A small green planet with lakes, two trees, a house and a golden ring with a satellite." width="900" height="900"><span class="sat sat-back" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span><span class="sat sat-front" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span></div></div></div>
+        <div class="hero-chip"><img src="/assets/planet-theory/planet-theory.jpg" width="48" height="48" alt=""><span><strong>Planet Theory</strong><small>Coming soon</small></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="hero-dots" hidden>
+    <button type="button" aria-label="Show Bitz" aria-current="true"></button>
+    <button type="button" aria-label="Show Planet Theory"></button>
+  </div>
 </div>
   </div>
 </section>
@@ -102,9 +132,8 @@
     <div class="section-head">
       <div>
         <p class="label">Games</p>
-        <h2 id="games-heading">Our first released game</h2>
+        <h2 id="games-heading">Our games</h2>
       </div>
-      <p>Every game we make gets its own world and its own look. This is where you'll find them.</p>
     </div>
 
     <article class="game-card" aria-labelledby="bitz-card-title">
@@ -122,14 +151,14 @@
           <img class="pixel" src="/assets/bitz/art/icon-192.png" width="56" height="56" alt="">
           <h3 id="bitz-card-title">Bitz</h3>
         </div>
-        <p>A cozy pixel cat for iPhone, iPad and your Home Screen. Care for Bitz, play little games, decorate five rooms and watch your cat grow up through the seasons. No ads, no accounts, no tracking.</p>
+        <p>A pixel cat who lives on your iPhone or iPad. Feed Bitz, play little games, decorate five rooms and watch the cat grow up through the seasons.</p>
         <ul class="game-features" aria-label="Highlights">
-          <li>Care and play</li>
+          <li>Feed and play</li>
           <li>Five rooms to decorate</li>
           <li>Seasons</li>
           <li>Home Screen widgets</li>
         </ul>
-        <a class="store-badge" href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606"><img src="/assets/img/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40"></a><p class="game-status-note">Free to download, with optional in-app purchases. For iPhone and iPad with iOS or iPadOS 17 or later.</p>
+        <a class="store-badge" href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606"><img src="/assets/img/app-store-badge-en.svg" alt="Download on the App Store" width="120" height="40"></a><p class="game-status-note">Free to download, with optional in-app purchases. For iPhone and iPad with iOS or iPadOS 17 or later. Coming soon to Google Play.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/Bitz/">Explore Bitz <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="/Bitz/#demo">Try the interactive preview</a>
@@ -137,11 +166,19 @@
       </div>
     </article>
 
-    <div class="more">
-      <svg class="more-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M12 9 L12 35 L34 22 Z" fill="none" stroke="#f2867f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4"/><circle cx="34" cy="34" r="7" fill="#f7c46a"/><path d="M34 30.5 V37.5 M30.5 34 H37.5" stroke="#221e1d" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <h3>More games to come</h3>
-      <p>Bitz is our first released game, and we hope it's the first of many. We'll share new games here when they're ready to show.</p>
-    </div>
+    <article class="game-card game-card-soon" aria-labelledby="pt-card-title">
+      <div class="game-art soon-art"><div class="orbit"><img src="/assets/planet-theory/planet-theory.jpg" alt="A small green planet with lakes, two trees, a house and a golden ring with a satellite." width="900" height="900"><span class="sat sat-back" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span><span class="sat sat-front" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span></div></div>
+      <div class="game-body">
+        <span class="game-tag game-tag-soon">Coming soon</span>
+        <div class="game-title">
+          <h3 id="pt-card-title"><a href="/PlanetTheory/">Planet Theory</a></h3>
+        </div>
+        <p class="game-catch">Ten choices. One world.</p>
+        <p>A little planet is waiting for you.</p>
+        <p class="game-status-note">Coming soon to the App Store and Google Play.</p>
+        <div class="actions"><a class="btn" href="/PlanetTheory/">View Planet Theory <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -149,13 +186,14 @@
   <div class="wrap about-grid">
     <div>
       <p class="label">About</p>
-      <h2 id="about-heading">A small studio that takes its time.</h2>
-      <p class="intro">GibPlay Studios makes games for Apple devices, built with care and meant to be returned to, whether for a minute or a whole evening.</p>
+      <h2 id="about-heading">About GibPlay Studios</h2>
+      <p class="intro">GibPlay Studios is an independent game studio. We design, develop and publish our own games for mobile devices.</p>
+      <p>Each project starts from its own concept, with visuals and gameplay chosen to suit it. Our aim is to release games that are easy to learn, carefully finished and enjoyable to return to.</p>
     </div>
     <ul class="principles">
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M10 7 L10 29 L29 18 Z" fill="#ef7ba5" stroke="#ef7ba5" stroke-width="6" stroke-linejoin="round"/></svg><strong>Original pixel art</strong><span>Everything you see in Bitz, from the cat to the seasons outside the window, is original pixel art drawn in code by the game itself.</span></li>
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="14" fill="#f6a57a"/></svg><strong>Respect for players</strong><span>Bitz has no ads, no accounts and no tracking. Your cat lives on your device.</span></li>
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect x="6" y="6" width="24" height="24" rx="7" fill="#f7c46a" transform="rotate(12 18 18)"/></svg><strong>Built for iPhone and iPad</strong><span>Games that feel at home on Apple devices, from the Home Screen to the bedside.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M10 7 L10 29 L29 18 Z" fill="#ef7ba5" stroke="#ef7ba5" stroke-width="6" stroke-linejoin="round"/></svg><strong>Original games</strong><span>Our titles are our own, from the first idea through to release.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect x="6" y="6" width="24" height="24" rx="7" fill="#f7c46a" transform="rotate(12 18 18)"/></svg><strong>Platforms</strong><span>iPhone and iPad, with Android to follow.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M18 4 L32 18 L18 32 L4 18 Z" fill="#f2867f" stroke="#f2867f" stroke-width="4" stroke-linejoin="round"/></svg><strong>Contact</strong><span>For questions, feedback or business enquiries: info@gibplay.com.</span></li>
     </ul>
   </div>
 </section>
@@ -167,7 +205,6 @@
         <p class="label">Contact</p>
         <h2 id="contact-heading">Get in touch</h2>
       </div>
-      <p>Please don't send passwords or payment details by email.</p>
     </div>
     <div class="contact-grid">
       <a class="contact-card" href="mailto:info@gibplay.com"><strong>Email the studio</strong><span>Questions, feedback or anything else.</span><br><span class="value">info@gibplay.com</span></a>
@@ -183,15 +220,17 @@
         <img src="/assets/img/gibplay-logo-160.png" alt="" width="40" height="40">
         <span class="brand-name">GibPlay <span>Studios</span></span>
       </a>
-      <p>An independent game studio making games for iPhone and iPad.</p>
+      <p>An independent game studio making games for iPhone, iPad and Android.</p>
     </div>
     <div>
-      <h2 class="footer-title">Bitz</h2>
+      <h2 class="footer-title">Games</h2>
       <ul class="footer-links">
         <li><a href="/Bitz/">Bitz, the pixel cat</a></li>
-        <li><a href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606">Download on the App Store</a></li>
-        <li><a href="/Bitz/support/">Support</a></li>
-        <li><a href="/Bitz/privacy/">Privacy policy</a></li>
+        <li><a href="/PlanetTheory/">Planet Theory</a></li>
+        <li><a href="https://apps.apple.com/us/app/bitz-pixel-cat/id6824056606">Bitz on the App Store</a></li>
+        <li>Bitz on Google Play: coming soon</li>
+        <li><a href="/Bitz/support/">Bitz support</a></li>
+        <li><a href="/Bitz/privacy/">Bitz privacy policy</a></li>
       </ul>
     </div>
     <div>
@@ -210,7 +249,7 @@
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 GibPlay Studios. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. iPadOS is a trademark of Apple Inc. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license.</p>
+    <p>© 2026 GibPlay Studios. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. iPadOS is a trademark of Apple Inc. IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. Google Play and Android are trademarks of Google LLC.</p>
   </div>
 </footer>
 <!--/email_off-->

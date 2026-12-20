@@ -21,6 +21,16 @@
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/Bitz/tr/"/>
   </url>
   <url>
+    <loc>https://gibplay.com/PlanetTheory/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/PlanetTheory/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+  </url>
+  <url>
     <loc>https://gibplay.com/Bitz/support/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/support/"/>
   </url>

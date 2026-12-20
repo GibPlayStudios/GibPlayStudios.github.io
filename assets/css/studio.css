@@ -21,6 +21,7 @@
   --shadow-sm: 0 1px 2px rgba(34, 30, 29, 0.06), 0 4px 14px -6px rgba(34, 30, 29, 0.12);
   --shadow-lg: 0 2px 4px rgba(34, 30, 29, 0.05), 0 24px 56px -28px rgba(34, 30, 29, 0.35);
   --radius: 16px;
+  --gap: clamp(28px, 2.8vw, 36px); /* the same space above and below every section divider */
   --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -138,7 +139,7 @@ p { margin: 0 0 1em; }
 .btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(3px); }
 
 /* Hero */
-.hero { position: relative; overflow: clip; padding: clamp(28px, 5vw, 72px) 0 clamp(48px, 7vw, 96px); isolation: isolate; }
+.hero { position: relative; overflow: clip; padding: clamp(20px, 3vw, 44px) 0 var(--gap); isolation: isolate; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
@@ -192,9 +193,9 @@ p { margin: 0 0 1em; }
 }
 
 /* Sections */
-.section { padding: clamp(64px, 9vw, 112px) 0; }
+.section { padding: calc(var(--gap) - 9px) 0 var(--gap); } /* the label line adds 9px of its own on top */
 .section-warm { background: var(--bg-warm); border-block: 1px solid var(--line); }
-.section-head { display: grid; gap: 14px; margin-bottom: 40px; }
+.section-head { display: grid; gap: 14px; margin-bottom: 20px; }
 @media (min-width: 900px) { .section-head { grid-template-columns: 1fr 1fr; align-items: end; gap: 56px; } }
 .label { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--link); }
 .label::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: var(--gradient); }
@@ -233,18 +234,23 @@ p { margin: 0 0 1em; }
 .game-body .btn-primary:hover { background: #2a1a21; border-color: #2a1a21; color: #fff8ee; }
 .game-body :focus-visible { outline-color: #3d2630; }
 
-.more {
-  display: grid; gap: 14px; align-items: center; margin-top: 24px; padding: 24px 28px;
-  border-radius: var(--radius); border: 1px dashed #dccfc5; background: rgba(255, 255, 255, 0.6);
-}
-@media (min-width: 760px) { .more { grid-template-columns: auto auto 1fr; gap: 22px; } }
-.more-icon { width: 44px; height: 44px; }
-.more h3 { margin: 0; font-size: 1.15rem; white-space: nowrap; }
-.more p { margin: 0; color: var(--muted); }
+/* Planet Theory: upcoming game card. The art is the game's app icon art, on its own dark blue. */
+.game-card-soon { margin-top: 24px; background: #16142a; color: #ece8ff; }
+.game-card-soon .game-body p, .game-card-soon .game-status-note { color: #c9c4e6; }
+.game-card-soon .game-title h3 { color: #fff; }
+.game-card-soon .game-tag-soon { background: #f7c46a; color: #1c1830; }
+.game-card-soon .game-features li { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #ece8ff; }
+@media (min-width: 900px) { .game-card-soon { grid-template-columns: 7fr 5fr; } .game-card-soon .soon-art { order: 2; } }
+.soon-art { background: #0c1126; min-height: 220px; justify-content: center; }
+.soon-art img { display: block; width: 100%; height: auto; }
+.game-card-soon .game-body .game-catch { margin: 0 0 14px; font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 750; line-height: 1.2; color: #f7c46a; }
+.soon-slot { align-items: center; justify-content: center; border: 2px dashed rgba(236, 232, 255, 0.35); margin: 14px; border-radius: 16px; }
+.soon-slot span { color: rgba(236, 232, 255, 0.7); font-weight: 650; letter-spacing: 0.04em; }
 
 /* About */
 .about-grid { display: grid; gap: 40px; }
 @media (min-width: 960px) { .about-grid { grid-template-columns: 5fr 7fr; gap: 64px; align-items: start; } }
+.about-grid p:not(.label) { color: var(--muted); }
 .about-grid .intro { font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: var(--muted); }
 .principles { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 640px) and (max-width: 959px) { .principles { grid-template-columns: repeat(3, 1fr); } }
@@ -277,7 +283,7 @@ a.contact-card:hover::before, a.contact-card:focus-visible::before { transform: 
 .contact-card .value { display: inline-block; margin-top: 12px; color: var(--link); font-weight: 650; }
 
 /* Footer (shared markup from tools/build.py, light on the homepage) */
-.site-footer { background: var(--bg-warm); color: var(--muted); padding: 56px 0 30px; border-top: 1px solid var(--line); }
+.site-footer { background: var(--bg-warm); color: var(--muted); padding: 36px 0 24px; border-top: 1px solid var(--line); }
 .site-footer a { color: var(--text); text-decoration-color: rgba(34, 30, 29, 0.25); }
 .site-footer a:hover { color: var(--link); }
 .site-footer .brand { color: var(--text); }
@@ -289,7 +295,7 @@ a.contact-card:hover::before, a.contact-card:focus-visible::before { transform: 
 :lang(tr) .footer-title { text-transform: none; letter-spacing: 0.02em; font-size: 0.85rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.95rem; }
 .footer-links a { display: inline-block; padding: 3px 0; }
-.footer-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+.footer-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
 .footer-legal p { margin: 0; }
 
 /* Motion: a short rise on load and a slow drift for the hero shapes and art, only
@@ -315,3 +321,131 @@ a.contact-card:hover::before, a.contact-card:focus-visible::before { transform: 
   @keyframes float-back { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(-5deg) translateY(6px); } }
   @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
 }
+
+/* Even line breaks in headings, no single-word last lines in body text. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Planet Theory: the satellite circles the planet. Two copies of one layer: the back one is cut out where the
+   planet is, the front one is not; each shows for its half of the orbit. */
+.game-card .game-title h3 a { color: inherit; text-decoration: none; }
+.game-card .game-title h3 a:hover { text-decoration: underline; }
+.orbit { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; }
+.sat { position: absolute; inset: 0; pointer-events: none; }
+.sat img { animation: 16s linear infinite; animation-name: sat-orbit, sat-front; }
+.sat-back { -webkit-mask-image: radial-gradient(ellipse 30.86% 30.86% at 50% 56.15%, transparent 99.5%, #000 100%); mask-image: radial-gradient(ellipse 30.86% 30.86% at 50% 56.15%, transparent 99.5%, #000 100%); }
+.sat-back img { opacity: 0; animation-name: sat-orbit, sat-back; }
+@keyframes sat-orbit {
+  0.000% { transform: translate(0.00%, 0.00%); }
+  1.389% { transform: translate(1.26%, -1.43%); }
+  2.778% { transform: translate(2.22%, -2.80%); }
+  4.167% { transform: translate(2.87%, -4.11%); }
+  5.556% { transform: translate(3.21%, -5.35%); }
+  6.944% { transform: translate(3.24%, -6.50%); }
+  8.333% { transform: translate(2.95%, -7.56%); }
+  9.722% { transform: translate(2.34%, -8.53%); }
+  11.111% { transform: translate(1.43%, -9.39%); }
+  12.500% { transform: translate(0.22%, -10.13%); }
+  13.889% { transform: translate(-1.29%, -10.76%); }
+  15.278% { transform: translate(-3.08%, -11.26%); }
+  16.667% { transform: translate(-5.13%, -11.63%); }
+  18.056% { transform: translate(-7.44%, -11.88%); }
+  19.444% { transform: translate(-9.98%, -11.99%); }
+  20.833% { transform: translate(-12.74%, -11.97%); }
+  22.222% { transform: translate(-15.69%, -11.82%); }
+  23.611% { transform: translate(-18.81%, -11.53%); }
+  25.000% { transform: translate(-22.08%, -11.12%); }
+  26.389% { transform: translate(-25.47%, -10.57%); }
+  27.778% { transform: translate(-28.96%, -9.91%); }
+  29.167% { transform: translate(-32.52%, -9.13%); }
+  30.556% { transform: translate(-36.13%, -8.24%); }
+  31.944% { transform: translate(-39.75%, -7.24%); }
+  33.333% { transform: translate(-43.35%, -6.15%); }
+  34.722% { transform: translate(-46.92%, -4.97%); }
+  36.111% { transform: translate(-50.42%, -3.71%); }
+  37.500% { transform: translate(-53.83%, -2.38%); }
+  38.889% { transform: translate(-57.12%, -0.99%); }
+  40.278% { transform: translate(-60.27%, 0.45%); }
+  41.667% { transform: translate(-63.25%, 1.93%); }
+  43.056% { transform: translate(-66.04%, 3.44%); }
+  44.444% { transform: translate(-68.61%, 4.96%); }
+  45.833% { transform: translate(-70.96%, 6.48%); }
+  47.222% { transform: translate(-73.06%, 8.00%); }
+  48.611% { transform: translate(-74.89%, 9.50%); }
+  50.000% { transform: translate(-76.44%, 10.97%); }
+  51.389% { transform: translate(-77.70%, 12.39%); }
+  52.778% { transform: translate(-78.66%, 13.76%); }
+  54.167% { transform: translate(-79.31%, 15.07%); }
+  55.556% { transform: translate(-79.65%, 16.31%); }
+  56.944% { transform: translate(-79.68%, 17.47%); }
+  58.333% { transform: translate(-79.39%, 18.53%); }
+  59.722% { transform: translate(-78.78%, 19.49%); }
+  61.111% { transform: translate(-77.87%, 20.35%); }
+  62.500% { transform: translate(-76.66%, 21.10%); }
+  63.889% { transform: translate(-75.15%, 21.72%); }
+  65.278% { transform: translate(-73.36%, 22.22%); }
+  66.667% { transform: translate(-71.30%, 22.60%); }
+  68.056% { transform: translate(-69.00%, 22.84%); }
+  69.444% { transform: translate(-66.46%, 22.96%); }
+  70.833% { transform: translate(-63.70%, 22.93%); }
+  72.222% { transform: translate(-60.75%, 22.78%); }
+  73.611% { transform: translate(-57.63%, 22.50%); }
+  75.000% { transform: translate(-54.36%, 22.08%); }
+  76.389% { transform: translate(-50.96%, 21.54%); }
+  77.778% { transform: translate(-47.48%, 20.88%); }
+  79.167% { transform: translate(-43.92%, 20.10%); }
+  80.556% { transform: translate(-40.31%, 19.20%); }
+  81.944% { transform: translate(-36.69%, 18.21%); }
+  83.333% { transform: translate(-33.09%, 17.12%); }
+  84.722% { transform: translate(-29.52%, 15.93%); }
+  86.111% { transform: translate(-26.01%, 14.67%); }
+  87.500% { transform: translate(-22.61%, 13.34%); }
+  88.889% { transform: translate(-19.31%, 11.95%); }
+  90.278% { transform: translate(-16.17%, 10.51%); }
+  91.667% { transform: translate(-13.19%, 9.03%); }
+  93.056% { transform: translate(-10.40%, 7.53%); }
+  94.444% { transform: translate(-7.82%, 6.01%); }
+  95.833% { transform: translate(-5.48%, 4.48%); }
+  97.222% { transform: translate(-3.38%, 2.97%); }
+  98.611% { transform: translate(-1.55%, 1.47%); }
+  100.000% { transform: translate(0.00%, 0.00%); }
+}
+@keyframes sat-front { 0%, 7.778% { opacity: 1; } 7.779%, 57.778% { opacity: 0; } 57.779%, 100% { opacity: 1; } }
+@keyframes sat-back { 0%, 7.778% { opacity: 0; } 7.779%, 57.778% { opacity: 1; } 57.779%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sat img { animation: none !important; } }
+
+/* The Planet Theory page: the art as a banner, then "Coming soon". */
+.planet-page { background: #0c1126; text-align: center; padding: clamp(16px, 4vw, 48px) 16px clamp(48px, 7vw, 88px); }
+.planet-page .soon-art { max-width: 600px; margin: 0 auto; }
+.planet-page .orbit > img, .game-card-soon .orbit > img {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 4%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 4%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+.planet-page h1 { margin: 24px 0 0; color: #f7c46a; font-size: clamp(2.2rem, 6vw, 3.6rem); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Hero carousel: one slide per game, stacked so the height never changes. */
+.hero-carousel { min-width: 0; }
+.hero-slides { display: grid; }
+.hero-slide { grid-area: 1 / 1; display: block; min-width: 0; color: inherit; text-decoration: none; opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease), visibility 0s 0.6s; }
+.hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.6s var(--ease); }
+.hero-dots { display: flex; justify-content: center; gap: 4px; }
+.hero-dots[hidden] { display: none; }
+.hero-dots button { width: 32px; height: 32px; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero-dots button::before { content: ""; display: block; width: 9px; height: 9px; margin: auto; border-radius: 9px; background: #d9cec6; transition: width 0.2s var(--ease), background 0.2s; }
+.hero-dots button[aria-current="true"]::before { width: 22px; background: var(--coral); }
+.shot-planet { left: 17%; top: 8%; width: 68%; background: #0c1126; border: clamp(5px, 1vw, 9px) solid #fff; border-radius: clamp(14px, 2.6vw, 20px); box-shadow: var(--shadow-lg); overflow: hidden; }
+.shot-planet .soon-art { min-height: 0; }
+@media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide.is-active { transition: none; } }
+
+/* The whole Planet Theory card is a link to its page. */
+.game-card-soon { position: relative; }
+.game-card-soon .game-title h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.game-card-soon .actions { position: relative; z-index: 3; margin-top: 16px; }
+.planet-page h1 { margin: 0 0 16px; }
+@media (max-width: 899px) { .game-card-soon .soon-art .orbit { max-width: 420px; margin-inline: auto; } }
+@media (max-width: 899px) { .hero-dots { margin-bottom: -10px; } }
+/* Both About columns end on the same line, so the space under them matches. */
+@media (min-width: 960px) { .about-grid { align-items: stretch; } .principles { grid-auto-rows: 1fr; } }

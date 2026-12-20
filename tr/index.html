@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>GibPlay Studios: özenli oyunlar, kendine özgü dünyalar</title>
-<meta name="description" content="GibPlay Studios, iPhone ve iPad için oyunlar yapan bağımsız bir oyun stüdyosu. Yayımlanan ilk oyunumuz Bitz artık App Store&#x27;da.">
+<meta name="description" content="GibPlay Studios, iPhone, iPad ve Android için özgün oyunlar tasarlayıp geliştiren bağımsız bir oyun stüdyosu.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#fdfbf8" media="(prefers-color-scheme: dark)">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GibPlay Studios">
 <meta property="og:title" content="GibPlay Studios: özenli oyunlar, kendine özgü dünyalar">
-<meta property="og:description" content="GibPlay Studios, iPhone ve iPad için oyunlar yapan bağımsız bir oyun stüdyosu. Yayımlanan ilk oyunumuz Bitz artık App Store&#x27;da.">
+<meta property="og:description" content="GibPlay Studios, iPhone, iPad ve Android için özgün oyunlar tasarlayıp geliştiren bağımsız bir oyun stüdyosu.">
 <meta property="og:url" content="https://gibplay.com/tr/">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:image" content="https://gibplay.com/assets/bitz/art/og-bitz.png">
@@ -28,8 +28,9 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48">
 <link rel="icon" type="image/png" sizes="160x160" href="/assets/img/gibplay-logo-160.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/css/studio.css?v=s4">
-<script src="/assets/js/header.js?v=10"></script>
+<link rel="stylesheet" href="/assets/css/studio.css?v=s18">
+<script src="/assets/js/header.js?v=12"></script>
+<script src="/assets/js/hero.js?v=12" defer></script>
 </head>
 <body class="theme-studio page-home">
 <!--email_off-->
@@ -66,15 +67,18 @@
     <div>
       <p class="kicker reveal"><span class="mark" aria-hidden="true"></span>GibPlay Studios · Bağımsız oyun stüdyosu</p>
       <h1 id="studio-heading" class="reveal reveal-2">Özenli oyunlar, <span class="accent">kendine özgü dünyalar.</span></h1>
-      <p class="lede reveal reveal-3">iPhone ve iPad için, her biri kendi dünyası ve görünümü olan oyunlar yapıyoruz. Yayımlanan ilk oyunumuz Bitz, telefonuna taşınan minik bir piksel kedi.</p>
+      <p class="lede reveal reveal-3">Telefonlar ve tabletler için özgün oyunlar tasarlayıp geliştiriyoruz; her birinin kendi dünyası ve kendi oynanışı var.</p>
       <div class="actions reveal reveal-4">
         <a class="btn btn-primary" href="/Bitz/tr/">Bitz'le tanış <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn" href="#games">Oyunlarımız</a>
       </div>
-      <p class="hero-status reveal reveal-4"><span class="dot" aria-hidden="true"></span><span><strong>Bitz</strong> <span class="sep" aria-hidden="true">·</span> <a href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr">App Store'da yayında</a></span></p>
+      <p class="hero-status reveal reveal-4"><span class="dot" aria-hidden="true"></span><span><strong>Bitz</strong> <span class="sep" aria-hidden="true">·</span> <a href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr">App Store'da yayında</a> <span class="sep" aria-hidden="true">·</span> Yakında Google Play'de</span></p>
     </div>
-    <div class="hero-visual" aria-hidden="true">
-  <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+    <div class="hero-carousel" data-hero role="group" aria-roledescription="carousel" aria-label="Oyunlarımız">
+  <div class="hero-slides">
+    <a class="hero-slide is-active" href="/Bitz/tr/" aria-label="Bitz: Yayında">
+      <div class="hero-visual">
+        <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="g-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7ba5"/><stop offset="1" stop-color="#f2867f"/></linearGradient>
       <linearGradient id="g-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a57a"/><stop offset="1" stop-color="#f7c46a"/></linearGradient>
@@ -87,11 +91,37 @@
     <circle class="shape s-dot" cx="232" cy="414" r="12" fill="#ef7ba5"/>
     <circle class="shape s-ring" cx="214" cy="26" r="16" fill="none" stroke="#f2867f" stroke-width="6"/>
   </svg>
-  <div class="shot shot-back"><img class="pixel" src="/assets/bitz/art/theme-lanternNight.png" width="160" height="112" alt=""></div>
-  <div class="shot shot-front"><img class="pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt=""></div>
-  <div class="hero-chip"><img class="pixel" src="/assets/bitz/art/icon-192.png" width="48" height="48" alt=""><span><strong>Bitz</strong><small>Yayımlanan ilk oyunumuz</small></span></div>
-  <img class="sprite sprite-heart pixel" src="/assets/bitz/art/heart.png" width="5" height="5" alt="">
-  <img class="sprite sprite-petal pixel" src="/assets/bitz/art/souvenir-cherryPetal.png" width="16" height="16" alt="">
+        <div class="shot shot-back"><img class="pixel" src="/assets/bitz/art/theme-lanternNight.png" width="160" height="112" alt=""></div>
+        <div class="shot shot-front"><img class="pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt=""></div>
+        <div class="hero-chip"><img class="pixel" src="/assets/bitz/art/icon-192.png" width="48" height="48" alt=""><span><strong>Bitz</strong><small>Yayında</small></span></div>
+        <img class="sprite sprite-heart pixel" src="/assets/bitz/art/heart.png" width="5" height="5" alt="">
+        <img class="sprite sprite-petal pixel" src="/assets/bitz/art/souvenir-cherryPetal.png" width="16" height="16" alt="">
+      </div>
+    </a>
+    <a class="hero-slide" href="/PlanetTheory/tr/" aria-label="Planet Theory: Yakında">
+      <div class="hero-visual">
+        <svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="p-play" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef7ba5"/><stop offset="1" stop-color="#f2867f"/></linearGradient>
+      <linearGradient id="p-sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6a57a"/><stop offset="1" stop-color="#f7c46a"/></linearGradient>
+      <pattern id="p-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#2a2523" opacity=".14"/></pattern>
+    </defs>
+    <rect class="shape s-dots" x="20" y="286" width="126" height="108" fill="url(#p-dots)"/>
+    <g class="shape s-play"><path d="M300 52 L300 268 L486 160 Z" fill="url(#p-play)" stroke="url(#p-play)" stroke-width="44" stroke-linejoin="round"/></g>
+    <circle class="shape s-sun" cx="92" cy="96" r="62" fill="url(#p-sun)" opacity=".9"/>
+    <rect class="shape s-square" x="440" y="352" width="40" height="40" rx="10" fill="#f7c46a" transform="rotate(14 460 372)"/>
+    <circle class="shape s-dot" cx="232" cy="414" r="12" fill="#ef7ba5"/>
+    <circle class="shape s-ring" cx="214" cy="26" r="16" fill="none" stroke="#f2867f" stroke-width="6"/>
+  </svg>
+        <div class="shot shot-planet"><div class="game-art soon-art"><div class="orbit"><img src="/assets/planet-theory/planet-theory.jpg" alt="Gölleri, iki ağacı, bir evi ve uydulu altın halkası olan küçük yeşil bir gezegen." width="900" height="900"><span class="sat sat-back" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span><span class="sat sat-front" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span></div></div></div>
+        <div class="hero-chip"><img src="/assets/planet-theory/planet-theory.jpg" width="48" height="48" alt=""><span><strong>Planet Theory</strong><small>Yakında</small></span></div>
+      </div>
+    </a>
+  </div>
+  <div class="hero-dots" hidden>
+    <button type="button" aria-label="Bitz görselini göster" aria-current="true"></button>
+    <button type="button" aria-label="Planet Theory görselini göster"></button>
+  </div>
 </div>
   </div>
 </section>
@@ -101,9 +131,8 @@
     <div class="section-head">
       <div>
         <p class="label">Oyunlar</p>
-        <h2 id="games-heading">Yayımlanan ilk oyunumuz</h2>
+        <h2 id="games-heading">Oyunlarımız</h2>
       </div>
-      <p>Yaptığımız her oyunun kendine ait bir dünyası ve görünümü var. Hepsini burada bulacaksın.</p>
     </div>
 
     <article class="game-card" aria-labelledby="bitz-card-title">
@@ -121,14 +150,14 @@
           <img class="pixel" src="/assets/bitz/art/icon-192.png" width="56" height="56" alt="">
           <h3 id="bitz-card-title">Bitz</h3>
         </div>
-        <p>iPhone, iPad ve ana ekranın için sevimli bir piksel kedi. Bitz'e bak, küçük oyunlar oyna, beş odayı süsle ve kedinin mevsimler boyunca büyüyüşünü izle. Reklam yok, hesap yok, takip yok.</p>
+        <p>iPhone veya iPad'inde yaşayan bir piksel kedi. Bitz'i besle, küçük oyunlar oyna, beş odayı süsle ve kedinin mevsimler boyunca büyüyüşünü izle.</p>
         <ul class="game-features" aria-label="Öne çıkanlar">
-          <li>Bakım ve oyun</li>
+          <li>Besle ve oyna</li>
           <li>Süslenecek beş oda</li>
           <li>Mevsimler</li>
           <li>Ana ekran widget'ları</li>
         </ul>
-        <a class="store-badge" href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr"><img src="/assets/img/app-store-badge-tr.svg" alt="App Store'dan İndirin" width="151" height="40"></a><p class="game-status-note">Ücretsiz indirilir; uygulama içi satın alımlar isteğe bağlıdır. iOS veya iPadOS 17 ya da sonrası yüklü iPhone ve iPad için.</p>
+        <a class="store-badge" href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr"><img src="/assets/img/app-store-badge-tr.svg" alt="App Store'dan İndirin" width="151" height="40"></a><p class="game-status-note">Ücretsiz indirilir; uygulama içi satın alımlar isteğe bağlıdır. iOS veya iPadOS 17 ya da sonrası yüklü iPhone ve iPad için. Yakında Google Play'de.</p>
         <div class="actions">
           <a class="btn btn-primary" href="/Bitz/tr/">Bitz'i keşfet <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="/Bitz/tr/#demo">Etkileşimli önizlemeyi dene</a>
@@ -136,11 +165,19 @@
       </div>
     </article>
 
-    <div class="more">
-      <svg class="more-icon" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><path d="M12 9 L12 35 L34 22 Z" fill="none" stroke="#f2867f" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4"/><circle cx="34" cy="34" r="7" fill="#f7c46a"/><path d="M34 30.5 V37.5 M30.5 34 H37.5" stroke="#221e1d" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <h3>Yeni oyunlar gelecek</h3>
-      <p>Bitz yayımlanan ilk oyunumuz ve ardından başkalarının da gelmesini umuyoruz. Yeni oyunları göstermeye hazır olduklarında burada paylaşacağız.</p>
-    </div>
+    <article class="game-card game-card-soon" aria-labelledby="pt-card-title">
+      <div class="game-art soon-art"><div class="orbit"><img src="/assets/planet-theory/planet-theory.jpg" alt="Gölleri, iki ağacı, bir evi ve uydulu altın halkası olan küçük yeşil bir gezegen." width="900" height="900"><span class="sat sat-back" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span><span class="sat sat-front" aria-hidden="true"><img src="/assets/planet-theory/satellite.png" alt="" width="900" height="900"></span></div></div>
+      <div class="game-body">
+        <span class="game-tag game-tag-soon">Yakında</span>
+        <div class="game-title">
+          <h3 id="pt-card-title"><a href="/PlanetTheory/tr/">Planet Theory</a></h3>
+        </div>
+        <p class="game-catch">On seçim. Tek dünya.</p>
+        <p>Minik bir gezegen seni bekliyor.</p>
+        <p class="game-status-note">Yakında App Store ve Google Play'de.</p>
+        <div class="actions"><a class="btn" href="/PlanetTheory/tr/">Planet Theory'ye göz at <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -148,13 +185,14 @@
   <div class="wrap about-grid">
     <div>
       <p class="label">Hakkında</p>
-      <h2 id="about-heading">Acele etmeyen küçük bir stüdyo.</h2>
-      <p class="intro">GibPlay Studios, Apple cihazları için özenle yapılmış, bir dakikalığına ya da bütün bir akşam dönülebilecek oyunlar yapar.</p>
+      <h2 id="about-heading">GibPlay Studios hakkında</h2>
+      <p class="intro">GibPlay Studios bağımsız bir oyun stüdyosu. Mobil cihazlar için kendi oyunlarımızı tasarlıyor, geliştiriyor ve yayımlıyoruz.</p>
+      <p>Her proje kendi fikrinden yola çıkar; görselleri ve oynanışı da ona göre belirlenir. Amacımız kolay öğrenilen, özenle tamamlanmış ve tekrar oynamak isteyeceğin oyunlar yayımlamak.</p>
     </div>
     <ul class="principles">
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M10 7 L10 29 L29 18 Z" fill="#ef7ba5" stroke="#ef7ba5" stroke-width="6" stroke-linejoin="round"/></svg><strong>Özgün piksel sanatı</strong><span>Bitz'te gördüğün her şey, kediden penceredeki mevsimlere kadar, oyunun kendisinin kodla çizdiği özgün piksel sanatıdır.</span></li>
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="18" cy="18" r="14" fill="#f6a57a"/></svg><strong>Oyuncuya saygı</strong><span>Bitz'te reklam, hesap ya da takip yok. Kedin cihazında yaşar.</span></li>
-      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect x="6" y="6" width="24" height="24" rx="7" fill="#f7c46a" transform="rotate(12 18 18)"/></svg><strong>iPhone ve iPad için</strong><span>Ana ekrandan başucuna kadar Apple cihazlarında kendini evinde hisseden oyunlar.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M10 7 L10 29 L29 18 Z" fill="#ef7ba5" stroke="#ef7ba5" stroke-width="6" stroke-linejoin="round"/></svg><strong>Özgün oyunlar</strong><span>Oyunlarımız ilk fikirden yayına kadar bize ait.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><rect x="6" y="6" width="24" height="24" rx="7" fill="#f7c46a" transform="rotate(12 18 18)"/></svg><strong>Platformlar</strong><span>iPhone ve iPad; Android de yakında.</span></li>
+      <li><svg class="shape" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M18 4 L32 18 L18 32 L4 18 Z" fill="#f2867f" stroke="#f2867f" stroke-width="4" stroke-linejoin="round"/></svg><strong>İletişim</strong><span>Soru, geri bildirim ve iş birlikleri için: info@gibplay.com.</span></li>
     </ul>
   </div>
 </section>
@@ -166,7 +204,6 @@
         <p class="label">İletişim</p>
         <h2 id="contact-heading">Bize ulaş</h2>
       </div>
-      <p>Lütfen e-postayla parola ya da ödeme bilgisi gönderme.</p>
     </div>
     <div class="contact-grid">
       <a class="contact-card" href="mailto:info@gibplay.com"><strong>Stüdyoya e-posta gönder</strong><span>Sorular, geri bildirim ya da başka her şey.</span><br><span class="value">info@gibplay.com</span></a>
@@ -182,15 +219,17 @@
         <img src="/assets/img/gibplay-logo-160.png" alt="" width="40" height="40">
         <span class="brand-name">GibPlay <span>Studios</span></span>
       </a>
-      <p>iPhone ve iPad için oyunlar yapan bağımsız bir oyun stüdyosu.</p>
+      <p>iPhone, iPad ve Android için oyunlar yapan bağımsız bir oyun stüdyosu.</p>
     </div>
     <div>
-      <h2 class="footer-title">Bitz</h2>
+      <h2 class="footer-title">Oyunlar</h2>
       <ul class="footer-links">
         <li><a href="/Bitz/tr/">Bitz, piksel kedi</a></li>
-        <li><a href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr">App Store'dan indir</a></li>
-        <li><a href="/Bitz/support/#tr">Destek</a></li>
-        <li><a href="/Bitz/privacy/#tr">Gizlilik politikası</a></li>
+        <li><a href="/PlanetTheory/tr/">Planet Theory</a></li>
+        <li><a href="https://apps.apple.com/tr/app/bitz-piksel-kedi/id6824056606?l=tr">Bitz App Store'da</a></li>
+        <li>Bitz Google Play'de: yakında</li>
+        <li><a href="/Bitz/support/#tr">Bitz destek</a></li>
+        <li><a href="/Bitz/privacy/#tr">Bitz gizlilik politikası</a></li>
       </ul>
     </div>
     <div>
@@ -209,7 +248,7 @@
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p>© 2026 GibPlay Studios. Apple, Apple logosu, iPhone ve iPad, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli ticari markalarıdır. App Store, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli hizmet markasıdır. iPadOS, Apple Inc.'in ticari markasıdır. IOS, Cisco'nun ABD'de ve diğer ülkelerde ticari markası veya tescilli ticari markasıdır ve lisansla kullanılmaktadır.</p>
+    <p>© 2026 GibPlay Studios. Apple, Apple logosu, iPhone ve iPad, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli ticari markalarıdır. App Store, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli hizmet markasıdır. iPadOS, Apple Inc.'in ticari markasıdır. IOS, Cisco'nun ABD'de ve diğer ülkelerde ticari markası veya tescilli ticari markasıdır ve lisansla kullanılmaktadır. Google Play ve Android, Google LLC'nin ticari markalarıdır.</p>
   </div>
 </footer>
 <!--/email_off-->

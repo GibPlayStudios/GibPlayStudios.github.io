@@ -3,11 +3,11 @@
   "sources": [
     {
       "file": "docs/site/support.html",
-      "sha256": "68206a7b5f0bec7b1798decceb326242636cb2b457ccc325b6c33fb2469d895b"
+      "sha256": "6077397795868fe3f16f504ad5759c96f34867e9720a1c9e0d5fd00937bec4ee"
     },
     {
       "file": "docs/site/privacy.html",
-      "sha256": "d5404befa47537407f363c18de8b1c7502acaa4b5c03d50305376b2db448f28b"
+      "sha256": "12bec85d7a70c60e06c0bd9b3cb4cf54ad3cbab06d0b7da0b071694bf2650031"
     }
   ]
 }
