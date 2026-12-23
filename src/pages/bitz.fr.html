@@ -1,0 +1,275 @@
+<section class="bitz-hero" aria-labelledby="bitz-heading">
+  <div class="wrap bitz-hero-grid">
+    <div>
+      <div class="bitz-title">
+        <img class="pixel" src="/assets/bitz/art/icon-192.png" alt="" width="64" height="64">
+        <p><strong>Bitz</strong>Un jeu GibPlay Studios</p>
+      </div>
+      <h1 id="bitz-heading">Un petit chat en pixels s’installe sur ton iPhone et ton iPad.</h1>
+      <p class="lede">Nourris Bitz, joue à de petits jeux, décore cinq pièces et regarde le chat grandir au fil des saisons. Et passe le voir quand tu veux depuis ton écran d’accueil.</p>
+      {{release}}
+      <div class="actions">
+        <a class="btn" href="#companion">Voir ce qu’il y a dedans</a>
+        <a class="btn" href="/Bitz/support/fr/">Assistance</a>
+      </div>
+    </div>
+
+    <figure class="stage" data-stage data-art="/assets/bitz/art/" id="demo">
+      <p class="stage-kicker">Aperçu interactif</p>
+      <div class="stage-frame">
+        <img class="pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112"
+             alt="Bitz, un chat orange en pixels avec un bonnet bleu et une écharpe rouge, est assis sur le tapis d’un salon douillet un jour d’automne, avec une fenêtre, une bibliothèque, un canapé et un bocal à poisson.">
+        <canvas width="160" height="112" role="img" hidden></canvas>
+        <span class="stage-label" data-stage-label aria-hidden="true"></span>
+      </div>
+      <div class="stage-controls" hidden>
+        <button type="button" class="btn btn-primary pet-btn" data-pet>Caresser Bitz</button>
+        <div class="seg" role="group" aria-label="Moment de la journée">
+          <button type="button" data-phase="day" aria-pressed="true">Jour</button>
+          <button type="button" data-phase="night" aria-pressed="false">Nuit</button>
+        </div>
+        <div class="seg" role="group" aria-label="Saison">
+          <button type="button" data-season="winter" aria-pressed="false"><span class="swatch swatch-winter" aria-hidden="true"></span>Hiver</button>
+          <button type="button" data-season="spring" aria-pressed="false"><span class="swatch swatch-spring" aria-hidden="true"></span>Printemps</button>
+          <button type="button" data-season="summer" aria-pressed="false"><span class="swatch swatch-summer" aria-hidden="true"></span>Été</button>
+          <button type="button" data-season="autumn" aria-pressed="false"><span class="swatch swatch-autumn" aria-hidden="true"></span>Automne</button>
+        </div>
+      </div>
+      <p class="stage-status" data-stage-status role="status" aria-live="polite"></p>
+      <figcaption class="stage-note">Caresse Bitz, passe du jour à la nuit ou change de saison. Ce que tu fais ici n’a pas d’effet sur l’app.</figcaption>
+      <script type="application/json" data-stage-words>{
+        "pet_day": "Bitz ferme les yeux et ronronne.",
+        "pet_night": "Un ronron ensommeillé. Bitz continue de dormir.",
+        "now_day": "Le jour : Bitz est debout et se promène.",
+        "now_night": "La nuit : Bitz dort en boule sur son coussin.",
+        "season_now": "Saison affichée : {season}.",
+        "scene_day": "Bitz dans le salon. {scene}.",
+        "scene_night": "Bitz dort sur son coussin dans le salon. {scene}.",
+        "season_winter": "Hiver", "season_spring": "Printemps", "season_summer": "Été", "season_autumn": "Automne",
+        "phase_day": "Jour", "phase_night": "Nuit",
+        "load_error": "Cette scène ne s’est pas chargée. Réessaie.",
+        "preview_error": "L’aperçu interactif n’a pas pu se charger, voici donc une image de Bitz."
+      }</script>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-alt" id="companion" aria-labelledby="companion-heading">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Ton compagnon</p>
+      <h2 id="companion-heading">Une journée avec Bitz.</h2>
+      <p class="lede">Bitz suit ton horloge. Il s’étire le matin, se promène dans la journée et dort en boule la nuit. Quand tu ouvres l’app, il vient te dire bonjour.</p>
+      <div class="trio">
+        <div>
+          <h3>Soins</h3>
+          <p>Remplis les gamelles, brosse Bitz, donne-lui le bain, nettoie la litière et fais le lit le soir.</p>
+        </div>
+        <div>
+          <h3>Jouer</h3>
+          <p>Des petits jeux dans chaque pièce, des tours à apprendre, des jouets à rapporter et des genoux où se blottir.</p>
+        </div>
+        <div>
+          <h3>Caractère</h3>
+          <p>Chaque Bitz est un mélange différent : curieux, joueur, dormeur, câlin. Avec le temps, il te fait confiance et choisit ses jouets et ses coins préférés.</p>
+        </div>
+      </div>
+    </div>
+    <div class="phones">
+      <figure class="phone">
+        <img src="/assets/bitz/screens/iphone-en-2-cuddle.jpg" width="570" height="1240" loading="lazy"
+             alt="Capture d’écran de Bitz : le chat ronronne sur tes genoux dans la salle de bain, avec des boutons pour le caresser ou terminer et des jauges de faim, d’eau, d’énergie et de confort.">
+      </figure>
+      <figure class="phone">
+        <img src="/assets/bitz/screens/iphone-en-1-day.jpg" width="570" height="1240" loading="lazy"
+             alt="Capture d’écran de Bitz : le chat renifle l’herbe du jardin un jour d’automne, au-dessus des boutons pour soigner, caresser, jouer et aménager.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="growth-heading">
+  <div class="wrap split reverse">
+    <div>
+      <p class="eyebrow">Grandir</p>
+      <h2 id="growth-heading">De chaton à chat adulte en trois semaines.</h2>
+      <p class="lede">Ton chaton devient un jeune chat au bout d’une semaine et un chat adulte au bout de trois. Quand Bitz est prêt pour l’étape suivante, c’est toi qui choisis le moment.</p>
+      <p>En grandissant, seule l’apparence de Bitz change. Ses tenues, ses pièces et tout ce qu’il a appris restent.</p>
+    </div>
+    <ol class="growth">
+      <li><div class="portrait"><img class="pixel" src="/assets/bitz/art/stage-kitten.png" width="26" height="26" loading="lazy" alt="Bitz en petit chaton."></div><strong>Chaton</strong><span>La première semaine</span></li>
+      <li><div class="portrait"><img class="pixel" src="/assets/bitz/art/stage-young.png" width="26" height="26" loading="lazy" alt="Bitz en jeune chat, un peu plus grand."></div><strong>Jeune chat</strong><span>Après une semaine</span></li>
+      <li><div class="portrait"><img class="pixel" src="/assets/bitz/art/stage-adult.png" width="26" height="26" loading="lazy" alt="Bitz en chat adulte."></div><strong>Chat adulte</strong><span>Après trois semaines</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section-alt" id="rooms" aria-labelledby="rooms-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Pièces et saisons</p>
+      <h2 id="rooms-heading">Cinq pièces, quatre saisons.</h2>
+      <p class="lede">Bitz se promène entre le salon, la chambre, la cuisine, la salle de bain et le jardin. L’hiver apporte la neige et un poêle à bois, le printemps des semis et des papillons, l’été un ventilateur et des lucioles, l’automne des feuilles mortes et des citrouilles. Gagne des étoiles en jouant, dépense-les en meubles et en couleurs, et aménage chaque pièce à ton goût.</p>
+    </div>
+    <ul class="rooms">
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/room-living.png" width="160" height="112" loading="lazy" alt="Le salon avec un canapé, une fenêtre et une bibliothèque, Bitz assis sur le tapis."><figcaption>Salon</figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/room-bedroom.png" width="160" height="112" loading="lazy" alt="La chambre avec un grand lit matelassé, Bitz couché par terre."><figcaption>Chambre</figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/room-kitchen.png" width="160" height="112" loading="lazy" alt="La cuisine avec des placards et une cuisinière, Bitz en train de manger."><figcaption>Cuisine</figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/room-bathroom.png" width="160" height="112" loading="lazy" alt="La salle de bain avec une baignoire sur pieds et un miroir, Bitz fait sa toilette."><figcaption>Salle de bain</figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/room-garden.png" width="160" height="112" loading="lazy" alt="Le jardin avec une clôture blanche et un arbre d’automne, Bitz renifle l’herbe."><figcaption>Jardin</figcaption></figure></li>
+    </ul>
+
+    <div class="subhead">
+      <div>
+        <h3>Thèmes de pièces</h3>
+        <p>Des packs de thèmes facultatifs changent tout le style d’une pièce, et chaque thème va dans toutes les pièces. Les thèmes saisonniers sont proposés à leur saison.</p>
+      </div>
+      <div class="carousel-buttons" data-carousel-buttons hidden>
+        <button type="button" class="btn" data-carousel="-1" aria-label="Thèmes précédents">←</button>
+        <button type="button" class="btn" data-carousel="1" aria-label="Thèmes suivants">→</button>
+      </div>
+    </div>
+    <ul class="themes" data-carousel-track tabindex="0" aria-label="Thèmes de pièces, à faire défiler">
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-autumnCabin.png" width="160" height="112" loading="lazy" alt="Thème Cabane d’automne dans le salon, le soir."><figcaption>Cabane d’automne <span class="season-tag tag-autumn">Automne</span><span class="blurb">Murs en rondins, larges planches et lanterne chaleureuse.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-lanternNight.png" width="160" height="112" loading="lazy" alt="Thème Nuit des lanternes dans la chambre."><figcaption>Nuit des lanternes <span class="season-tag tag-autumn">Automne</span><span class="blurb">Murs prune à petites lunes et chauves-souris, et une guirlande de citrouilles-lanternes.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-retroDiner.png" width="160" height="112" loading="lazy" alt="Thème Diner rétro dans la cuisine."><figcaption>Diner rétro <span class="season-tag tag-year">Toute l’année</span><span class="blurb">Sol en damier noir et blanc, façades rouges à bords chromés et tasse de café en néon.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-moonPond.png" width="160" height="112" loading="lazy" alt="Thème Étang lunaire dans le jardin au crépuscule."><figcaption>Étang lunaire <span class="season-tag tag-year">Toute l’année</span><span class="blurb">Lanternes en papier, fenêtre ronde comme la lune et bassin de carpes koï derrière une porte de lune.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-castleKeep.png" width="160" height="112" loading="lazy" alt="Thème Donjon dans le salon."><figcaption>Donjon <span class="season-tag tag-year">Toute l’année</span><span class="blurb">Murs de pierre, fenêtre en ogive, rideaux de velours et bannières armoriées.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-gingerbread.png" width="160" height="112" loading="lazy" alt="Thème Maison en pain d’épice dans la cuisine."><figcaption>Maison en pain d’épice <span class="season-tag tag-winter">Hiver</span><span class="blurb">Murs en pain d’épice glacé, boules de gomme, carreaux à la menthe et guirlande de bonbons.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-northernLights.png" width="160" height="112" loading="lazy" alt="Thème Aurores boréales dans la chambre, la nuit."><figcaption>Aurores boréales <span class="season-tag tag-winter">Hiver</span><span class="blurb">Murs bleu nuit aux rubans d’aurore, lumières étoilées et carreaux d’ardoise.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-tulipMeadow.png" width="160" height="112" loading="lazy" alt="Thème Pré de tulipes."><figcaption>Pré de tulipes <span class="season-tag tag-spring">Printemps</span><span class="blurb">Carreaux de Delft, frise de tulipes, volets bleus et moulin derrière la clôture.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-tropicalCabana.png" width="160" height="112" loading="lazy" alt="Thème Paillote tropicale."><figcaption>Paillote tropicale <span class="season-tag tag-summer">Été</span><span class="blurb">Murs en bambou, feuilles de palmier, nattes de jonc de mer et lampe en rotin.</span></figcaption></figure></li>
+      <li><figure class="tile"><img class="pixel" src="/assets/bitz/art/theme-artDecoBath.png" width="160" height="112" loading="lazy" alt="Thème Bain Art déco dans la salle de bain."><figcaption>Bain Art déco <span class="season-tag tag-year">Toute l’année</span><span class="blurb">Carreaux noirs brillants à lignes dorées, éventails rayonnants et sol en marbre blanc.</span></figcaption></figure></li>
+    </ul>
+
+    <div class="ipad">
+      <figure class="ipad-frame">
+        <img src="/assets/bitz/screens/ipad-en-4-cabin.jpg" width="825" height="1100" loading="lazy"
+             alt="Bitz sur iPad : le salon avec le thème Cabane d’automne le soir, Bitz allongé sur le canapé.">
+      </figure>
+      <div>
+        <h3>Encore plus de place sur iPad.</h3>
+        <p>Bitz est conçu pour iPhone et iPad, avec les mêmes pièces, les mêmes saisons et les mêmes soins. Dehors, le ciel suit le lever et le coucher du soleil tout au long de l’année.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-night" id="widgets" aria-labelledby="widgets-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Widgets et Coin recharge</p>
+      <h2 id="widgets-heading">Sur ton écran d’accueil et à côté de ton lit.</h2>
+    </div>
+    <div class="night-grid">
+      <div>
+        <div class="homescreen" role="img" aria-label="Trois widgets Bitz sur un écran d’accueil : un moyen avec Bitz dans le salon et deux petits, l’un de jour et l’autre de nuit avec Bitz endormi.">
+          <div class="widget widget-medium"><img src="/assets/bitz/art/widget-medium.png" width="154" height="72" alt="" loading="lazy"></div>
+          <div class="widget widget-small"><img src="/assets/bitz/art/widget-small-day.png" width="72" height="72" alt="" loading="lazy"></div>
+          <div class="widget widget-small"><img src="/assets/bitz/art/widget-small-night.png" width="72" height="72" alt="" loading="lazy"></div>
+        </div>
+        <h3>Widgets</h3>
+        <p>Des widgets petits et moyens pour l’écran d’accueil, et des widgets pour l’écran verrouillé, montrent ce que fait Bitz au fil de la journée. Caresse-le ou joue directement depuis un widget.</p>
+        <p class="note">Les widgets montrent un instantané de Bitz actualisé dans la journée, pas une animation continue. Ouvre l’app pour voir où il en est.</p>
+      </div>
+      <div>
+        <div class="charging" role="img" aria-label="Illustration du Coin recharge en mode paysage : une grande horloge affichant 21:30, la date, le niveau de charge et Bitz qui sirote du lait près du chargeur dans le salon.">
+          <div class="charging-clock" aria-hidden="true">
+            <span class="time">21:30</span>
+            <span class="date">Mardi 6 octobre</span>
+            <span class="power">En charge, 64 %</span>
+          </div>
+          <img src="/assets/bitz/art/charging-room.png" width="160" height="112" alt="" loading="lazy">
+        </div>
+        <h3>Le Coin recharge</h3>
+        <p>Avec Bitz ouvert, branche ton iPhone et tourne-le à l’horizontale : le Coin recharge en fait une horloge de chevet douillette avec l’heure, la date, le niveau de batterie et Bitz qui passe sa soirée. L’écran ne reste allumé que si le Coin recharge est affiché et que ton iPhone se recharge.</p>
+        <p class="note">Le Coin recharge est un écran de Bitz, pas En veille (StandBy). Pour En veille, ajoutes-y le widget Bitz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="friends" aria-labelledby="friends-heading">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Amis à proximité</p>
+      <h2 id="friends-heading">Des visites quand vous êtes ensemble.</h2>
+      <p class="lede">Active Amis à proximité et invite le chat d’un ami quand vous êtes au même endroit. Les chats se retrouvent un petit moment au jardin, et rien d’autre ne change.</p>
+      <ul class="checklist">
+        <li>Désactivé par défaut, et seulement quand Bitz est ouvert sur les deux iPhone.</li>
+        <li>Une visite demande un oui sur les deux iPhone.</li>
+        <li>Tu peux bloquer un chat à tout moment dans Amis.</li>
+      </ul>
+    </div>
+    <figure class="framed-figure">
+      <div class="framed"><img class="pixel" src="/assets/bitz/art/visit-55.png" width="160" height="112" loading="lazy" alt="Une visite au jardin : Bitz avec un bonnet et une écharpe et le chat gris d’un ami avec un béret, dessinés par l’app."></div>
+      <figcaption class="caption">Une visite au jardin, dessinée par l’app. Les noms et l’apparence viennent du chat de chaque joueur.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section-alt" id="scrapbook" aria-labelledby="scrapbook-heading">
+  <div class="wrap split reverse">
+    <div>
+      <p class="eyebrow">Album</p>
+      <h2 id="scrapbook-heading">Des souvenirs des sorties de Bitz.</h2>
+      <p class="lede">Certains jours, Bitz part explorer le quartier et rentre avec un cadeau emballé : un souvenir, une photo instantanée et une petite histoire pour ton Album.</p>
+      <p>Le Journal garde chaque départ, chaque retour et chaque cadeau ouvert. Tu ne rates rien de ses aventures.</p>
+    </div>
+    <ul class="polaroids">
+      <li><img class="pixel" src="/assets/bitz/art/memory-cornerStore.png" width="96" height="72" loading="lazy" alt="Photo instantanée de Bitz devant l’épicerie du coin en automne."><p><img class="pixel" src="/assets/bitz/art/souvenir-bottleCap.png" width="16" height="16" alt="">Capsule brillante</p></li>
+      <li><img class="pixel" src="/assets/bitz/art/memory-park.png" width="96" height="72" loading="lazy" alt="Photo instantanée de Bitz au parc au printemps."><p><img class="pixel" src="/assets/bitz/art/souvenir-smoothPebble.png" width="16" height="16" alt="">Galet lisse</p></li>
+      <li><img class="pixel" src="/assets/bitz/art/memory-rooftop.png" width="96" height="72" loading="lazy" alt="Photo instantanée de Bitz sur les toits en hiver."><p><img class="pixel" src="/assets/bitz/art/souvenir-feather.png" width="16" height="16" alt="">Plume bleue</p></li>
+      <li><img class="pixel" src="/assets/bitz/art/memory-bakery.png" width="96" height="72" loading="lazy" alt="Photo instantanée de Bitz devant la boulangerie en été."><p><img class="pixel" src="/assets/bitz/art/souvenir-cherryPetal.png" width="16" height="16" alt="">Fleur de cerisier</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="wardrobe" aria-labelledby="wardrobe-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Garde-robe</p>
+      <h2 id="wardrobe-heading">Des bonnets, des écharpes et des capes.</h2>
+      <p class="lede">Associe bonnets, écharpes, lunettes et capes. Les tenues ne sont jamais mises automatiquement : habille Bitz quand tu veux.</p>
+    </div>
+    <ul class="wardrobe">
+      <li><img class="pixel" src="/assets/bitz/art/wear-stargazer.png" width="26" height="26" loading="lazy" alt="Bitz avec un chapeau de magicien, des lunettes en croissant, un pendentif lune et une cape étoilée."><strong>Astronome</strong></li>
+      <li><img class="pixel" src="/assets/bitz/art/wear-sailor.png" width="26" height="26" loading="lazy" alt="Bitz avec un bob et un col de marin et une bouée."><strong>Marin</strong></li>
+      <li><img class="pixel" src="/assets/bitz/art/wear-royal.png" width="26" height="26" loading="lazy" alt="Bitz avec une couronne royale, une fraise et une cape d’hermine."><strong>Royal</strong></li>
+      <li><img class="pixel" src="/assets/bitz/art/wear-rainyDay.png" width="26" height="26" loading="lazy" alt="Bitz avec un chapeau de pluie, un col nuage et un ciré."><strong>Jour de pluie</strong></li>
+      <li><img class="pixel" src="/assets/bitz/art/wear-snowDay.png" width="26" height="26" loading="lazy" alt="Bitz avec un bonnet à pompon, un col en tricot, un masque de ski et un gilet matelassé."><strong>Jour de neige</strong></li>
+      <li><img class="pixel" src="/assets/bitz/art/wear-explorer.png" width="26" height="26" loading="lazy" alt="Bitz avec un chapeau de safari, des lunettes d’explorateur et un foulard."><strong>Exploration</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-alt" id="purchases" aria-labelledby="purchases-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Achats</p>
+      <h2 id="purchases-heading">Gratuit à télécharger. Les packs sont facultatifs.</h2>
+      <p class="lede">Bitz se télécharge gratuitement. Tout ce qu’il faut pour prendre soin de Bitz et jouer avec lui est inclus.</p>
+    </div>
+    <div class="panel">
+      <ul class="facts-list">
+        <li><strong>Facultatifs et décoratifs</strong><span>Les packs ajoutent des thèmes, des collections de déco et des tenues. Ils ne donnent jamais d’avantage dans le jeu.</span></li>
+        <li><strong>Achat unique</strong><span>Pas d’abonnement. Chaque pack montre son contenu et son prix sur l’App Store avant l’achat.</span></li>
+        <li><strong>Restaurer sur un nouvel appareil</strong><span>Utilise Restaurer les achats dans Réglages › Achats avec le même compte Apple. Cela restaure les packs, pas ton chat : pour lui, exporte une sauvegarde dans Réglages. <a href="/Bitz/support/fr/#restore">Comment fonctionne la restauration</a></span></li>
+        <li><strong>Packs saisonniers</strong><span>Certains packs ne sont proposés qu’à leur saison. Ceux que tu possèdes sont à toi toute l’année.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section get" id="get" aria-labelledby="get-heading">
+  <div class="wrap">
+    <p class="eyebrow">Disponible sur iPhone et iPad</p>
+    <h2 id="get-heading">Télécharger Bitz</h2>
+    {{release}}
+    <div class="actions">
+      <a class="btn" href="#demo">Retour à l’aperçu</a>
+      <a class="btn" href="/Bitz/support/fr/">Assistance</a>
+      <a class="btn" href="/Bitz/privacy/fr/">Politique de confidentialité</a>
+    </div>
+  </div>
+</section>

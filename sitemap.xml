@@ -4,38 +4,120 @@
     <loc>https://gibplay.com/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/tr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/Bitz/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/Bitz/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/Bitz/tr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/Bitz/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/Bitz/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/Bitz/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/PlanetTheory/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/PlanetTheory/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/PlanetTheory/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/PlanetTheory/tr/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/PlanetTheory/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/PlanetTheory/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/PlanetTheory/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/PlanetTheory/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/PlanetTheory/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/PlanetTheory/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/PlanetTheory/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://gibplay.com/PlanetTheory/tr/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/PlanetTheory/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/PlanetTheory/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/Bitz/support/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/support/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/support/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/support/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/support/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/support/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/support/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/support/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/support/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/support/fr/"/>
   </url>
   <url>
     <loc>https://gibplay.com/Bitz/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/privacy/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/privacy/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/privacy/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/privacy/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/privacy/fr/"/>
+  </url>
+  <url>
+    <loc>https://gibplay.com/Bitz/privacy/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gibplay.com/Bitz/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://gibplay.com/Bitz/privacy/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://gibplay.com/Bitz/privacy/fr/"/>
   </url>
 </urlset>

@@ -71,3 +71,11 @@ All Bitz art is exported from the app's own pixel renderer by `tools/bitz-art` a
 - Cloudflare's Email Address Obfuscation is on for the domain. Each page body is wrapped in
   `<!--email_off-->` so addresses stay plain `mailto:` links without a script.
 - `src/`, `tools/`, `config/` and `docs/` are excluded from the published site by `_config.yml`.
+- Languages: English, Turkish, German and French. German and French live at `/de/`, `/fr/`, `/Bitz/de/`, `/PlanetTheory/de/`,
+  `/Bitz/support/de/`, `/Bitz/privacy/de/` and the same with `fr`. German and French support and privacy are translations
+  of the English text in `src/pages/{support,privacy}.{de,fr}.html`; the build says so when the English has changed since.
+  The German and French App Store notes say the app is in English and Turkish: edit `availability_note` in `tools/build.py`,
+  and the first line of `support.de.html` / `support.fr.html`, once the app is live in those languages.
+- Christmas version: `assets/js/xmas.js` and `assets/css/xmas.css` turn on by themselves from 1 December to 6 January
+  (visitor's clock). Add `?xmas=on` or `?xmas=off` to any address to preview either look. Sprites come from
+  `tools/make_xmas_art.py`; after a change, raise `XMAS_ASSET_VERSION` in `tools/build.py` and rebuild.

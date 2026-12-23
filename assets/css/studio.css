@@ -297,6 +297,9 @@ a.contact-card:hover::before, a.contact-card:focus-visible::before { transform: 
 .footer-links a { display: inline-block; padding: 3px 0; }
 .footer-legal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.85rem; }
 .footer-legal p { margin: 0; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.footer-legal summary { cursor: pointer; }
+.footer-legal details p { margin-top: 8px; max-width: 62ch; }
 
 /* Motion: a short rise on load and a slow drift for the hero shapes and art, only
    when the visitor allows motion. Transforms only, so content is never hidden. */

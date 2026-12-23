@@ -450,6 +450,9 @@ p { margin: 0 0 1em; }
 .footer-links a { display: inline-block; padding: 3px 0; }
 .footer-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #4a3a42; font-size: 0.85rem; color: #b9a196; }
 .footer-legal p { margin: 0; }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.footer-legal summary { cursor: pointer; }
+.footer-legal details p { margin-top: 8px; max-width: 62ch; }
 
 @media print {
   .site-header, .site-footer, .toc, .stage-controls { display: none; }

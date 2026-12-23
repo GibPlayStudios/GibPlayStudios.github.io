@@ -11,6 +11,7 @@ Usage: python3 tools/build.py
 """
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -21,78 +22,138 @@ RELEASE = json.loads((ROOT / "config/release.json").read_text())
 if RELEASE["status"] != "available":
     raise SystemExit("config/release.json: the only supported status is 'available' (docs/RELEASE_BUTTON.md).")
 # Apple's badges share a height of 40; the Turkish wording is wider.
-BADGE_WIDTH = {"en": 120, "tr": 151}
-ASSET_VERSION = "12"
+BADGE_WIDTH = {"en": 120, "tr": 151, "de": 120, "fr": 127}
+ASSET_VERSION = "14"
 # The studio homepage has its own version, so homepage-only changes never touch the Bitz pages.
-STUDIO_ASSET_VERSION = "s18"
+STUDIO_ASSET_VERSION = "s20"
+# The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
+XMAS_ASSET_VERSION = "x12"
 
-PAGES = [
-    {"src": "home.en.html", "out": "index.html", "path": "/", "lang": "en", "section": "home", "scripts": ["hero"],
-     "alternates": {"en": "/", "tr": "/tr/"}, "theme": "studio",
-     "title": "GibPlay Studios: thoughtful games, distinctive worlds",
-     "description": "GibPlay Studios is an independent game studio designing and building original games for iPhone, iPad and Android."},
-    {"src": "home.tr.html", "out": "tr/index.html", "path": "/tr/", "lang": "tr", "section": "home", "scripts": ["hero"],
-     "alternates": {"en": "/", "tr": "/tr/"}, "theme": "studio",
-     "title": "GibPlay Studios: özenli oyunlar, kendine özgü dünyalar",
-     "description": "GibPlay Studios, iPhone, iPad ve Android için özgün oyunlar tasarlayıp geliştiren bağımsız bir oyun stüdyosu."},
-    {"src": "bitz.en.html", "out": "Bitz/index.html", "path": "/Bitz/", "lang": "en", "section": "bitz",
-     "alternates": {"en": "/Bitz/", "tr": "/Bitz/tr/"}, "icon": "bitz", "scripts": ["stage", "carousel"],
-     "title": "Bitz: a pixel cat for iPhone and iPad",
-     "description": "Bitz is a tiny pixel cat who moves into your iPhone and iPad. Free to download on the App Store, with optional in-app purchases. Coming soon to Google Play."},
-    {"src": "bitz.tr.html", "out": "Bitz/tr/index.html", "path": "/Bitz/tr/", "lang": "tr", "section": "bitz",
-     "alternates": {"en": "/Bitz/", "tr": "/Bitz/tr/"}, "icon": "bitz", "scripts": ["stage", "carousel"],
-     "title": "Bitz: iPhone ve iPad için piksel kedi",
-     "description": "Bitz, iPhone ve iPad'ine taşınan minik bir piksel kedi. App Store'dan ücretsiz indir; uygulama içi satın alımlar isteğe bağlı. Yakında Google Play'de."},
-    {"src": "planet.en.html", "out": "PlanetTheory/index.html", "path": "/PlanetTheory/", "lang": "en", "section": "planet",
-     "alternates": {"en": "/PlanetTheory/", "tr": "/PlanetTheory/tr/"}, "theme": "studio",
-     "title": "Planet Theory: coming soon",
-     "description": "Planet Theory by GibPlay Studios. Coming soon."},
-    {"src": "planet.tr.html", "out": "PlanetTheory/tr/index.html", "path": "/PlanetTheory/tr/", "lang": "tr", "section": "planet",
-     "alternates": {"en": "/PlanetTheory/", "tr": "/PlanetTheory/tr/"}, "theme": "studio",
-     "title": "Planet Theory: yakında",
-     "description": "GibPlay Studios'tan Planet Theory. Yakında."},
-    {"src": "support.html", "out": "Bitz/support/index.html", "path": "/Bitz/support/", "lang": "en", "section": "support",
-     "alternates": {"en": "/Bitz/support/", "tr": "/Bitz/support/#tr"}, "bilingual": True, "icon": "bitz",
-     "title": "Bitz Support",
-     "description": "Help and contact for Bitz: purchases, restoring packs, your cat's save, widgets, the Charging Room, Health and Nearby Friends. Türkçe destek de bu sayfada."},
-    {"src": "privacy.html", "out": "Bitz/privacy/index.html", "path": "/Bitz/privacy/", "lang": "en", "section": "privacy",
-     "alternates": {"en": "/Bitz/privacy/", "tr": "/Bitz/privacy/#tr"}, "bilingual": True, "icon": "bitz",
-     "title": "Bitz Privacy Policy",
-     "description": "How the Bitz app, its widgets and the Bitz web pages handle information. Türkçe gizlilik politikası da bu sayfada."},
-    {"src": "404.html", "out": "404.html", "path": "/404.html", "lang": "en", "section": "404", "noindex": True,
-     "alternates": {}, "scripts": ["notfound"],
-     "title": "Page not found · GibPlay Studios",
-     "description": "This page doesn't exist on gibplay.com."},
-]
+LANGS = ("en", "tr", "de", "fr")
+LANG_NAMES = {"en": "English", "tr": "Türkçe", "de": "Deutsch", "fr": "Français"}
+OG_LOCALES = {"en": "en_US", "tr": "tr_TR", "de": "de_DE", "fr": "fr_FR"}
+
+
+def tx(lang, en, tr, de, fr):
+    """The text for one language. Every string has all four, so none can be forgotten."""
+    return {"en": en, "tr": tr, "de": de, "fr": fr}[lang]
+
+
+def urls(base):
+    """The address of a page in every language; English has no suffix."""
+    return {code: base if code == "en" else f"{base}{code}/" for code in LANGS}
+
+
+def localized(name, base, section, texts, **extra):
+    """One page per language from src/pages/<name>.<lang>.html. texts: language -> (title, description)."""
+    paths = urls(base)
+    return [{"src": f"{name}.{code}.html", "out": (paths[code] + "index.html").lstrip("/"), "path": paths[code],
+             "lang": code, "section": section, "alternates": paths, "title": title, "description": description, **extra}
+            for code, (title, description) in texts.items()]
+
+
+def doc_urls(base):
+    """Support and privacy: English and Turkish share one page (imported from Bitz); German and French have their own."""
+    return {"en": base, "tr": base + "#tr", "de": base + "de/", "fr": base + "fr/"}
+
+
+PAGES = (
+    localized("home", "/", "home", {
+        "en": ("GibPlay Studios: thoughtful games, distinctive worlds", "GibPlay Studios is an independent game studio designing and building original games for iPhone, iPad and Android."),
+        "tr": ("GibPlay Studios: özenli oyunlar, kendine özgü dünyalar", "GibPlay Studios, iPhone, iPad ve Android için özgün oyunlar tasarlayıp geliştiren bağımsız bir oyun stüdyosu."),
+        "de": ("GibPlay Studios: durchdachte Spiele, eigene Welten",
+               "GibPlay Studios ist ein unabhängiges Spielestudio, das eigene Spiele für iPhone, iPad und Android entwirft und entwickelt."),
+        "fr": ("GibPlay Studios\u00a0: des jeux soignés, des mondes à part",
+               "GibPlay Studios est un studio de jeux indépendant qui conçoit et développe ses propres jeux pour iPhone, iPad et Android."),
+    }, theme="studio", scripts=["hero"])
+    + localized("bitz", "/Bitz/", "bitz", {
+        "en": ("Bitz: a pixel cat for iPhone and iPad", "Bitz is a tiny pixel cat who moves into your iPhone and iPad. Free to download on the App Store, with optional in-app purchases. Coming soon to Google Play."),
+        "tr": ("Bitz: iPhone ve iPad için piksel kedi", "Bitz, iPhone ve iPad'ine taşınan minik bir piksel kedi. App Store'dan ücretsiz indir; uygulama içi satın alımlar isteğe bağlı. Yakında Google Play'de."),
+        "de": ("Bitz: eine Pixelkatze für iPhone und iPad",
+               "Bitz ist eine kleine Pixelkatze, die auf dein iPhone und iPad zieht. Kostenlos im App Store, mit optionalen In-App-Käufen. Demnächst bei Google Play."),
+        "fr": ("Bitz\u00a0: un chat en pixels pour iPhone et iPad",
+               "Bitz est un petit chat en pixels qui s’installe sur ton iPhone et ton iPad. Gratuit sur l’App Store, avec des achats intégrés facultatifs. Bientôt sur Google Play."),
+    }, icon="bitz", scripts=["stage", "carousel"])
+    + localized("planet", "/PlanetTheory/", "planet", {
+        "en": ("Planet Theory: coming soon", "Planet Theory by GibPlay Studios. Coming soon."),
+        "tr": ("Planet Theory: yakında", "GibPlay Studios'tan Planet Theory. Yakında."),
+        "de": ("Planet Theory: demnächst", "Planet Theory von GibPlay Studios. Demnächst."),
+        "fr": ("Planet Theory\u00a0: bientôt", "Planet Theory, de GibPlay Studios. Bientôt."),
+    }, theme="studio")
+    + [
+        {"src": "support.html", "out": "Bitz/support/index.html", "path": "/Bitz/support/", "lang": "en", "section": "support",
+         "alternates": doc_urls("/Bitz/support/"), "bilingual": True, "icon": "bitz",
+         "title": "Bitz Support", "description": "Help and contact for Bitz: purchases, restoring packs, your cat's save, widgets, the Charging Room, Health and Nearby Friends. Türkçe destek de bu sayfada."},
+        {"src": "support.de.html", "out": "Bitz/support/de/index.html", "path": "/Bitz/support/de/", "lang": "de", "section": "support",
+         "alternates": doc_urls("/Bitz/support/"), "icon": "bitz", "title": "Bitz-Support",
+         "description": "Hilfe und Kontakt zu Bitz: Käufe, Pakete wiederherstellen, Spielstand, Widgets, Ladezimmer, Health und Freunde in der Nähe."},
+        {"src": "support.fr.html", "out": "Bitz/support/fr/index.html", "path": "/Bitz/support/fr/", "lang": "fr", "section": "support",
+         "alternates": doc_urls("/Bitz/support/"), "icon": "bitz", "title": "Assistance Bitz",
+         "description": "Aide et contact pour Bitz\u00a0: achats, restauration des packs, sauvegarde, widgets, Coin recharge, Santé et Amis à proximité."},
+        {"src": "privacy.html", "out": "Bitz/privacy/index.html", "path": "/Bitz/privacy/", "lang": "en", "section": "privacy",
+         "alternates": doc_urls("/Bitz/privacy/"), "bilingual": True, "icon": "bitz",
+         "title": "Bitz Privacy Policy", "description": "How the Bitz app, its widgets and the Bitz web pages handle information. Türkçe gizlilik politikası da bu sayfada."},
+        {"src": "privacy.de.html", "out": "Bitz/privacy/de/index.html", "path": "/Bitz/privacy/de/", "lang": "de", "section": "privacy",
+         "alternates": doc_urls("/Bitz/privacy/"), "icon": "bitz", "title": "Datenschutzerklärung für Bitz",
+         "description": "Wie die App Bitz, ihre Widgets und die Bitz-Webseiten mit Informationen umgehen."},
+        {"src": "privacy.fr.html", "out": "Bitz/privacy/fr/index.html", "path": "/Bitz/privacy/fr/", "lang": "fr", "section": "privacy",
+         "alternates": doc_urls("/Bitz/privacy/"), "icon": "bitz", "title": "Politique de confidentialité de Bitz",
+         "description": "Comment l’app Bitz, ses widgets et les pages web de Bitz traitent les informations."},
+        {"src": "404.html", "out": "404.html", "path": "/404.html", "lang": "en", "section": "404", "noindex": True,
+         "alternates": {}, "scripts": ["notfound"],
+         "title": "Page not found · GibPlay Studios",
+         "description": "This page doesn't exist on gibplay.com."},
+    ]
+)
 
 T = {
     "en": {
         "skip": "Skip to content", "home": "/", "bitz": "/Bitz/", "support": "/Bitz/support/", "privacy": "/Bitz/privacy/",
-        "nav_label": "Main", "nav_bitz": "Bitz", "nav_support": "Support", "nav_privacy": "Privacy",
-        "brand_label": "GibPlay Studios home",
+        "planet": "/PlanetTheory/", "nav_label": "Main", "nav_support": "Support", "nav_privacy": "Privacy",
+        "brand_label": "GibPlay Studios home", "menu": "Menu", "language": "Language: English",
+        "games": "Games", "about": "About", "contact": "Contact", "soon": "Coming soon", "out_now": "Out now",
         "footer_about": "An independent game studio making games for iPhone, iPad and Android.",
-        "footer_game": "Games", "footer_contact": "Contact", "footer_language": "Language",
-        "footer_support_text": "Questions about Bitz? Start with", "footer_support_link": "Bitz Support",
-        "legal": "Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries. "
-                 "App Store is a service mark of Apple Inc., registered in the U.S. and other countries. iPadOS is a trademark of Apple Inc. "
-                 "IOS is a trademark or registered trademark of Cisco in the U.S. and other countries and is used under license. "
+        "footer_bitz": "Bitz, the pixel cat", "footer_store": "Bitz on the App Store", "footer_play": "Bitz on Google Play: coming soon",
+        "footer_help": "Support", "footer_support": "Bitz support", "footer_privacy": "Bitz privacy policy", "footer_language": "Language",
+        "marks_title": "Trademarks",
+        "marks": "Apple, the Apple logo, App Store, iPhone, iPad and iPadOS are trademarks of Apple Inc. "
                  "Google Play and Android are trademarks of Google LLC.",
-        "footer_store": "Bitz on the App Store",
-        "home_name": "Studio",
     },
     "tr": {
         "skip": "İçeriğe geç", "home": "/tr/", "bitz": "/Bitz/tr/", "support": "/Bitz/support/#tr", "privacy": "/Bitz/privacy/#tr",
-        "nav_label": "Ana menü", "nav_bitz": "Bitz", "nav_support": "Destek", "nav_privacy": "Gizlilik",
-        "brand_label": "GibPlay Studios ana sayfa",
+        "planet": "/PlanetTheory/tr/", "nav_label": "Ana menü", "nav_support": "Destek", "nav_privacy": "Gizlilik",
+        "brand_label": "GibPlay Studios ana sayfa", "menu": "Menü", "language": "Dil: Türkçe",
+        "games": "Oyunlar", "about": "Hakkında", "contact": "İletişim", "soon": "Yakında", "out_now": "Yayında",
         "footer_about": "iPhone, iPad ve Android için oyunlar yapan bağımsız bir oyun stüdyosu.",
-        "footer_game": "Oyunlar", "footer_contact": "İletişim", "footer_language": "Dil",
-        "footer_support_text": "Bitz hakkında bir sorun mu var? Önce şuraya bak:", "footer_support_link": "Bitz Destek",
-        "legal": "Apple, Apple logosu, iPhone ve iPad, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli ticari markalarıdır. "
-                 "App Store, Apple Inc.'in ABD'de ve diğer ülkelerde tescilli hizmet markasıdır. iPadOS, Apple Inc.'in ticari markasıdır. "
-                 "IOS, Cisco'nun ABD'de ve diğer ülkelerde ticari markası veya tescilli ticari markasıdır ve lisansla kullanılmaktadır. "
+        "footer_bitz": "Bitz, piksel kedi", "footer_store": "Bitz App Store'da", "footer_play": "Bitz Google Play'de: yakında",
+        "footer_help": "Destek", "footer_support": "Bitz destek", "footer_privacy": "Bitz gizlilik politikası", "footer_language": "Dil",
+        "marks_title": "Ticari markalar",
+        "marks": "Apple, Apple logosu, App Store, iPhone, iPad ve iPadOS, Apple Inc.'in ticari markalarıdır. "
                  "Google Play ve Android, Google LLC'nin ticari markalarıdır.",
-        "footer_store": "Bitz App Store'da",
-        "home_name": "Stüdyo",
+    },
+    "de": {
+        "skip": "Zum Inhalt", "home": "/de/", "bitz": "/Bitz/de/", "support": "/Bitz/support/de/", "privacy": "/Bitz/privacy/de/",
+        "planet": "/PlanetTheory/de/", "nav_label": "Hauptmenü", "nav_support": "Support", "nav_privacy": "Datenschutz",
+        "brand_label": "GibPlay Studios Startseite", "menu": "Menü", "language": "Sprache: Deutsch",
+        "games": "Spiele", "about": "Über uns", "contact": "Kontakt", "soon": "Demnächst", "out_now": "Jetzt erhältlich",
+        "footer_about": "Ein unabhängiges Spielestudio, das Spiele für iPhone, iPad und Android macht.",
+        "footer_bitz": "Bitz, die Pixelkatze", "footer_store": "Bitz im App Store", "footer_play": "Bitz bei Google Play: demnächst",
+        "footer_help": "Hilfe", "footer_support": "Bitz-Support", "footer_privacy": "Datenschutzerklärung für Bitz", "footer_language": "Sprache",
+        "marks_title": "Marken",
+        "marks": "Apple, das Apple Logo, App Store, iPhone, iPad und iPadOS sind Marken von Apple Inc. "
+                 "Google Play und Android sind Marken von Google LLC.",
+    },
+    "fr": {
+        "skip": "Aller au contenu", "home": "/fr/", "bitz": "/Bitz/fr/", "support": "/Bitz/support/fr/", "privacy": "/Bitz/privacy/fr/",
+        "planet": "/PlanetTheory/fr/", "nav_label": "Menu principal", "nav_support": "Assistance", "nav_privacy": "Confidentialité",
+        "brand_label": "Accueil GibPlay Studios", "menu": "Menu", "language": "Langue\u00a0: français",
+        "games": "Jeux", "about": "À propos", "contact": "Contact", "soon": "Bientôt", "out_now": "Disponible",
+        "footer_about": "Un studio de jeux indépendant qui crée des jeux pour iPhone, iPad et Android.",
+        "footer_bitz": "Bitz, le chat en pixels", "footer_store": "Bitz sur l’App Store", "footer_play": "Bitz sur Google Play\u00a0: bientôt",
+        "footer_help": "Aide", "footer_support": "Assistance Bitz", "footer_privacy": "Confidentialité de Bitz", "footer_language": "Langue",
+        "marks_title": "Marques",
+        "marks": "Apple, le logo Apple, App Store, iPhone, iPad et iPadOS sont des marques d’Apple Inc. "
+                 "Google Play et Android sont des marques de Google LLC.",
     },
 }
 
@@ -103,25 +164,33 @@ def email_link(address=EMAIL, label=None):
 
 def app_store_url(lang):
     """The listing in the storefront that matches the page's language."""
-    return RELEASE["appStoreUrl"] if lang == "en" else RELEASE["appStoreUrlTr"]
+    return RELEASE["appStoreUrl" + tx(lang, "", "Tr", "De", "Fr")]
 
 
 def store_badge(lang):
-    """Apple's official localized badge, unmodified (docs/RELEASE_BUTTON.md)."""
-    badge = f"/assets/img/app-store-badge-{lang}.svg"
+    """Apple's official localized badge, unmodified (docs/RELEASE_BUTTON.md). The English one stands in until a
+    language's own badge has been added."""
+    code = lang if (ROOT / f"assets/img/app-store-badge-{lang}.svg").exists() else "en"
+    badge = f"/assets/img/app-store-badge-{code}.svg"
     if not (ROOT / badge.lstrip("/")).exists():
         raise SystemExit(f"{badge} is missing. Add Apple's official badge first (docs/RELEASE_BUTTON.md).")
-    alt = "Download on the App Store" if lang == "en" else "App Store'dan İndirin"
+    alt = tx(lang, "Download on the App Store", "App Store'dan İndirin", "Laden im App Store", "Télécharger dans l’App Store")
     return (f'<a class="store-badge" href="{app_store_url(lang)}">'
-            f'<img src="{badge}" alt="{alt}" width="{BADGE_WIDTH[lang]}" height="40"></a>')
+            f'<img src="{badge}" alt="{alt}" width="{BADGE_WIDTH[code]}" height="40"></a>')
 
 
 def availability_note(lang):
     r = RELEASE
-    if lang == "en":
-        return f"Free to download, with optional in-app purchases. For {r['devices']} with {r['minimumOS']} or later. Coming soon to Google Play."
-    return (f"Ücretsiz indirilir; uygulama içi satın alımlar isteğe bağlıdır. "
-            f"{r['minimumOSTr']} ya da sonrası yüklü {r['devicesTr']} için. Yakında Google Play'de.")
+    return tx(
+        lang,
+        f"Free to download, with optional in-app purchases. For {r['devices']} with {r['minimumOS']} or later. Coming soon to Google Play.",
+        f"Ücretsiz indirilir; uygulama içi satın alımlar isteğe bağlıdır. "
+        f"{r['minimumOSTr']} ya da sonrası yüklü {r['devicesTr']} için. Yakında Google Play'de.",
+        # The app itself is in English and Turkish (App Store, version 1.1). Drop the last sentence when it speaks German / French.
+        "Kostenlos, mit optionalen In-App-Käufen. Für iPhone und iPad ab iOS 17 oder iPadOS 17. Demnächst bei Google Play. "
+        "Die App ist zurzeit auf Englisch und Türkisch.",
+        "Gratuit, avec des achats intégrés facultatifs. Pour iPhone et iPad avec iOS 17 ou iPadOS 17 et versions ultérieures. "
+        "Bientôt sur Google Play. L’app est pour l’instant en anglais et en turc.")
 
 
 def release_block(lang):
@@ -135,8 +204,8 @@ def release_compact(lang):
 
 
 def release_short(lang):
-    label = "Available on the App Store" if lang == "en" else "App Store'da yayında"
-    soon = "Coming soon to Google Play" if lang == "en" else "Yakında Google Play'de"
+    label = tx(lang, "Available on the App Store", "App Store'da yayında", "Im App Store erhältlich", "Disponible sur l’App Store")
+    soon = tx(lang, "Coming soon to Google Play", "Yakında Google Play'de", "Demnächst bei Google Play", "Bientôt sur Google Play")
     return f'<a href="{app_store_url(lang)}">{label}</a> <span class="sep" aria-hidden="true">·</span> {soon}'
 
 
@@ -148,8 +217,10 @@ PLANET_IMAGE_MISSING = False
 def planet_art(lang):
     """The Planet Theory card art (the game's app icon art), or a visible slot if the file is missing."""
     global PLANET_IMAGE_MISSING
-    alt = ("A small green planet with lakes, two trees, a house and a golden ring with a satellite." if lang == "en"
-           else "Gölleri, iki ağacı, bir evi ve uydulu altın halkası olan küçük yeşil bir gezegen.")
+    alt = tx(lang, "A small green planet with lakes, two trees, a house and a golden ring with a satellite.",
+             "Gölleri, iki ağacı, bir evi ve uydulu altın halkası olan küçük yeşil bir gezegen.",
+             "Ein kleiner grüner Planet mit Seen, zwei Bäumen, einem Haus und einem goldenen Ring mit Satellit.",
+             "Une petite planète verte avec des lacs, deux arbres, une maison et un anneau doré avec un satellite.")
     if (ROOT / PLANET_IMAGE.lstrip("/")).exists() and (ROOT / PLANET_SATELLITE.lstrip("/")).exists():
         sat = f'<img src="{PLANET_SATELLITE}" alt="" width="900" height="900">'
         return (f'<div class="game-art soon-art"><div class="orbit">'
@@ -191,20 +262,24 @@ def head(page):
             if "#" in alt_path:
                 continue  # one bilingual page: no separate alternate URL
             lines.append(f'<link rel="alternate" hreflang="{alt_lang}" href="{SITE + alt_path}">')
-        if "en" in page["alternates"] and "#" not in page["alternates"].get("tr", ""):
+        if "en" in page["alternates"]:
             lines.append(f'<link rel="alternate" hreflang="x-default" href="{SITE + page["alternates"]["en"]}">')
     og_image = SITE + "/assets/bitz/art/og-bitz.png"
+    og_alt = tx(lang, "Bitz the pixel cat sitting on the rug in a cozy autumn living room",
+                "Bitz adlı piksel kedi, sonbahar renklerindeki sıcacık salonda halının üstünde oturuyor",
+                "Die Pixelkatze Bitz sitzt auf dem Teppich eines gemütlichen herbstlichen Wohnzimmers",
+                "Bitz, le chat en pixels, assis sur le tapis d’un salon douillet en automne")
     lines += [
         f'<meta property="og:type" content="website">',
         f'<meta property="og:site_name" content="GibPlay Studios">',
         f'<meta property="og:title" content="{html.escape(page["title"])}">',
         f'<meta property="og:description" content="{html.escape(page["description"])}">',
         f'<meta property="og:url" content="{url}">',
-        f'<meta property="og:locale" content="{"en_US" if lang == "en" else "tr_TR"}">',
+        f'<meta property="og:locale" content="{OG_LOCALES[lang]}">',
         f'<meta property="og:image" content="{og_image}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{"Bitz the pixel cat sitting on the rug in a cozy autumn living room" if lang == "en" else "Bitz adlı piksel kedi, sonbahar renklerindeki sıcacık salonda halının üstünde oturuyor"}">',
+        f'<meta property="og:image:alt" content="{og_alt}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if bitz_icon:
@@ -223,7 +298,9 @@ def head(page):
             "@context": "https://schema.org", "@type": "Organization", "name": "GibPlay Studios",
             "url": SITE + "/", "logo": SITE + "/assets/img/gibplay-logo-512.png", "email": EMAIL,
         }) + "</script>")
+    lines.append(f'<link rel="stylesheet" href="/assets/css/xmas.css?v={XMAS_ASSET_VERSION}">')
     lines.append(f'<script src="/assets/js/header.js?v={ASSET_VERSION}"></script>')
+    lines.append(f'<script src="/assets/js/xmas.js?v={XMAS_ASSET_VERSION}"></script>')
     for script in page.get("scripts", []):
         if script == "stage":
             lines.append(f'<script src="/assets/bitz/art/stage.js?v={ASSET_VERSION}" defer></script>')
@@ -257,24 +334,23 @@ def header(page):
         return f'<li><a href="{t[key]}"{current}>{label}</a></li>'
 
     if page.get("theme") == "studio":
-        items = [("#games", "Games" if lang == "en" else "Oyunlar"), ("#about", "About" if lang == "en" else "Hakkında"),
-                 ("#contact", "Contact" if lang == "en" else "İletişim")]
+        items = [("#games", t["games"]), ("#about", t["about"]), ("#contact", t["contact"])]
         base = "" if section == "home" else t["home"]
         nav_items = "\n        ".join(f'<li><a href="{base}{href}">{label}</a></li>' for href, label in items)
     else:
-        nav_items = "\n        ".join([link('bitz', t['nav_bitz']), link('support', t['nav_support']), link('privacy', t['nav_privacy'])])
+        nav_items = "\n        ".join([link('bitz', 'Bitz'), link('support', t['nav_support']), link('privacy', t['nav_privacy'])])
 
     lang_html = ""
     if page["alternates"]:
         # A bilingual page holds both languages: English from the top (#main), Turkish from #tr.
-        hrefs = ({"en": "#main", "tr": "#tr"} if page.get("bilingual")
-                 else {"en": page["alternates"]["en"], "tr": page["alternates"]["tr"]})
-        current = {code: ' aria-current="true"' if code == lang else "" for code in ("en", "tr")}
+        hrefs = dict(page["alternates"])
+        if page.get("bilingual"):
+            hrefs.update({"en": "#main", "tr": "#tr"})
+        current = {code: ' aria-current="true"' if code == lang else "" for code in LANGS}
         options = "\n          ".join(
             f'<li><a href="{hrefs[code]}" hreflang="{code}" lang="{code}" data-lang="{code}"{current[code]}>'
-            f'<span>{name}</span>{CHECK_ICON}</a></li>'
-            for code, name in (("en", "English"), ("tr", "Türkçe")))
-        labels = {"en": "Language: English", "tr": "Dil: Türkçe"}
+            f'<span>{LANG_NAMES[code]}</span>{CHECK_ICON}</a></li>' for code in LANGS)
+        labels = {code: T[code]["language"] for code in LANGS}
         bilingual = " data-bilingual" if page.get("bilingual") else ""
         lang_html = f"""<div class="lang-menu"{bilingual}>
         <button class="icon-btn lang-btn" type="button" aria-expanded="false" aria-controls="lang-list"
@@ -283,7 +359,7 @@ def header(page):
           {options}
         </ul>
       </div>"""
-    menu_label = "Menu" if lang == "en" else "Menü"
+    menu_label = t["menu"]
     return f"""<a class="skip" href="#main">{t['skip']}</a>
 <header class="site-header">
   <div class="wrap header-row">
@@ -306,9 +382,9 @@ def header(page):
 
 def footer(page):
     lang, t = page["lang"], T[page["lang"]]
-    other = "tr" if lang == "en" else "en"
-    en_url = page["alternates"].get("en", "/")
-    tr_url = page["alternates"].get("tr", "/tr/")
+    languages = "\n        ".join(
+        f'<li><a href="{page["alternates"].get(code, T[code]["home"])}" hreflang="{code}" lang="{code}"'
+        f'{" aria-current=" + chr(34) + "true" + chr(34) if code == lang else ""}>{LANG_NAMES[code]}</a></li>' for code in LANGS)
     return f"""<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
@@ -319,33 +395,32 @@ def footer(page):
       <p>{t['footer_about']}</p>
     </div>
     <div>
-      <h2 class="footer-title">{t['footer_game']}</h2>
+      <h2 class="footer-title">{t['games']}</h2>
       <ul class="footer-links">
-        <li><a href="{t['bitz']}">{"Bitz, the pixel cat" if lang == "en" else "Bitz, piksel kedi"}</a></li>
-        <li><a href="{"/PlanetTheory/" if lang == "en" else "/PlanetTheory/tr/"}">Planet Theory</a></li>
+        <li><a href="{t['bitz']}">{t['footer_bitz']}</a></li>
         <li><a href="{app_store_url(lang)}">{t['footer_store']}</a></li>
-        <li>{"Bitz on Google Play: coming soon" if lang == "en" else "Bitz Google Play'de: yakında"}</li>
-        <li><a href="{t['support']}">{"Bitz support" if lang == "en" else "Bitz destek"}</a></li>
-        <li><a href="{t['privacy']}">{"Bitz privacy policy" if lang == "en" else "Bitz gizlilik politikası"}</a></li>
+        <li>{t['footer_play']}</li>
+        <li><a href="{t['planet']}">Planet Theory</a></li>
       </ul>
     </div>
     <div>
-      <h2 class="footer-title">{t['footer_contact']}</h2>
+      <h2 class="footer-title">{t['footer_help']}</h2>
       <ul class="footer-links">
         <li>{email_link()}</li>
-        <li>{t['footer_support_text']} <a href="{t['support']}">{t['footer_support_link']}</a></li>
+        <li><a href="{t['support']}">{t['footer_support']}</a></li>
+        <li><a href="{t['privacy']}">{t['footer_privacy']}</a></li>
       </ul>
     </div>
     <div>
       <h2 class="footer-title">{t['footer_language']}</h2>
       <ul class="footer-links">
-        <li><a href="{en_url}" hreflang="en" lang="en"{' aria-current="true"' if lang == 'en' else ''}>English</a></li>
-        <li><a href="{tr_url}" hreflang="tr" lang="tr"{' aria-current="true"' if lang == 'tr' else ''}>Türkçe</a></li>
+        {languages}
       </ul>
     </div>
   </div>
   <div class="wrap footer-legal">
-    <p>© {YEAR} GibPlay Studios. {t['legal']}</p>
+    <p>© {YEAR} GibPlay Studios</p>
+    <details><summary>{t['marks_title']}</summary><p>{t['marks']}</p></details>
   </div>
 </footer>"""
 
@@ -370,11 +445,13 @@ STUDIO_SHAPES = """<svg class="hero-shapes" viewBox="0 0 520 440" aria-hidden="t
 
 def studio_art(lang):
     """The hero carousel: one slide per game, rotated by assets/js/hero.js. Without JavaScript the first stays."""
-    en = lang == "en"
-    out_now, soon = ("Out now", "Coming soon") if en else ("Yayında", "Yakında")
-    planet_url = "/PlanetTheory/" if en else "/PlanetTheory/tr/"
-    show = (lambda name: f"Show {name}") if en else (lambda name: f"{name} görselini göster")
-    return f"""<div class="hero-carousel" data-hero role="group" aria-roledescription="carousel" aria-label="{"Our games" if en else "Oyunlarımız"}">
+    out_now, soon, planet_url = T[lang]["out_now"], T[lang]["soon"], T[lang]["planet"]
+    our_games = tx(lang, "Our games", "Oyunlarımız", "Unsere Spiele", "Nos jeux")
+
+    def show(name):
+        return tx(lang, f"Show {name}", f"{name} görselini göster", f"{name} zeigen", f"Afficher {name}")
+
+    return f"""<div class="hero-carousel" data-hero role="group" aria-roledescription="carousel" aria-label="{our_games}">
   <div class="hero-slides">
     <a class="hero-slide is-active" href="{T[lang]['bitz']}" aria-label="Bitz: {out_now}">
       <div class="hero-visual">
@@ -410,8 +487,8 @@ def fill(text, page):
         "{{release_short}}": release_short(lang),
         "{{release_compact}}": release_compact(lang),
         "{{email}}": email_link(),
-        "{{devices}}": RELEASE["devices"] if lang == "en" else RELEASE["devicesTr"],
-        "{{min_os}}": RELEASE["minimumOS"] if lang == "en" else RELEASE["minimumOSTr"],
+        "{{devices}}": RELEASE["devicesTr" if lang == "tr" else "devices"],
+        "{{min_os}}": RELEASE["minimumOSTr" if lang == "tr" else "minimumOS"],
     }
     for key, value in replacements.items():
         text = text.replace(key, value)
@@ -444,6 +521,11 @@ def build():
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
         + "\n".join(urls) + "\n</urlset>\n")
     print("wrote sitemap.xml")
+    sources = {item["file"]: item["sha256"] for item in json.loads((ROOT / "config/bitz-docs-source.json").read_text())["sources"]}
+    for path in sorted((ROOT / "src/pages").glob("*.html")):
+        made_from = re.match(r"<!-- translated-from: (\S+) (\w+)", path.read_text())
+        if made_from and sources.get(made_from[1]) != made_from[2]:
+            print(f"\n*** {path.name} translates an older {made_from[1]}: update it, then its first line. ***")
     if PLANET_IMAGE_MISSING:
         print("\n*** NOT READY TO PUBLISH: " + PLANET_IMAGE + " is missing (docs/PLANET_THEORY.md). ***")
 

@@ -6,8 +6,7 @@
   var match = /^\/bitz(\/.*)?$/i.exec(path);
   if (match && path.indexOf("/Bitz") !== 0) {
     var rest = (match[1] || "/").toLowerCase();
-    var known = { "/": "/Bitz/", "/tr/": "/Bitz/tr/", "/support/": "/Bitz/support/", "/privacy/": "/Bitz/privacy/",
-      "/tr": "/Bitz/tr/", "/support": "/Bitz/support/", "/privacy": "/Bitz/privacy/" };
-    if (known[rest]) window.location.replace(known[rest] + window.location.hash);
+    if (rest.slice(-1) !== "/") rest += "/";
+    if (/^\/((tr|de|fr)\/)?$|^\/(support|privacy)\/((de|fr)\/)?$/.test(rest)) window.location.replace("/Bitz" + rest + window.location.hash);
   }
 })();

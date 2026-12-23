@@ -25,12 +25,13 @@ Bitz is on the App Store. `config/release.json` holds what the site says about i
 
 ## Badges
 
-`assets/img/app-store-badge-en.svg` and `assets/img/app-store-badge-tr.svg` are Apple's black "Download on the App
+`assets/img/app-store-badge-en.svg`, `-tr.svg`, `-de.svg` and `-fr.svg` are Apple's black "Download on the App
 Store" badges, unmodified, from Apple's marketing tools (linked from
 https://developer.apple.com/app-store/marketing/guidelines/):
 
 - `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us`
 - `https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/tr-tr`
+- the same address ending in `de-de` and `fr-fr`
 
 Apple's rules used here: the badge is at least 40px high on screen (the site uses 48px), with clear space of a quarter
 of its height (12px). Don't recolour, crop, animate or translate it. Every footer carries Apple's credit line.

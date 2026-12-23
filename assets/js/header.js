@@ -59,14 +59,16 @@
         if (!link.hasAttribute("data-base")) link.setAttribute("data-base", link.getAttribute("href"));
         var base = link.getAttribute("data-base");
         var href = base;
-        if (bilingual) {
+        if (base.charAt(0) === "/" && section) {
+          // Another page. Sections share their IDs; the Turkish half of a bilingual page prefixes them with "tr-".
+          var id = section === "tr" ? "" : section.replace(/^tr-/, "");
+          if (id) href = base + (base.indexOf("#") < 0 ? "#" : "-") + id;
+        } else if (bilingual) {
           if (section) {
             var plain = section.replace(/^tr-/, "");
             var target = code === "tr" ? (section === "tr" ? "tr" : "tr-" + plain) : (section === "tr" ? "main" : plain);
             if (document.getElementById(target)) href = "#" + target;
           }
-        } else if (section) {
-          href = base + "#" + section;  // the localized pages share their section IDs
         }
         link.setAttribute("href", href);
       });

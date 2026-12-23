@@ -1,0 +1,123 @@
+/* Christmas version. Every rule needs html.xmas, which assets/js/xmas.js sets from 1 December to 6 January. */
+
+/* Winter colours, so white snow shows. */
+.xmas body.theme-studio {
+  --bg: #e9f2f9; --bg-warm: #dbe8f3; --line: #c5d7e6; --muted: #525a63; --link: #a52a48;
+  --gradient: linear-gradient(100deg, #b3202f, #dc4350 55%, #e8833a);
+  background: none;
+}
+html.xmas { background: linear-gradient(#bdd4e8, #e4eef7 760px); }
+.xmas .theme-studio .site-header { background: rgba(240, 246, 251, 0.94); }
+/* The snow falls behind the text and cards, so backgrounds in front of it are clear or see-through. */
+.xmas .theme-studio .hero::before { display: none; }
+.xmas .theme-studio .section-warm, .xmas .page-home .xmas-scene { background: rgba(176, 203, 226, 0.32); }
+html.xmas-dark { background: #0c1126; }
+.xmas .page-planet .planet-page, .xmas .page-planet .xmas-scene { background: none; }
+.xmas .theme-studio .btn-primary { background: #b3202f; border-color: #b3202f; }
+.xmas .theme-studio .btn-primary:hover { background: #941826; border-color: #941826; }
+.xmas .theme-studio .game-body .btn-primary { background: #3d2630; border-color: #3d2630; }
+.xmas .theme-studio main > .section:last-child { border-bottom: 0; }
+.xmas .theme-studio .site-footer { background: #fff; border-top: 0; padding-top: 20px; margin-top: -1px; position: relative; }
+@media (prefers-color-scheme: light) {
+  .xmas body.theme-bitz { --paper: #e6eff6; --paper-2: #d5e3ee; --rule: #bccfdd; background: none; }
+  .xmas .theme-bitz .section-alt { background: rgba(160, 192, 219, 0.28); }
+}
+
+@media (prefers-color-scheme: dark) {
+  html.xmas:has(.theme-bitz) { background: #211820; }
+  .xmas body.theme-bitz { background: none; }
+  .xmas .theme-bitz .section-alt { background: rgba(70, 52, 68, 0.4); }
+}
+
+/* String of lights under the header */
+.xmas-lights { position: absolute; z-index: -1; left: 0; right: 0; top: 100%; height: 24px; pointer-events: none; }
+.xmas-lights i { position: absolute; inset: 0; background: url("/assets/xmas/lights-a.svg") 0 0 / 144px 24px repeat-x; }
+.xmas-lights i + i { background-image: url("/assets/xmas/lights-b.svg"); }
+
+/* Snow: falling flakes, Santa and presents share one canvas; each pile has its own, in page coordinates. */
+.xmas-sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.xmas-piles { position: absolute; left: 0; top: 0; width: 100%; height: 0; z-index: 10; pointer-events: none; }
+.xmas-piles canvas { position: absolute; display: block; }
+
+/* Snowy ground on top of the footer */
+.xmas-scene { position: relative; height: 104px; overflow: hidden; }
+.xmas-scene svg { position: absolute; left: 0; bottom: -1px; width: 100%; height: 60px; max-width: none; }
+.xmas-scene .wrap { position: relative; height: 100%; }
+.xmas-scene img { position: absolute; bottom: 20px; width: auto; max-width: none; image-rendering: pixelated; }
+.xmas-scene .t1 { left: 24px; height: 80px; }
+.xmas-scene .t2 { left: 88px; height: 54px; bottom: 16px; }
+.xmas-scene .t3 { right: 24px; height: 66px; }
+.xmas-scene .man { right: 88px; height: 56px; bottom: 14px; }
+.xmas-scene p {
+  position: absolute; left: 160px; right: 160px; bottom: 10px; margin: 0; text-align: center;
+  color: #a01c2b; font-weight: 700; font-size: 1.05rem; line-height: 1.25;
+}
+@media (max-width: 640px) {
+  .xmas-scene .t2 { display: none; }
+  .xmas-scene .t1 { left: 14px; height: 62px; }
+  .xmas-scene .t3 { display: none; }
+  .xmas-scene .man { right: 16px; height: 48px; }
+  .xmas-scene p { left: 72px; right: 72px; bottom: 8px; font-size: 0.92rem; }
+}
+
+/* Santa hat on the Bitz icon in the carousel */
+.hero-chip .xmas-hat { position: absolute; left: 3px; top: -5px; width: 36px; border: 0; border-radius: 0; transform: rotate(-14deg); }
+
+/* The Bitz page: pine green and berry red, cream cards, gold accents. The same in light and dark mode. */
+html.xmas.xmas-green { background: #14503b; }
+.xmas body.page-bitz {
+  --paper: #14503b; --paper-2: #1d6249; --card: #fff8ee; --ink: #fff6e9; --ink-soft: #e6ead9; --line: #10231c; --rule: #3f7a62;
+  --terracotta: #b3202f; --terracotta-ink: #ffd57e; --focus: #ffe08a; --night: #0b2a20; --night-2: #133a2d; --plum-deep: #0b2a20;
+  color-scheme: light;
+}
+.xmas .page-bitz .section-alt { --paper-2: #7c1f2b; --ink-soft: #f6dfd3; background: rgba(152, 22, 40, 0.8); }
+.xmas .page-bitz .section-night .eyebrow, .xmas .page-bitz .section-night a { color: #ffd57e; }
+/* Cream cards and buttons keep dark text. */
+.xmas .page-bitz :is(.btn:not(.btn-primary), .seg, .panel, .wardrobe li, .icon-btn[aria-expanded="true"]), .xmas.js .page-bitz .lang-list {
+  --ink: #3d2630; --ink-soft: #6b4a55; --terracotta-ink: #9c1f2d; --paper: #f9efe1; --paper-2: #f2e2cb; color: #3d2630;
+}
+.xmas .page-bitz .trio h3::before { background: #ffd57e; }
+.xmas .page-bitz .seg button[aria-pressed="true"] { background: #b3202f; color: #fff8ee; }
+.xmas .page-bitz :is(.xmas-corner, .xmas-scene) :is(.tree, .t1, .t2, .t3) { filter: brightness(1.35); }
+.xmas .bitz-title { position: relative; }
+.bitz-title .xmas-hat { position: absolute; left: -13px; top: -19px; width: 52px; height: auto; border: 0; border-radius: 0; transform: rotate(-12deg); }
+.xmas .stage { position: relative; }
+/* Drawn on the room's own 160-pixel grid, so its pixels match the picture's. */
+.xmas .stage-frame .xmas-garland { inset: 0 0 auto; height: auto; pointer-events: none; }
+.xmas .stage-label { top: auto; bottom: 10px; }
+.xmas-corner { display: none; }
+.xmas-corner img { position: absolute; bottom: 0; image-rendering: pixelated; }
+@media (min-width: 1180px) {
+  .xmas-corner { display: block; position: absolute; right: 0; bottom: 60px; width: 160px; height: 104px; pointer-events: none; }
+  .xmas-corner .tree { right: 28px; height: 100px; }
+  .xmas-corner .snowman { left: 0; height: 60px; }
+  .xmas-corner .gift1 { right: 0; height: 30px; }
+  .xmas-corner .gift2 { right: 76px; height: 24px; }
+}
+.xmas .theme-bitz .eyebrow { display: flex; align-items: center; gap: 10px; }
+.xmas-mark { height: 26px; width: auto; margin: -8px 0; image-rendering: pixelated; }
+.xmas .theme-bitz .btn-primary { background: #b3202f; }
+/* Candy-cane edges between the sections */
+.xmas .theme-bitz .section-alt, .xmas .theme-bitz .section-night {
+  border-block: 8px solid; border-image: repeating-linear-gradient(115deg, #c62839 0 12px, #fff6ee 12px 24px) 8;
+}
+.xmas .section-night { position: relative; }
+.section-night .xmas-lights { z-index: 0; top: 0; }
+
+/* Pause button */
+.xmas-toggle {
+  position: fixed; right: 14px; bottom: 14px; z-index: 18; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1px solid #c5d7e6; background: #fff; color: #2f5f86; cursor: pointer; box-shadow: 0 4px 14px -4px rgba(20, 40, 60, 0.4);
+}
+.xmas-toggle svg { display: block; margin: auto; }
+.xmas-toggle[aria-pressed="true"] { color: #7d8791; }
+.xmas-toggle .slash { display: none; }
+.xmas-toggle[aria-pressed="true"] .slash { display: inline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-lights i { animation: xmas-twinkle 2.4s ease-in-out infinite alternate; }
+  .xmas-lights i + i { animation-delay: -2.4s; }
+  .xmas-still .xmas-lights i { animation: none; }
+}
+@keyframes xmas-twinkle { from { filter: brightness(1.12) saturate(1.2); } to { filter: brightness(0.72) saturate(0.75); } }
+@media print { .xmas-sky, .xmas-piles, .xmas-scene, .xmas-toggle, .xmas-lights { display: none; } }
