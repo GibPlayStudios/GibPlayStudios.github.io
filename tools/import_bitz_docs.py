@@ -68,6 +68,7 @@ ANCHORS = {
     "Support email and these web pages": "web", "Destek e-postası ve bu web sayfaları": "web",
     "Support email": "email", "Destek e-postası": "email",
     "These web pages": "hosting", "Bu web sayfaları": "hosting",
+    "Bitz on Android": "android", "Android'de Bitz": "android",
     "Providers and countries": "recipients", "Sağlayıcılar ve ülkeler": "recipients",
     "Charging Room and StandBy": "charging", "Şarj Odası ve StandBy": "charging",
     "Purposes, legal bases and retention": "basis", "Amaçlar, hukuki sebepler ve saklama süreleri": "basis",

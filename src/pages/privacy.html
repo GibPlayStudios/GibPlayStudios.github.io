@@ -1,4 +1,4 @@
-<!-- Imported from Bitz docs/site/privacy.html (sha256 12bec85d7a70c60e) by tools/import_bitz_docs.py. Edit the
+<!-- Imported from Bitz docs/site/privacy.html (sha256 9bb864c0ccccbcf9) by tools/import_bitz_docs.py. Edit the
      wording in the Bitz repository and re-import; only the layout lives here. -->
 <section class="doc-hero" aria-labelledby="privacy-heading">
   <div class="wrap">
@@ -21,6 +21,7 @@
       <li><a href="#nearby">Nearby Friends</a></li>
       <li><a href="#purchases">Purchases (Apple)</a></li>
       <li><a href="#apple">Information Apple shares</a></li>
+      <li><a href="#android">Bitz on Android</a></li>
       <li><a href="#web">Support email and web pages</a></li>
       <li><a href="#basis">Purposes, legal bases and retention</a></li>
       <li><a href="#rights">Your choices and rights</a></li>
@@ -31,13 +32,14 @@
   </nav>
 
   <article class="prose" aria-labelledby="privacy-heading">
-<p class="meta">Effective December 20, 2026 (Bitz 1.0, build 6 and later). Applies to the Bitz app and its widgets for iPhone and iPad, to
+<p class="meta">Effective December 24, 2026 (Bitz 1.0, build 6 and later). Applies to the Bitz app and its widgets for iPhone, iPad and Android, to
 the gibplay.com web pages, and to email sent to info@gibplay.com.</p>
 
-<div class="callout" id="short"><p><strong>In short:</strong> the Bitz app has no account, no ads, no analytics and no tracking, and there is
-no developer server: the app collects nothing for us and sends nothing to us. Its only link to us is email, and only if
+<div class="callout" id="short"><p><strong>In short:</strong> Bitz has no account and no developer server: the app sends nothing to us. On iPhone and
+iPad it has no ads, no analytics and no tracking. On Android it shows ads from Google AdMob, and Google receives technical
+data to deliver them; see <a href="#android">Bitz on Android</a>. Its only link to us is email, and only if
 you choose to write: writing to us is optional and Bitz works without it. We receive only emails you choose to send us, such as a
-Report. Your game is saved on your device. Purchases go through Apple's App Store, which processes them under
+Report. Your game is saved on your device. On iPhone and iPad, purchases go through Apple's App Store, which processes them under
 Apple's terms and gives us sales reports, not who you are. With Nearby Friends on, nearby players receive your
 cat's look under a code that changes each session, but not your names; your cat's name, your display name and
 your cat's permanent code go only to a player you invite or whose invitation you accept, and to the cats in a
@@ -106,6 +108,34 @@ every developer, not who you are.</p>
 developer crash reports and usage statistics about Bitz. Apple decides what these contain; Bitz adds
 nothing to them.</p>
 
+<h2 id="android">Bitz on Android</h2>
+<p>The rest of this policy also applies to the Android app, with these differences.</p>
+<ul>
+<li><strong>Ads (Google AdMob):</strong> the Android app shows full-screen ads from Google. We ask Google for
+non-personalised ads only, treated as child-directed and rated G. The app does not have permission to read
+your advertising ID. To show and measure ads and prevent fraud, Google's advertising software automatically collects your
+IP address (which can show your approximate location), your interactions with the app and its ads (such as launches and
+taps), diagnostics (such as crash logs and performance) and device identifiers such as the app set ID. It is
+encrypted in transit. Google handles it under <a href="https://policies.google.com/privacy">Google's Privacy
+Policy</a>. We see ad reports with totals, not who you are. Bitz never gives Google's advertising software your cat, names, friends or
+steps.</li>
+<li><strong>Purchases:</strong> nothing in the Android app is sold for real money.</li>
+<li><strong>Steps (optional):</strong> only if you allow it, Bitz reads today's step count from Health Connect
+for your walking goal and its star rewards. It writes nothing to Health Connect, never sends your steps to
+us or to advertisers, and never uses them for ads. The latest count is kept in your save, in the app's
+private storage, until it is replaced or you delete the app. You can withdraw access in Health Connect at any
+time.</li>
+<li><strong>Nearby Friends (optional, off by default):</strong> Android uses Google Play services' encrypted
+Nearby Connections over Bluetooth and Wi-Fi. Other players receive the same as described under Nearby
+Friends. On Android 12L and older, the system asks for location permission to find nearby phones; Bitz never
+reads your location.</li>
+<li><strong>Backups:</strong> if Android backup is on, Google may keep a copy of your save, including the latest
+step count, in your Google Account. You can turn this off in Android settings. Deleting Bitz removes the save
+from the device, not from that backup.</li>
+<li><strong>Information Google shares with developers:</strong> Google Play gives us download figures and,
+depending on your device settings, crash and performance reports. Google decides what these contain.</li>
+</ul>
+
 <h2 id="web">Support email and these web pages</h2>
 <h3 id="email">Support email</h3>
 <ul>
@@ -144,7 +174,8 @@ addresses; we don't use them to identify visitors. The pages set no cookies and 
 scripts.</p>
 <h3 id="recipients">Providers and countries</h3>
 <p>The providers above are Cloudflare (email routing and website delivery), Google (Gmail), Brevo (sending our
-replies) and GitHub (website hosting), plus Apple for purchases and anything Apple shares with developers. We
+replies) and GitHub (website hosting), plus Apple for purchases and anything Apple shares with developers, and, on
+Android, Google for ads (AdMob) and Google Play. We
 pass personal data to them only for these purposes, which means it is transferred abroad: they may process it
 outside your country, including in the United States. For email, this happens only when you choose to write to us, so
 please share only what we need to help you. Brevo states that it hosts
@@ -153,8 +184,8 @@ customer data in France and Belgium and that some of its own service providers a
 <h2 id="basis">Purposes, legal bases and retention</h2>
 <p>The Turkish Personal Data Protection Law (KVKK, No. 6698) asks us to say why we process personal data, on which
 legal basis, how we collect it and how long we keep it. The Bitz app itself sends us nothing, so this covers support
-email and these web pages. We collect the data electronically: through the email you send us and, for the web
-pages, automatically through our hosting providers.</p>
+email, these web pages and the ads in the Android app. The data is collected electronically: through the email you send us, for the web
+pages automatically through our hosting providers, and for ads automatically by Google's software in the Android app.</p>
 <ul>
 <li><strong>Answering questions about Bitz and your purchases</strong> (your email address, name, message and
 attachments): necessary for the performance of the licence agreement for Bitz between you and us (KVKK art.
@@ -165,6 +196,9 @@ Nearby Friends safe, without overriding your rights (KVKK art. 5(2)(f)). Retenti
 <li><strong>Delivering and protecting these web pages</strong> (IP address, browser details, the page requested,
 reports of failed page loads): our legitimate interest in running a working and secure website (KVKK art.
 5(2)(f)). Kept by GitHub and Cloudflare under their own retention periods.</li>
+<li><strong>Showing ads in the Android app</strong> (the technical data listed under
+<a href="#android">Bitz on Android</a>): our legitimate interest in funding a free game with non-personalised ads,
+without overriding your rights (KVKK art. 5(2)(f)). Kept by Google under its own retention periods.</li>
 <li><strong>Legal claims and obligations:</strong> where needed to establish, exercise or defend a legal claim
 (KVKK art. 5(2)(e)) or to comply with a legal obligation (KVKK art. 5(2)(ç)), we keep the relevant messages until
 the matter is closed.</li>
@@ -174,7 +208,7 @@ the matter is closed.</li>
 <p>You can turn Health access off in Settings › Privacy &amp; Security › Health › Bitz or in Bitz (Settings ›
 Steps &amp; Health), turn Nearby Friends off, and delete everything Bitz saved on your device by deleting the
 app (with its widgets). Deleting the app does not delete backup files you exported, your device backups, or
-the copies of your public card that other players' devices keep. Outside the app, the personal data we handle as the developer is
+the copies of your public card that other players' devices keep. Outside the app, the personal data we hold as the developer is
 support email: the messages and replies themselves, and the related delivery records at Cloudflare and Brevo.</p>
 <p>You can ask us, at info@gibplay.com, whether we process your personal data and for what purpose, who we have
 passed it to (including abroad), to correct or delete it, and to tell those recipients about the correction or
@@ -189,7 +223,8 @@ the Personal Data Protection Authority, KVKK).</p>
 <h2 id="children">Children</h2>
 <p>Bitz is a general-audience game. The developer does not receive personal information from anyone through
 the app. Nearby Friends is off by default; if a child uses it, the names they type are shown to players
-they invite or whose invitation they accept, so a nickname is best. If you believe a child has emailed us personal information, contact us and
+they invite or whose invitation they accept, so a nickname is best. On Android, Bitz is intended for players aged 13
+and over, and every ad request asks Google to treat the player as a child. If you believe a child has emailed us personal information, contact us and
 we will delete it.</p>
 
 <h2 id="changes">Changes</h2>
@@ -200,13 +235,14 @@ where the law requires it.</p>
     <section class="section-lang" id="tr" lang="tr" aria-labelledby="privacy-tr-heading">
       <h1 id="privacy-tr-heading">Gizlilik Politikası</h1>
       <nav class="lang-nav" aria-label="Sayfalar"><a href="/Bitz/tr/">Bitz</a><a href="/Bitz/support/#tr">Destek</a><a href="#main" hreflang="en" lang="en">English</a></nav>
-<p class="meta">Yürürlük tarihi: 20 Aralık 2026 (Bitz 1.0, yapı 6 ve sonrası). iPhone ve iPad için Bitz uygulamasını ve widget'larını,
+<p class="meta">Yürürlük tarihi: 24 Aralık 2026 (Bitz 1.0, yapı 6 ve sonrası). iPhone, iPad ve Android için Bitz uygulamasını ve widget'larını,
 gibplay.com web sayfalarını ve info@gibplay.com adresine gönderilen e-postaları kapsar.</p>
 
-<div class="callout" id="tr-short"><p><strong>Kısaca:</strong> Bitz uygulamasında hesap, reklam, analiz ya da takip yok ve bir geliştirici
-sunucusu da yok: uygulama bizim için hiçbir veri toplamaz ve bize hiçbir şey göndermez. Bizimle tek bağlantısı e-postadır ve
+<div class="callout" id="tr-short"><p><strong>Kısaca:</strong> Bitz'de hesap ve geliştirici sunucusu yok: uygulama bize hiçbir şey göndermez.
+iPhone ve iPad'de reklam, analiz ya da takip yoktur. Android'de Google AdMob reklamları gösterilir ve Google bunları sunmak için
+teknik veriler alır; bkz. <a href="#tr-android">Android'de Bitz</a>. Bizimle tek bağlantısı e-postadır ve
 bu da yalnızca yazmayı seçersen olur: bize yazmak isteğe bağlıdır, Bitz onsuz da çalışır. Yalnızca bize göndermeyi seçtiğin e-postaları (örneğin
-Bildir) alırız. Oyunun cihazında saklanır. Satın alımlar Apple'ın App Store'u üzerinden yapılır; Apple bunları
+Bildir) alırız. Oyunun cihazında saklanır. iPhone ve iPad'de satın alımlar Apple'ın App Store'u üzerinden yapılır; Apple bunları
 kendi koşullarıyla işler ve bize kim olduğunu değil, satış raporlarını verir. Yakındaki Arkadaşlar açıkken
 yakındaki oyuncular kedinin görünümünü her oturumda değişen bir kodla alır, adlarını almaz; kedinin adı, görünen
 adın ve kedinin kalıcı kodu yalnızca davet ettiğin ya da davetini kabul ettiğin oyuncuya ve katıldığın bir
@@ -272,6 +308,34 @@ Connect'in her geliştiriciye verdiği satış raporlarını görür; kim olduğ
 Bitz hakkında çökme raporları ve kullanım istatistikleri verebilir. Bunların içeriğine Apple karar verir;
 Bitz bunlara hiçbir şey eklemez.</p>
 
+<h2 id="tr-android">Android'de Bitz</h2>
+<p>Bu politikanın geri kalanı, aşağıdaki farklarla Android uygulaması için de geçerlidir.</p>
+<ul>
+<li><strong>Reklamlar (Google AdMob):</strong> Android uygulaması Google'ın tam ekran reklamlarını gösterir.
+Google'dan yalnızca kişiselleştirilmemiş, çocuklara yönelik sayılan ve G derecelendirmeli reklamlar isteriz.
+Uygulamanın reklam kimliğini okuma izni yoktur. Google'ın reklam yazılımı; reklamları göstermek, ölçmek ve
+sahteciliği önlemek için IP adresini (yaklaşık konumunu gösterebilir), uygulama ve reklamlarla etkileşimlerini
+(açılış ve dokunma gibi), tanılama bilgilerini (kilitlenme kayıtları ve performans gibi) ve uygulama grubu
+kimliği (app set ID) gibi cihaz tanımlayıcılarını otomatik olarak toplar. Bunlar şifreli iletilir. Google bu verileri
+<a href="https://policies.google.com/privacy?hl=tr">Google Gizlilik Politikası</a> kapsamında işler. Biz kim olduğunu
+değil, toplamları içeren reklam raporlarını görürüz. Bitz; kedini, adları, arkadaşlarını ya da adımlarını Google'ın reklam
+yazılımına asla vermez.</li>
+<li><strong>Satın alımlar:</strong> Android uygulamasında gerçek parayla satılan hiçbir şey yoktur.</li>
+<li><strong>Adımlar (isteğe bağlı):</strong> yalnızca izin verirsen Bitz, yürüyüş hedefin ve yıldız ödüllerin için
+bugünkü adım sayını Health Connect'ten okur. Health Connect'e hiçbir şey yazmaz, adımlarını bize ya da
+reklamcılara göndermez ve reklam için kullanmaz. Son sayı, yenisiyle değişene ya da uygulamayı silene kadar uygulamanın
+özel depolama alanındaki kaydında tutulur. İzni istediğin zaman Health Connect'ten geri alabilirsin.</li>
+<li><strong>Yakındaki Arkadaşlar (isteğe bağlı, varsayılan olarak kapalı):</strong> Android, Bluetooth ve Wi-Fi
+üzerinden Google Play hizmetlerinin şifreli Nearby Connections özelliğini kullanır. Diğer oyuncuların aldığı
+bilgiler Yakındaki Arkadaşlar bölümündekilerle aynıdır. Android 12L ve öncesinde sistem, yakındaki telefonları
+bulmak için konum izni ister; Bitz konumunu asla okumaz.</li>
+<li><strong>Yedekler:</strong> Android yedeklemesi açıksa Google, son adım sayısı dahil kaydının bir kopyasını
+Google Hesabında tutabilir. Bunu Android ayarlarından kapatabilirsin. Bitz'i silmek kaydı cihazdan siler, bu
+yedekten silmez.</li>
+<li><strong>Google'ın geliştiricilerle paylaştığı bilgiler:</strong> Google Play bize indirme sayılarını ve cihaz
+ayarlarına bağlı olarak kilitlenme ve performans raporlarını verir. Bunların içeriğine Google karar verir.</li>
+</ul>
+
 <h2 id="tr-web">Destek e-postası ve bu web sayfaları</h2>
 <h3 id="tr-email">Destek e-postası</h3>
 <ul>
@@ -312,7 +376,7 @@ ya da betik yüklemez.</p>
 <h3 id="tr-recipients">Sağlayıcılar ve ülkeler</h3>
 <p>Yukarıdaki sağlayıcılar Cloudflare (e-posta yönlendirme ve web sitesinin sunulması), Google (Gmail), Brevo
 (yanıtlarımızın gönderilmesi) ve GitHub'dır (web sitesi barındırma); satın alımlar ve geliştiricilerle
-paylaştıkları için Apple da bunlara dahildir. Kişisel verileri onlara yalnızca bu amaçlarla aktarırız; bu, verilerin
+paylaştıkları için Apple, Android'de ise reklamlar (AdMob) ve Google Play için Google da bunlara dahildir. Kişisel verileri onlara yalnızca bu amaçlarla aktarırız; bu, verilerin
 yurt dışına aktarılması anlamına gelir: bu sağlayıcılar bilgileri Amerika Birleşik Devletleri dahil ülken dışında
 işleyebilir. E-posta için bu yalnızca bize yazmayı seçtiğinde olur; bu yüzden lütfen yalnızca sana yardım etmemiz için
 gereken bilgileri paylaş. Brevo, müşteri verilerini Fransa ve Belçika'da barındırdığını ve kendi hizmet
@@ -321,9 +385,9 @@ sağlayıcılarından bazılarının Amerika Birleşik Devletleri'nde olduğunu 
 <h2 id="tr-basis">Amaçlar, hukuki sebepler ve saklama süreleri</h2>
 <p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK), kişisel verileri neden, hangi hukuki sebebe dayanarak ve
 hangi yöntemle işlediğimizi ve ne kadar sakladığımızı açıklamamızı ister. Bitz uygulaması bize kendiliğinden hiçbir
-veri göndermez; bu nedenle bu bölüm destek e-postalarını ve bu web sayfalarını kapsar. Verileri elektronik ortamda
-toplarız: bize gönderdiğin e-posta aracılığıyla ve web sayfaları için barındırma sağlayıcılarımız aracılığıyla
-otomatik olarak.</p>
+veri göndermez; bu nedenle bu bölüm destek e-postalarını, bu web sayfalarını ve Android uygulamasındaki reklamları kapsar. Veriler elektronik ortamda
+toplanır: bize gönderdiğin e-posta aracılığıyla, web sayfaları için barındırma sağlayıcılarımız aracılığıyla
+otomatik olarak ve reklamlar için Android uygulamasındaki Google yazılımı tarafından otomatik olarak.</p>
 <ul>
 <li><strong>Bitz ve satın alımların hakkındaki sorulara yanıt vermek</strong> (e-posta adresin, adın, mesajın ve
 eklerin): seninle aramızdaki Bitz lisans sözleşmesinin ifası için gerekli olması (KVKK m. 5/2-c). Saklama süresi: yukarıdaki <em>Ne kadar süre</em> maddesine bak.</li>
@@ -334,6 +398,10 @@ Saklama süresi: yukarıdaki <em>Ne kadar süre</em> maddesine bak.</li>
 <li><strong>Bu web sayfalarını sunmak ve korumak</strong> (IP adresi, tarayıcı bilgileri, istenen sayfa, yüklenemeyen
 sayfa bildirimleri): çalışan ve güvenli bir web sitesi işletme konusundaki meşru menfaatimiz (KVKK m. 5/2-f).
 GitHub ve Cloudflare tarafından kendi saklama süreleriyle saklanır.</li>
+<li><strong>Android uygulamasında reklam göstermek</strong> (<a href="#tr-android">Android'de Bitz</a> bölümünde
+sayılan teknik veriler): temel hak ve özgürlüklerine zarar vermemek kaydıyla, ücretsiz bir oyunu kişiselleştirilmemiş
+reklamlarla finanse etme konusundaki meşru menfaatimiz (KVKK m. 5/2-f). Google tarafından kendi saklama
+süreleriyle saklanır.</li>
 <li><strong>Hukuki talepler ve yükümlülükler:</strong> bir hakkın tesisi, kullanılması veya korunması için (KVKK m.
 5/2-e) ya da hukuki bir yükümlülüğü yerine getirmek için (KVKK m. 5/2-ç) gerektiğinde ilgili mesajları konu
 kapanana kadar saklarız.</li>
@@ -344,7 +412,7 @@ kapanana kadar saklarız.</li>
 ve Sağlık) kapatabilir, Yakındaki Arkadaşlar'ı kapatabilir ve uygulamayı (widget'larıyla birlikte) silerek
 Bitz'in cihazına kaydettiği her şeyi silebilirsin. Uygulamayı silmek; dışa aktardığın yedek dosyalarını,
 cihaz yedeklerini ya da diğer oyuncuların cihazlarında saklanan herkese açık kart kopyalarını silmez.
-Uygulama dışında geliştirici olarak işlediğimiz kişisel veriler destek e-postalarıdır: mesajların ve yanıtların
+Uygulama dışında geliştirici olarak tuttuğumuz kişisel veriler destek e-postalarıdır: mesajların ve yanıtların
 kendisi ile Cloudflare ve Brevo'daki ilgili gönderim kayıtları.</p>
 <p>info@gibplay.com adresinden bize yazarak kişisel verilerinin işlenip işlenmediğini ve hangi amaçla
 işlendiğini, yurt içinde veya yurt dışında kimlere aktarıldığını öğrenebilir, düzeltilmesini veya silinmesini ve
@@ -359,7 +427,8 @@ koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu, KVKK) şikâyet
 <h2 id="tr-children">Çocuklar</h2>
 <p>Bitz genel kitleye yönelik bir oyundur. Geliştirici, uygulama aracılığıyla hiç kimseden kişisel bilgi
 almaz. Yakındaki Arkadaşlar varsayılan olarak kapalıdır; bir çocuk kullanırsa yazdığı adlar davet ettiği ya
-da davetini kabul ettiği oyunculara gösterilir, bu yüzden bir takma ad en iyisidir. Bir çocuğun bize kişisel bilgi içeren bir
+da davetini kabul ettiği oyunculara gösterilir, bu yüzden bir takma ad en iyisidir. Android'de Bitz 13 yaş ve
+üzeri oyuncular içindir ve her reklam isteğinde Google'dan oyuncuya çocuk gibi davranmasını isteriz. Bir çocuğun bize kişisel bilgi içeren bir
 e-posta gönderdiğini düşünüyorsan bize yaz, sileriz.</p>
 
 <h2 id="tr-changes">Değişiklikler</h2>
