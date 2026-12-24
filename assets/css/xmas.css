@@ -49,15 +49,17 @@ html.xmas-dark { background: #0c1126; }
 .xmas-scene .t3 { right: 24px; height: 66px; }
 .xmas-scene .man { right: 88px; height: 56px; bottom: 14px; }
 .xmas-scene p {
-  position: absolute; left: 160px; right: 160px; bottom: 10px; margin: 0; text-align: center;
-  color: #a01c2b; font-weight: 700; font-size: 1.05rem; line-height: 1.25;
+  position: absolute; left: 160px; right: 160px; bottom: 58px; margin: 0; text-align: center; text-wrap: balance;
+  color: #a01c2b; font-weight: 750; font-size: 1.35rem; line-height: 1.25; letter-spacing: -0.01em;
 }
+.xmas .page-bitz .xmas-scene p { color: #ffd57e; }
+@media (prefers-color-scheme: dark) { .theme-bitz .xmas-scene p { color: #ffd57e; } }
 @media (max-width: 640px) {
   .xmas-scene .t2 { display: none; }
   .xmas-scene .t1 { left: 14px; height: 62px; }
   .xmas-scene .t3 { display: none; }
   .xmas-scene .man { right: 16px; height: 48px; }
-  .xmas-scene p { left: 72px; right: 72px; bottom: 8px; font-size: 0.92rem; }
+  .xmas-scene p { left: 76px; right: 76px; bottom: 50px; font-size: 1.05rem; }
 }
 
 /* Santa hat on the Bitz icon in the carousel */

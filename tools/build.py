@@ -27,7 +27,7 @@ ASSET_VERSION = "14"
 # The studio homepage has its own version, so homepage-only changes never touch the Bitz pages.
 STUDIO_ASSET_VERSION = "s20"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
-XMAS_ASSET_VERSION = "x12"
+XMAS_ASSET_VERSION = "x13"
 
 LANGS = ("en", "tr", "de", "fr")
 LANG_NAMES = {"en": "English", "tr": "Türkçe", "de": "Deutsch", "fr": "Français"}
