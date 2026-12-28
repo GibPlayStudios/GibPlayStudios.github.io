@@ -448,6 +448,10 @@ p { margin: 0 0 1em; }
 .footer-title { font: 700 0.78rem/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: #cdb5a8; margin: 6px 0 14px; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 0.96rem; }
 .footer-links a { display: inline-block; padding: 3px 0; }
+.footer-follow { margin-top: 22px; margin-bottom: 10px; }
+.footer-social { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #6b5660; border-radius: 12px; }
+.footer-social a:hover { border-color: currentColor; }
 .footer-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid #4a3a42; font-size: 0.85rem; color: #b9a196; }
 .footer-legal p { margin: 0; }
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
