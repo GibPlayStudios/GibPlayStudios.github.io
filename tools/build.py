@@ -36,12 +36,15 @@ SOCIAL = {
         "Instagram": "https://www.instagram.com/meetbitz/",
         "TikTok": "https://www.tiktok.com/@meetbitz",
         "Facebook": "https://www.facebook.com/profile.php?id=61597751632832",
+        "YouTube": "https://www.youtube.com/@GibPlayStudios",
     },
     "GibPlay": {
         "Instagram": "https://www.instagram.com/gibplay/",
     },
 }
 SOCIAL_SHOWN = "Bitz"
+# Whose account it is, where that isn't SOCIAL_SHOWN's own (for screen readers).
+SOCIAL_OWNER = {"YouTube": "GibPlay Studios"}
 SOCIAL_ICONS = {
     "Instagram": '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/>'
                  '<circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/>',
@@ -52,6 +55,8 @@ SOCIAL_ICONS = {
               ' 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
     "Facebook": '<path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14C17.174 2.097 15.943 2 14.643 2 11.928 2 10 3.657 10 6.7'
                 'v2.8H7v4h3V22h4z"/>',
+    "YouTube": '<rect x="2" y="5" width="20" height="14" rx="4.2" fill="none" stroke="currentColor" stroke-width="2"/>'
+               '<path fill="currentColor" d="M10 8.8v6.4l5.4-3.2z"/>',
 }
 
 LANGS = ("en", "tr", "de", "fr")
@@ -408,8 +413,12 @@ def header(page):
 def social_links(lang):
     name = SOCIAL_SHOWN
     title = tx(lang, f"Follow {name}", f"{name}'i takip edin", f"{name} folgen", f"Suivre {name}")
+    def label(site):
+        owner = SOCIAL_OWNER.get(site, name)
+        return tx(lang, f"{owner} on {site}", f"{owner} {site} hesabı", f"{owner} auf {site}", f"{owner} sur {site}")
+
     items = "\n        ".join(
-        f'<li><a href="{url}" aria-label="{tx(lang, f"{name} on {site}", f"{name} {site} hesabı", f"{name} auf {site}", f"{name} sur {site}")}">'
+        f'<li><a href="{url}" aria-label="{label(site)}">'
         f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">{SOCIAL_ICONS[site]}</svg></a></li>'
         for site, url in SOCIAL[name].items())
     return f"""<h2 class="footer-title footer-follow">{title}</h2>
