@@ -216,11 +216,9 @@ def availability_note(lang):
         f"Free to download, with optional in-app purchases. For {r['devices']} with {r['minimumOS']} or later. Coming soon to Google Play.",
         f"Ücretsiz indirilir; uygulama içi satın alımlar isteğe bağlıdır. "
         f"{r['minimumOSTr']} ya da sonrası yüklü {r['devicesTr']} için. Yakında Google Play'de.",
-        # The app itself is in English and Turkish (App Store, version 1.1). Drop the last sentence when it speaks German / French.
-        "Kostenlos, mit optionalen In-App-Käufen. Für iPhone und iPad ab iOS 17 oder iPadOS 17. Demnächst bei Google Play. "
-        "Die App ist zurzeit auf Englisch und Türkisch.",
+        "Kostenlos, mit optionalen In-App-Käufen. Für iPhone und iPad ab iOS 17 oder iPadOS 17. Demnächst bei Google Play.",
         "Gratuit, avec des achats intégrés facultatifs. Pour iPhone et iPad avec iOS 17 ou iPadOS 17 et versions ultérieures. "
-        "Bientôt sur Google Play. L’app est pour l’instant en anglais et en turc.")
+        "Bientôt sur Google Play.")
 
 
 def release_block(lang):
