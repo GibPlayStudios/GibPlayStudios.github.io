@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p1"
+PLAY_ASSET_VERSION = "p3"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -550,12 +550,14 @@ def play_page(lang):
     or Christmas version) so it loads fast inside social apps. Not in the sitemap or search results."""
     paths = urls("/Bitz/play/")
     words = {
-        "start": tx(lang, "Stroke Bitz", "Bitz'i okşa", "Streichle Bitz", "Caresse Bitz"),
+        "start": tx(lang, "Pet Bitz", "Bitz'i sev", "Bitz kraulen", "Caresser Bitz"),
         "purr": tx(lang, "Purrr… more!", "Mırrr… biraz daha!", "Schnurr … noch mal!", "Rrron… encore\u00a0!"),
         "jump": tx(lang, "Off to your Home Screen!", "Ana ekranına geliyor!", "Ab auf deinen Home-Bildschirm!",
                    "Direction ton écran d’accueil\u00a0!"),
         "end": tx(lang, "Bitz can live on your Home Screen.", "Bitz ana ekranında yaşayabilir.",
                   "Bitz kann auf deinem Home-Bildschirm wohnen.", "Bitz peut vivre sur ton écran d’accueil."),
+        "sound-on": tx(lang, "Purring sound: on", "Mırlama sesi: açık", "Schnurrton: an", "Ronronnement : activé"),
+        "sound-off": tx(lang, "Purring sound: off", "Mırlama sesi: kapalı", "Schnurrton: aus", "Ronronnement : désactivé"),
     }
     data = " ".join(f'data-{key}="{html.escape(value)}"' for key, value in words.items())
     title = tx(lang, "Play with Bitz, the pixel cat", "Piksel kedi Bitz ile oyna", "Spiel mit der Pixelkatze Bitz",
@@ -567,10 +569,12 @@ def play_page(lang):
              "Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.",
              "Bitz, un chat en pixels orange, dans un salon douillet.")
     store = tx(lang, "Get the app", "Uygulamayı indir", "App laden", "Obtenir l’app")
-    pet = tx(lang, "Pet Bitz", "Bitz'i sev", "Bitz kraulen", "Caresser Bitz")
+    pet = words["start"]
     again = tx(lang, "Play again", "Tekrar oyna", "Nochmal spielen", "Rejouer")
     t = T[lang]
-    heart = '<img src="/assets/bitz/art/heart.png" alt="" width="5" height="5">'
+    # A pixel heart drawn inline, so it is there as soon as the page is.
+    heart = ('<svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true">'
+             '<path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg>')
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -599,14 +603,14 @@ def play_page(lang):
   <h1 aria-live="polite">{words['end']}</h1>
   <img class="still pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt="{alt}">
   <div class="stage" hidden>
-    <canvas class="room" width="104" height="112" role="img" aria-label="{alt}"></canvas>
+    <canvas class="room" width="52" height="56" role="img" aria-label="{alt}"></canvas>
     <span class="tap" aria-hidden="true"></span>
     <div class="home" aria-hidden="true" hidden>
-      <i></i><i></i><i></i><i></i><div class="slot"><img src="/assets/bitz/art/widget-small-day.png" alt="" width="72" height="72"></div>
+      <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
   </div>
-  <div class="meter" aria-hidden="true" hidden>{heart * 3}</div>
+  <div class="meter" aria-hidden="true" hidden>{heart * 5}</div>
   <button type="button" class="btn" data-pet hidden>{pet}</button>
   <div class="end">
     <p>{more}</p>
@@ -614,6 +618,7 @@ def play_page(lang):
     <p class="note">{availability_note(lang)}</p>
     <button type="button" class="again" hidden>{again}</button>
   </div>
+  <button type="button" class="sound" data-sound aria-pressed="false" hidden>{words['sound-off']}</button>
   <footer>
     <p><a href="{t['bitz']}">{t['footer_bitz']}</a> · <a href="{t['privacy']}">{t['footer_privacy']}</a></p>
     <p>{t['marks']}</p>

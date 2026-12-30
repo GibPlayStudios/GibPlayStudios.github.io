@@ -13,11 +13,11 @@
 <meta property="og:url" content="https://gibplay.com/Bitz/play/fr/">
 <meta property="og:image" content="https://gibplay.com/assets/bitz/art/og-bitz.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/bitz/art/icon-64.png">
-<link rel="stylesheet" href="/assets/play/play.css?v=p1">
-<script src="/assets/play/play.js?v=p1" defer></script>
+<link rel="stylesheet" href="/assets/play/play.css?v=p3">
+<script src="/assets/play/play.js?v=p3" defer></script>
 </head>
 <body>
-<main class="play" data-play data-start="Caresse Bitz" data-purr="Rrron… encore !" data-jump="Direction ton écran d’accueil !" data-end="Bitz peut vivre sur ton écran d’accueil.">
+<main class="play" data-play data-start="Caresser Bitz" data-purr="Rrron… encore !" data-jump="Direction ton écran d’accueil !" data-end="Bitz peut vivre sur ton écran d’accueil." data-sound-on="Ronronnement : activé" data-sound-off="Ronronnement : désactivé">
   <div class="top">
     <img src="/assets/bitz/art/icon-192.png" alt="" width="40" height="40">
     <strong>Bitz</strong>
@@ -26,14 +26,14 @@
   <h1 aria-live="polite">Bitz peut vivre sur ton écran d’accueil.</h1>
   <img class="still pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt="Bitz, un chat en pixels orange, dans un salon douillet.">
   <div class="stage" hidden>
-    <canvas class="room" width="104" height="112" role="img" aria-label="Bitz, un chat en pixels orange, dans un salon douillet."></canvas>
+    <canvas class="room" width="52" height="56" role="img" aria-label="Bitz, un chat en pixels orange, dans un salon douillet."></canvas>
     <span class="tap" aria-hidden="true"></span>
     <div class="home" aria-hidden="true" hidden>
-      <i></i><i></i><i></i><i></i><div class="slot"><img src="/assets/bitz/art/widget-small-day.png" alt="" width="72" height="72"></div>
+      <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
   </div>
-  <div class="meter" aria-hidden="true" hidden><img src="/assets/bitz/art/heart.png" alt="" width="5" height="5"><img src="/assets/bitz/art/heart.png" alt="" width="5" height="5"><img src="/assets/bitz/art/heart.png" alt="" width="5" height="5"></div>
+  <div class="meter" aria-hidden="true" hidden><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg></div>
   <button type="button" class="btn" data-pet hidden>Caresser Bitz</button>
   <div class="end">
     <p>Ajoute le widget et passe voir Bitz dans la journée.</p>
@@ -41,6 +41,7 @@
     <p class="note">Gratuit, avec des achats intégrés facultatifs. Pour iPhone et iPad avec iOS 17 ou iPadOS 17 et versions ultérieures. Bientôt sur Google Play.</p>
     <button type="button" class="again" hidden>Rejouer</button>
   </div>
+  <button type="button" class="sound" data-sound aria-pressed="false" hidden>Ronronnement : désactivé</button>
   <footer>
     <p><a href="/Bitz/fr/">Bitz, le chat en pixels</a> · <a href="/Bitz/privacy/fr/">Confidentialité de Bitz</a></p>
     <p>Apple, le logo Apple, App Store, iPhone, iPad et iPadOS sont des marques d’Apple Inc. Google Play et Android sont des marques de Google LLC.</p>

@@ -1,5 +1,5 @@
-// The ad landing game: pet Bitz three times, then Bitz jumps into a Home Screen widget.
-// No network calls, storage or tracking.
+// The ad landing game: stroke Bitz until the hearts are full, then Bitz jumps into a Home Screen widget.
+// No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
   var root = document.querySelector("[data-play]");
@@ -7,15 +7,22 @@
   var words = root.dataset;
   var title = root.querySelector("h1"), stage = root.querySelector(".stage"), room = stage.querySelector("canvas.room");
   var tap = stage.querySelector(".tap"), home = stage.querySelector(".home"), slot = stage.querySelector(".slot");
-  var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("img"), button = root.querySelector("[data-pet]");
+  var widget = slot.querySelector("canvas");
+  var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("svg"), button = root.querySelector("[data-pet]");
   var end = root.querySelector(".end"), again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
+  var sound = root.querySelector("[data-sound]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var ctx = room.getContext("2d");
+  var ctx = room.getContext("2d"), wctx = widget.getContext("2d");
 
-  // Frames from the stage sheet (assets/bitz/art/stage.js, autumn day, facing right).
+  // Frames from the stage sheet (assets/bitz/art/stage.js, autumn day, facing right). PET has closed eyes.
   var SIT = [4, 4, 4, 4, 5, 4, 4, 4, 4, 14, 4, 4], PET = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
-  var CELL = 48, COLS = 12, SPOT = [80, 101], ANCHOR = [24, 43], CROP = 28; // the room is 160 wide; show 104
-  var pets = 0, petUntil = 0, lastPet = 0, done = false, images = {}, timers = [];
+  var CELL = 48, COLS = 12, SPOT = [80, 101], ANCHOR = [24, 43];
+  var VIEW = [54, 56];                    // top left corner of the 52x56 close-up of the 160x112 room
+  var W = 36, AT = [18, 30];              // the widget is 36x36 room pixels, with Bitz's feet at AT
+  var FULL = hearts.length;
+  var love = 0, petUntil = 0, done = false, images = {}, timers = [];
+  var lastPointer = null, lastStroke = 0, lastHeart = 0, lastButton = 0;
+  var audio = null, volume = null, soundOn = false;
 
   function load(name) {
     return new Promise(function (ok, fail) {
@@ -26,46 +33,98 @@
     });
   }
 
-  function frame(now) {
-    var list = now < petUntil ? PET : SIT;
-    return list[Math.floor(now / (now < petUntil ? 110 : 250)) % list.length];
+  function frame(now, petting) {
+    var list = petting ? PET : SIT;
+    return reduce.matches ? list[0] : list[Math.floor(now / (petting ? 110 : 250)) % list.length];
   }
 
   function drawCat(target, f, x, y) {
     target.drawImage(images["stage-autumn-day-cat"], (f % COLS) * CELL, Math.floor(f / COLS) * CELL, CELL, CELL, x, y, CELL, CELL);
   }
 
+  function drawScene(target, left, top, f) {
+    target.drawImage(images["stage-autumn-day-bg"], -left, -top);
+    if (f !== null) drawCat(target, f, SPOT[0] - ANCHOR[0] - left, SPOT[1] - ANCHOR[1] - top);
+    target.drawImage(images["stage-autumn-day-fg"], -left, -top);
+  }
+
   function draw(now) {
-    if (!done) {
-      ctx.drawImage(images["stage-autumn-day-bg"], -CROP, 0);
-      drawCat(ctx, reduce.matches ? (now < petUntil ? PET[3] : SIT[0]) : frame(now), SPOT[0] - ANCHOR[0] - CROP, SPOT[1] - ANCHOR[1]);
-      ctx.drawImage(images["stage-autumn-day-fg"], -CROP, 0);
-    }
+    if (!done) drawScene(ctx, VIEW[0], VIEW[1], frame(now, now < petUntil));
+    else drawScene(wctx, SPOT[0] - AT[0], SPOT[1] - AT[1], slot.classList.contains("full") ? frame(now, true) : null);
+    if (volume) volume.gain.setTargetAtTime(soundOn && (now < petUntil || done && !end.dataset.quiet) ? 0.9 : 0, audio.currentTime, 0.12);
     requestAnimationFrame(draw);
   }
 
   function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
 
-  function pet() {
+  function floatHeart(x, y) {
+    if (reduce.matches) return;
+    var heart = hearts[0].cloneNode(true);
+    heart.setAttribute("class", "float on");
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    stage.appendChild(heart);
+    setTimeout(function () { heart.remove(); }, 900);
+  }
+
+  function addLove(amount, x, y) {
     var now = performance.now();
-    if (done || pets >= 3 || !images["stage-autumn-day-cat"] || now - lastPet < 500) return;
-    lastPet = now;
-    petUntil = now + 1300;
-    hearts[pets].classList.add("on");
-    pets += 1;
+    if (done || love >= FULL) return;
+    love = Math.min(FULL, love + amount);
+    petUntil = now + 500;
     tap.hidden = true;
     title.textContent = words.purr;
-    if (pets === 3) { button.disabled = true; later(1100, jump); }
+    if (now - lastHeart > 170) {
+      lastHeart = now;
+      var box = stage.getBoundingClientRect();
+      floatHeart(x === undefined ? box.width * (0.3 + Math.random() * 0.4) : x, y === undefined ? box.height * 0.45 : y);
+    }
+    hearts.forEach(function (h, i) { h.classList.toggle("on", love >= i + 1); });
+    if (love >= FULL) { button.disabled = true; later(900, jump); }
+  }
+
+  function at(e) {
+    var box = stage.getBoundingClientRect();
+    return [e.clientX - box.left, e.clientY - box.top];
+  }
+
+  function down(e) {
+    lastPointer = at(e);
+    lastStroke = performance.now();
+    addLove(0.5, lastPointer[0], lastPointer[1]);
+  }
+
+  // Stroking fills one heart a second at most, so the hearts follow the finger instead of jumping to full.
+  function move(e) {
+    if (!e.buttons && e.pointerType !== "touch") return;
+    var p = at(e), now = performance.now();
+    if (lastPointer && Math.abs(p[0] - lastPointer[0]) + Math.abs(p[1] - lastPointer[1]) >= 3) {
+      addLove(Math.min(now - lastStroke, 100) / 1000, p[0], p[1]);
+      lastPointer = p;
+      lastStroke = now;
+    } else if (!lastPointer) {
+      lastPointer = p;
+      lastStroke = now;
+    }
+  }
+
+  function press() {
+    var now = performance.now();
+    if (now - lastButton < 400) return;
+    lastButton = now;
+    addLove(1);
+    petUntil = now + 900;
   }
 
   // Bitz leaves the room and lands in the widget on a Home Screen.
   function jump() {
     done = true;
     title.textContent = words.jump;
-    var box = stage.getBoundingClientRect(), unit = box.width / 104;
+    var box = stage.getBoundingClientRect(), unit = box.width / room.width;
     home.hidden = false;
     meter.hidden = button.hidden = true;
-    var to = slot.getBoundingClientRect();
+    stage.querySelectorAll(".float").forEach(function (h) { h.remove(); });
+    var to = slot.getBoundingClientRect(), small = to.width / W;
     if (reduce.matches) return land();
     var cat = document.createElement("canvas");
     cat.width = cat.height = CELL;
@@ -73,15 +132,15 @@
     cat.style.width = cat.style.height = CELL * unit + "px";
     stage.appendChild(cat);
     drawCat(cat.getContext("2d"), PET[0], 0, 0);
-    var x0 = (SPOT[0] - ANCHOR[0] - CROP) * unit, y0 = (SPOT[1] - ANCHOR[1]) * unit;
-    var x1 = to.left - box.left + to.width / 2 - ANCHOR[0] * unit, y1 = to.top - box.top + to.height * 0.8 - ANCHOR[1] * unit;
+    var x0 = (SPOT[0] - ANCHOR[0] - VIEW[0]) * unit, y0 = (SPOT[1] - ANCHOR[1] - VIEW[1]) * unit;
+    var x1 = to.left - box.left + (AT[0] - ANCHOR[0]) * small, y1 = to.top - box.top + (AT[1] - ANCHOR[1]) * small;
     var start = 0;
     requestAnimationFrame(function step(now) {
       if (!cat.isConnected) return;
       start = start || now + 350;
       var p = Math.min(1, Math.max(0, (now - start) / 800));
-      var x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p - Math.sin(Math.PI * p) * box.height * 0.3;
-      cat.style.transform = "translate(" + x + "px," + y + "px) scale(" + (1 - 0.35 * p) + ")";
+      var x = x0 + (x1 - x0) * p, y = y0 + (y1 - y0) * p - Math.sin(Math.PI * p) * box.height * 0.2;
+      cat.style.transform = "translate(" + x + "px," + y + "px) scale(" + (1 + (small / unit - 1) * p) + ")";
       if (p < 1) return requestAnimationFrame(step);
       cat.remove();
       land();
@@ -95,15 +154,17 @@
       end.hidden = false;
       skip.hidden = true;
       end.querySelector("a").focus({ preventScroll: true });
-      end.scrollIntoView({ block: "nearest" });
+      end.querySelector("a").scrollIntoView({ block: "nearest" });
+      later(2000, function () { end.dataset.quiet = "1"; });
     });
   }
 
   function reset() {
     timers.forEach(clearTimeout);
     timers = [];
-    pets = 0; petUntil = 0; done = false;
-    stage.querySelectorAll(".jumper").forEach(function (c) { c.remove(); });
+    love = 0; petUntil = 0; done = false; lastPointer = null;
+    delete end.dataset.quiet;
+    stage.querySelectorAll(".jumper, .float").forEach(function (c) { c.remove(); });
     hearts.forEach(function (h) { h.classList.remove("on"); });
     slot.classList.remove("full");
     home.hidden = end.hidden = true;
@@ -112,16 +173,47 @@
     title.textContent = words.start;
   }
 
+  // A purr is soft noise that swells about 25 times a second, with a slower breath on top.
+  function makePurr() {
+    var AudioContext = window.AudioContext || window.webkitAudioContext;
+    audio = new AudioContext();
+    var noise = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate), data = noise.getChannelData(0), last = 0;
+    for (var i = 0; i < data.length; i++) { last = (last + 0.08 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3; }
+    var source = audio.createBufferSource(), band = audio.createBiquadFilter(), flutter = audio.createGain();
+    var lfo = audio.createOscillator(), depth = audio.createGain();
+    source.buffer = noise; source.loop = true;
+    band.type = "bandpass"; band.frequency.value = 240; band.Q.value = 0.7;
+    flutter.gain.value = 0.55; lfo.type = "triangle"; lfo.frequency.value = 26; depth.gain.value = 0.45;
+    volume = audio.createGain(); volume.gain.value = 0;
+    lfo.connect(depth); depth.connect(flutter.gain);
+    source.connect(band); band.connect(flutter); flutter.connect(volume); volume.connect(audio.destination);
+    source.start(); lfo.start();
+  }
+
+  function toggleSound() {
+    if (!audio) makePurr();
+    soundOn = !soundOn;
+    if (soundOn) { audio.resume(); petUntil = Math.max(petUntil, performance.now() + 900); }
+    sound.setAttribute("aria-pressed", soundOn);
+    sound.textContent = soundOn ? words.soundOn : words.soundOff;
+  }
+
   // The game replaces the end card only once its pictures are here.
   Promise.all(["stage-autumn-day-bg", "stage-autumn-day-cat", "stage-autumn-day-fg"].map(load)).then(function () {
     root.querySelector(".still").hidden = true;
     stage.hidden = false;
     again.hidden = false;
+    sound.hidden = !(window.AudioContext || window.webkitAudioContext);
     reset();
-    room.addEventListener("pointerdown", pet);
-    room.addEventListener("pointermove", function (e) { if (e.buttons || e.pointerType === "touch") pet(); });
-    button.addEventListener("click", pet);
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerup", function () { lastPointer = null; });
+    button.addEventListener("click", press);
+    sound.addEventListener("click", toggleSound);
     again.addEventListener("click", function () { reset(); window.scrollTo(0, 0); });
+    document.addEventListener("visibilitychange", function () {
+      if (audio) audio[document.hidden || !soundOn ? "suspend" : "resume"]();
+    });
     requestAnimationFrame(draw);
   });
 }());
