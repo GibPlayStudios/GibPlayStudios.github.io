@@ -1,5 +1,6 @@
 /* The ad landing game at /Bitz/play/. Stands alone: no site header, footer or site.css. */
-* { box-sizing: border-box; }
+/* manipulation: quick taps must not zoom the page. Two fingers can still pinch to zoom. */
+* { box-sizing: border-box; touch-action: manipulation; }
 [hidden] { display: none !important; }
 /* The palette. */
 :root { --bg1: #4a3a68; --bg2: #a35a7c; --bg3: #eaa77c; --title: #fff; --ink: #2a1426; --cta: #ffd66e; --cta-ink: #3d2240;
