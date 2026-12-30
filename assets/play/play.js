@@ -2,7 +2,7 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p12";
+  var VERSION = "p14";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;

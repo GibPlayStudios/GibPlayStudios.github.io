@@ -22,15 +22,19 @@ a { color: var(--ink); }
 .sound[aria-pressed="false"] .on, .sound[aria-pressed="true"] .off { display: none; }
 /* Title, square, hearts and button stay together in the middle; the square takes the height the others leave. */
 .area { flex: 1; min-height: 0; align-self: stretch; container-type: size; }
-.group { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.group { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .group > * { flex: none; }
+/* One distance around the square, the same as its side margins, and again between hearts and button. The few
+   pixels taken off are the empty space inside the title's line and around the drawn hearts. */
+.group h1 { margin-bottom: calc(var(--d, 16px) - 5px); }
+.group .meter { margin: calc(var(--d, 16px) - 2px) 0; }
+.group .again { margin-top: 6px; }
 h1 { display: flex; align-items: flex-end; justify-content: center; min-height: 3.5rem; margin: 0; color: var(--title); font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
 .stage, .still { width: 38vh; max-width: 100%; aspect-ratio: 1; border-radius: 30px; box-shadow: 0 12px 30px rgba(20, 10, 24, 0.3); }
-@supports (width: 1cqh) { .stage, .still { width: min(100cqw, 100cqh - var(--rest, 234px)); } }
+@supports (width: 1cqh) { .stage, .still { width: min(100cqw, 100cqh - var(--rest, 228px)); } }
 .stage { position: relative; overflow: hidden; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1.5px solid var(--edge); border-radius: inherit; pointer-events: none; }
 .still { object-fit: cover; }
-.stage, .still { margin: var(--air, 8px) 0; }  /* a little air under the title and above the hearts */
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .tap { position: absolute; left: 50%; top: 54%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
@@ -66,19 +70,23 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--title); outline
 @keyframes land { 40% { transform: scale(1.12); } }
 
 .again { background: none; border: 0; color: var(--ink); font: inherit; font-size: 0.9rem; text-decoration: underline; padding: 6px 12px; cursor: pointer; }
-footer { font-size: 0.62rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
+/* Always two rows, one line each. --em is each language's longest line, measured, which sets how small
+   narrow screens go. */
+:lang(tr) { --em: 38.5; }
+:lang(de) { --em: 39; }
+:lang(fr) { --em: 41; }
+footer { align-self: stretch; margin: 0 -10px; font-size: min(0.62rem, calc((100vw - 12px) / var(--em, 37))); line-height: 1.35; color: var(--ink); white-space: nowrap; }
 footer p { margin: 2px 0 0; }
 footer a { display: inline-block; padding: 2px 4px; font-weight: 700; }
 
 /* Short screens, such as the browser inside Instagram or TikTok: everything else gets tighter so the square stays large. */
 @media (max-height: 640px) {
-  :root { --rest: 188px; --air: 5px; }
+  :root { --rest: 172px; --d: 10px; }
   .play { gap: 4px; padding-top: 6px; }
-  .group { gap: 5px; }
   h1 { min-height: 2.6rem; font-size: 1.1rem; }
   .meter svg { width: 28px; height: 25px; }
   .cta { padding: 11px 16px; font-size: 1.1rem; }
-  .again { padding: 3px 12px; }
+  .group .again { padding: 3px 12px; margin-top: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .tap, .home, .slot.full, .cta.bounce { animation: none; } .meter svg { transition: none; } }

@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p12"
+PLAY_ASSET_VERSION = "p14"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
