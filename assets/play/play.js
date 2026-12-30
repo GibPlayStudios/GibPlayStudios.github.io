@@ -1,8 +1,8 @@
-// The ad landing game: stroke Bitz until the hearts are full, then Bitz jumps into a Home Screen widget.
+// The ad landing game: tap or stroke Bitz until the hearts are full, then Bitz jumps into a Home Screen widget.
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p8";
+  var VERSION = "p9";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
@@ -18,11 +18,11 @@
   // The grown-up Bitz (tools/bitz-art): the sheet's first row sits and blinks, the second is petted, eyes closed.
   var SIT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], PET = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
   var CELL = 48, COLS = 12, SPOT = [80, 101], ANCHOR = [24, 43];
-  var VIEW = [56, 61];                    // top left corner of the 48x52 close-up of the 160x112 room
+  var VIEW = [56, 64];                    // top left corner of the 48x48 close-up of the 160x112 room
   var W = 36, AT = [18, 31];              // the widget is 36x36 room pixels, with Bitz's feet at AT
   var FULL = hearts.length;
   var love = 0, petUntil = 0, done = false, images = {}, timers = [];
-  var lastPointer = null, lastStroke = 0, lastHeart = 0, lastButton = 0;
+  var lastPointer = null, lastStroke = 0, lastHeart = 0;
   var audio = null, volume = null, soundOn = false, byKeyboard = false;
 
   function load(name) {
@@ -68,20 +68,21 @@
     setTimeout(function () { heart.remove(); }, 900);
   }
 
+  // A tap is a whole heart at once; a stroke adds up to it bit by bit and only now and then floats one.
   function addLove(amount, x, y) {
     var now = performance.now();
     if (done || love >= FULL) return;
     love = Math.min(FULL, love + amount);
-    petUntil = now + 500;
+    petUntil = now + (amount >= 1 ? 900 : 500);
     tap.hidden = true;
     title.textContent = words.purr;
-    if (now - lastHeart > 170) {
+    if (amount >= 1 || now - lastHeart > 170) {
       lastHeart = now;
       var box = stage.getBoundingClientRect();
       floatHeart(x === undefined ? box.width * (0.3 + Math.random() * 0.4) : x, y === undefined ? box.height * 0.45 : y);
     }
     hearts.forEach(function (h, i) { h.classList.toggle("on", love >= i + 1); });
-    if (love >= FULL) { button.disabled = true; skip.classList.add("bounce"); later(900, jump); }
+    if (love >= FULL) { button.disabled = true; skip.classList.add("bounce"); later(500, jump); }
   }
 
   function at(e) {
@@ -92,15 +93,15 @@
   function down(e) {
     lastPointer = at(e);
     lastStroke = performance.now();
-    addLove(0.5, lastPointer[0], lastPointer[1]);
+    addLove(1, lastPointer[0], lastPointer[1]);
   }
 
-  // Stroking fills one heart a second at most, so the hearts follow the finger instead of jumping to full.
+  // Stroking fills three hearts a second at most, so the hearts follow the finger instead of jumping to full.
   function move(e) {
     if (!e.buttons && e.pointerType !== "touch") return;
     var p = at(e), now = performance.now();
     if (lastPointer && Math.abs(p[0] - lastPointer[0]) + Math.abs(p[1] - lastPointer[1]) >= 3) {
-      addLove(Math.min(now - lastStroke, 100) / 1000, p[0], p[1]);
+      addLove(Math.min(now - lastStroke, 100) * 3 / 1000, p[0], p[1]);
       lastPointer = p;
       lastStroke = now;
     } else if (!lastPointer) {
@@ -111,11 +112,7 @@
 
   function press(e) {
     byKeyboard = e.detail === 0;              // a keyboard or VoiceOver "click" has no click count
-    var now = performance.now();
-    if (now - lastButton < 400) return;
-    lastButton = now;
     addLove(1);
-    petUntil = now + 900;
   }
 
   // Bitz leaves the room and lands in the widget on a Home Screen.

@@ -18,11 +18,11 @@ a { color: #2a1426; }
 .sound[aria-pressed="false"] .on, .sound[aria-pressed="true"] .off { display: none; }
 .area { flex: 1; min-height: 0; align-self: stretch; position: relative; display: flex; align-items: center; justify-content: center; container-type: size; }
 h1 { margin: 0; color: #fff; text-shadow: 0 1px 6px rgba(42, 20, 38, 0.45); font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
-.stage { position: relative; width: 44vh; max-width: 100%; aspect-ratio: 48 / 52; border-radius: 30px; overflow: hidden;
+.stage { position: relative; width: 44vh; max-width: 100%; aspect-ratio: 1; border-radius: 30px; overflow: hidden;
   box-shadow: 0 12px 30px rgba(42, 20, 38, 0.35); background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
-@supports (width: 1cqh) { .stage { width: min(100cqw, 92.3cqh); } }
+@supports (width: 1cqh) { .stage { width: min(100cqw, 100cqh); } }
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.tap { position: absolute; left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
+.tap { position: absolute; left: 50%; top: 54%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
 @keyframes tap { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 .meter { display: flex; gap: 12px; }
