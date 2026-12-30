@@ -2,7 +2,7 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p4";
+  var VERSION = "p6";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
@@ -11,7 +11,7 @@
   var widget = slot.querySelector("canvas");
   var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("svg"), button = root.querySelector("[data-pet]");
   var end = root.querySelector(".end"), again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
-  var sound = root.querySelector("[data-sound]");
+  var sound = root.querySelector("[data-sound]"), quiet = sound.parentNode;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ctx = room.getContext("2d"), wctx = widget.getContext("2d");
 
@@ -81,7 +81,7 @@
       floatHeart(x === undefined ? box.width * (0.3 + Math.random() * 0.4) : x, y === undefined ? box.height * 0.45 : y);
     }
     hearts.forEach(function (h, i) { h.classList.toggle("on", love >= i + 1); });
-    if (love >= FULL) { button.disabled = true; later(900, jump); }
+    if (love >= FULL) { button.disabled = true; skip.classList.add("bounce"); later(900, jump); }
   }
 
   function at(e) {
@@ -153,7 +153,7 @@
     later(reduce.matches ? 0 : 900, function () {
       title.textContent = words.end;
       end.hidden = false;
-      skip.hidden = true;
+      skip.hidden = quiet.hidden = true;
       end.querySelector("a").focus({ preventScroll: true });
       end.querySelector("a").scrollIntoView({ block: "nearest" });
       later(2000, function () { end.dataset.quiet = "1"; });
@@ -168,8 +168,9 @@
     stage.querySelectorAll(".jumper, .float").forEach(function (c) { c.remove(); });
     hearts.forEach(function (h) { h.classList.remove("on"); });
     slot.classList.remove("full");
+    skip.classList.remove("bounce");
     home.hidden = end.hidden = true;
-    meter.hidden = button.hidden = tap.hidden = skip.hidden = false;
+    meter.hidden = button.hidden = tap.hidden = skip.hidden = quiet.hidden = false;
     button.disabled = false;
     title.textContent = words.start;
   }

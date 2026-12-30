@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p4"
+PLAY_ASSET_VERSION = "p6"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -568,7 +568,11 @@ def play_page(lang):
     alt = tx(lang, "Bitz, an orange pixel cat, in a cozy living room.", "Sıcacık bir salonda turuncu piksel kedi Bitz.",
              "Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.",
              "Bitz, un chat en pixels orange, dans un salon douillet.")
-    store = tx(lang, "Get the app", "Uygulamayı indir", "App laden", "Obtenir l’app")
+    adopt = tx(lang, "Adopt Bitz for free", "Bitz'i ücretsiz sahiplen", "Bitz gratis adoptieren", "Adopte Bitz gratuitement")
+    free = tx(lang, "Free on the App Store, optional in-app purchases · iPhone and iPad",
+              "App Store'da ücretsiz, uygulama içi satın alımlar isteğe bağlı · iPhone ve iPad",
+              "Kostenlos im App Store, optionale In-App-Käufe · iPhone und iPad",
+              "Gratuit sur l’App Store, achats intégrés facultatifs · iPhone et iPad")
     pet = words["start"]
     again = tx(lang, "Play again", "Tekrar oyna", "Nochmal spielen", "Rejouer")
     t = T[lang]
@@ -585,7 +589,7 @@ def play_page(lang):
 <meta name="robots" content="noindex">
 <title>{title}</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fbe0c6">
+<meta name="theme-color" content="#6d5a86">
 <meta property="og:title" content="{title}">
 <meta property="og:url" content="{SITE + paths[lang]}">
 <meta property="og:image" content="{SITE}/assets/bitz/art/og-bitz.png">
@@ -598,7 +602,6 @@ def play_page(lang):
   <div class="top">
     <img src="/assets/bitz/art/icon-192.png" alt="" width="40" height="40">
     <strong>Bitz</strong>
-    <a href="{app_store_url(lang)}" data-skip>{store}</a>
   </div>
   <h1 aria-live="polite">{words['end']}</h1>
   <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
@@ -611,14 +614,20 @@ def play_page(lang):
     </div>
   </div>
   <div class="meter" aria-hidden="true" hidden>{heart * 5}</div>
-  <button type="button" class="btn" data-pet hidden>{pet}</button>
+  <div class="get" data-skip hidden>
+    <a class="cta" href="{app_store_url(lang)}">{adopt}</a>
+    <p>{free}</p>
+  </div>
+  <div class="quiet">
+    <button type="button" data-pet hidden>{pet}</button>
+    <button type="button" data-sound aria-pressed="false" hidden>{words['sound-off']}</button>
+  </div>
   <div class="end">
     <p>{more}</p>
     {store_badge(lang)}
     <p class="note">{availability_note(lang)}</p>
     <button type="button" class="again" hidden>{again}</button>
   </div>
-  <button type="button" class="sound" data-sound aria-pressed="false" hidden>{words['sound-off']}</button>
   <footer>
     <p><a href="{t['bitz']}">{t['footer_bitz']}</a> · <a href="{t['privacy']}">{t['footer_privacy']}</a></p>
     <p>{t['marks']}</p>

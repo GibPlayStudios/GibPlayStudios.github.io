@@ -1,36 +1,47 @@
 /* The ad landing game at /Bitz/play/. Stands alone: no site header, footer or site.css. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; background: #fbe0c6; color: #3d2630; }
+html { background: #f0b183; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: #2a1426;
+  background: linear-gradient(180deg, #6d5a86, #c9738a 50%, #f0b183); }
 body { font: 16px/1.4 ui-rounded, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 img, canvas { image-rendering: pixelated; }
-a { color: #7a2442; }
+a { color: #2a1426; }
 .play { display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 100vh; min-height: 100dvh;
   max-width: 440px; margin: 0 auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; }
 .top { display: flex; align-items: center; gap: 10px; align-self: stretch; }
 .top img { width: 40px; height: 40px; border-radius: 10px; image-rendering: auto; }
-.top strong { font-size: 1.15rem; }
-.top a { margin-left: auto; font-size: 0.9rem; padding: 10px 0; }
-h1 { margin: 4px 0 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; min-height: 2.4em; display: grid; place-content: center; }
-.stage { position: relative; width: 100%; max-width: 46vh; aspect-ratio: 48 / 52; border-radius: 22px; overflow: hidden;
-  border: 3px solid #3d2630; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
+.top strong { font-size: 1.15rem; color: #fff; }
+h1 { margin: 4px 0 0; color: #fff; text-shadow: 0 1px 6px rgba(42, 20, 38, 0.45); font-size: 1.6rem; line-height: 1.2; text-wrap: balance; min-height: 2.4em; display: grid; place-content: center; }
+.stage { position: relative; width: 100%; max-width: 44vh; aspect-ratio: 48 / 52; border-radius: 30px; overflow: hidden;
+  box-shadow: 0 14px 34px rgba(42, 20, 38, 0.35); background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .tap { position: absolute; left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
 @keyframes tap { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 .meter { display: flex; gap: 12px; }
-.meter svg { width: 34px; height: 30px; fill: #fff4ea; stroke: #7a4a40; stroke-width: 0.7; transition: transform 0.2s; }
-.meter svg.on { fill: #e0446b; stroke: #7a1f3d; transform: scale(1.15); }
-.float { position: absolute; width: 27px; height: 24px; margin: -12px 0 0 -13px; fill: #ff6f91; stroke: #7a2442; stroke-width: 0.5;
+.meter svg { width: 34px; height: 30px; fill: #ffe2d6; stroke: #7a3b52; stroke-width: 0.5; transition: transform 0.2s; }
+.meter svg.on { fill: #e24a68; stroke: #5c1530; transform: scale(1.15); }
+.float { position: absolute; width: 27px; height: 24px; margin: -12px 0 0 -13px; fill: #e24a68; stroke: #ffe2d6; stroke-width: 0.5;
   pointer-events: none; animation: float 0.9s ease-out forwards; }
 @keyframes float { to { transform: translateY(-70px); opacity: 0; } }
-.sound { background: none; border: 1px solid #9a6a5c; border-radius: 12px; color: #3d2630; font: inherit; font-size: 0.9rem; padding: 11px 14px; cursor: pointer; }
-.btn { font: 700 1.05rem/1 inherit; color: #fff3e8; background: #3d2630; border: 0; border-radius: 14px; padding: 16px 28px; cursor: pointer; }
-.btn:focus-visible, a:focus-visible { outline: 3px solid #a52a48; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The one main button: get the app */
+.get { align-self: stretch; }
+.cta { display: block; padding: 17px 16px; border-radius: 18px; background: #ffd66e; color: #46263c; font-weight: 800; font-size: 1.2rem;
+  text-decoration: none; box-shadow: 0 8px 20px rgba(42, 20, 38, 0.3); }
+.get p { margin: 8px 0 0; font-size: 0.82rem; font-weight: 600; text-wrap: balance; }
+.get.bounce .cta { animation: bounce 0.9s ease-in-out infinite; }
+@keyframes bounce { 40% { transform: translateY(-7px) scale(1.02); } }
+
+/* Quieter controls: petting without a touch gesture, and the purr */
+.quiet { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.quiet button { background: none; border: 1px solid rgba(42, 20, 38, 0.55); border-radius: 12px; color: #2a1426; font: inherit; font-size: 0.9rem; padding: 11px 14px; cursor: pointer; }
 
 /* The Home Screen Bitz jumps to */
 .home { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
-  gap: 6%; padding: 8%; background: linear-gradient(160deg, #6d5a86, #c9738a 55%, #f0b183); animation: fade 0.35s ease-out; }
+  gap: 6%; padding: 8%; background: linear-gradient(160deg, #241a38, #3f3163 60%, #2f4a6b); animation: fade 0.35s ease-out; }
 .home i { border-radius: 24%; background: rgba(255, 255, 255, 0.35); }
 .slot { grid-area: 2 / 2 / 4 / 4; border-radius: 18%; border: 3px dashed rgba(255, 255, 255, 0.8); overflow: hidden; }
 .slot canvas { display: block; width: 100%; height: 100%; opacity: 0; }
@@ -44,13 +55,13 @@ h1 { margin: 4px 0 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; m
 .end { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .end p { margin: 0; max-width: 34ch; text-wrap: balance; }
 .store-badge img { display: block; height: 56px; width: auto; image-rendering: auto; }
-.note { font-size: 0.82rem; color: #664450; }
+.note { font-size: 0.82rem; color: #2a1426; }
 .still { width: 100%; border-radius: 22px; }
-.again { background: none; border: 0; color: #7a2442; font: inherit; text-decoration: underline; padding: 10px; cursor: pointer; }
-footer { margin-top: auto; font-size: 0.75rem; color: #6b4a52; }
+.again { background: none; border: 0; color: #2a1426; font: inherit; text-decoration: underline; padding: 10px; cursor: pointer; }
+footer { margin-top: auto; font-size: 0.75rem; color: #2a1426; }
 footer p { margin: 4px 0; }
 footer a { display: inline-block; padding: 6px 4px; }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-@media (prefers-reduced-motion: reduce) { .tap, .home, .slot.full { animation: none; } .meter svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tap, .home, .slot.full, .get.bounce .cta { animation: none; } .meter svg { transition: none; } }

@@ -8,23 +8,22 @@
 <meta name="robots" content="noindex">
 <title>Spiel mit der Pixelkatze Bitz</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fbe0c6">
+<meta name="theme-color" content="#6d5a86">
 <meta property="og:title" content="Spiel mit der Pixelkatze Bitz">
 <meta property="og:url" content="https://gibplay.com/Bitz/play/de/">
 <meta property="og:image" content="https://gibplay.com/assets/bitz/art/og-bitz.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/bitz/art/icon-64.png">
-<link rel="stylesheet" href="/assets/play/play.css?v=p4">
-<script src="/assets/play/play.js?v=p4" defer></script>
+<link rel="stylesheet" href="/assets/play/play.css?v=p6">
+<script src="/assets/play/play.js?v=p6" defer></script>
 </head>
 <body>
 <main class="play" data-play data-start="Bitz kraulen" data-purr="Schnurr … noch mal!" data-jump="Ab auf deinen Home-Bildschirm!" data-end="Bitz kann auf deinem Home-Bildschirm wohnen." data-sound-on="Schnurrton: an" data-sound-off="Schnurrton: aus">
   <div class="top">
     <img src="/assets/bitz/art/icon-192.png" alt="" width="40" height="40">
     <strong>Bitz</strong>
-    <a href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606" data-skip>App laden</a>
   </div>
   <h1 aria-live="polite">Bitz kann auf deinem Home-Bildschirm wohnen.</h1>
-  <img class="still pixel" src="/assets/play/play-still.png?v=p4" width="160" height="112" alt="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.">
+  <img class="still pixel" src="/assets/play/play-still.png?v=p6" width="160" height="112" alt="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.">
   <div class="stage" hidden>
     <canvas class="room" width="48" height="52" role="img" aria-label="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer."></canvas>
     <span class="tap" aria-hidden="true"></span>
@@ -34,14 +33,20 @@
     </div>
   </div>
   <div class="meter" aria-hidden="true" hidden><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg></div>
-  <button type="button" class="btn" data-pet hidden>Bitz kraulen</button>
+  <div class="get" data-skip hidden>
+    <a class="cta" href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606">Bitz gratis adoptieren</a>
+    <p>Kostenlos im App Store, optionale In-App-Käufe · iPhone und iPad</p>
+  </div>
+  <div class="quiet">
+    <button type="button" data-pet hidden>Bitz kraulen</button>
+    <button type="button" data-sound aria-pressed="false" hidden>Schnurrton: aus</button>
+  </div>
   <div class="end">
     <p>Füge das Widget hinzu und schau über den Tag bei Bitz vorbei.</p>
     <a class="store-badge" href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606"><img src="/assets/img/app-store-badge-de.svg" alt="Laden im App Store" width="120" height="40"></a>
     <p class="note">Kostenlos, mit optionalen In-App-Käufen. Für iPhone und iPad ab iOS 17 oder iPadOS 17. Demnächst bei Google Play.</p>
     <button type="button" class="again" hidden>Nochmal spielen</button>
   </div>
-  <button type="button" class="sound" data-sound aria-pressed="false" hidden>Schnurrton: aus</button>
   <footer>
     <p><a href="/Bitz/de/">Bitz, die Pixelkatze</a> · <a href="/Bitz/privacy/de/">Datenschutzerklärung für Bitz</a></p>
     <p>Apple, das Apple Logo, App Store, iPhone, iPad und iPadOS sind Marken von Apple Inc. Google Play und Android sind Marken von Google LLC.</p>
