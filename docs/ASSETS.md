@@ -24,6 +24,9 @@ the app repository's working tree was not touched.
 | `icon-64.png`, `icon-192.png` | The Bitz app icon (`Portraits.appIcon()`), favicon and touch icon on Bitz pages. |
 | `og-bitz.png` | 1200×630 sharing image: the autumn main room on Bitz plum. |
 
+The ad page's art (`assets/play/play-bg.png`, `-fg.png`, `-cat.png`, `-still.png`) is the grown-up Bitz from the same
+tool, exported from Bitz commit `22c8036` without the Christmas gift's pieces. Copy those four to `assets/play/`.
+
 Files are written at native pixel size (one art pixel per image pixel) and scaled by the browser with
 `image-rendering: pixelated`, so they stay sharp at any size. Transparency is preserved.
 

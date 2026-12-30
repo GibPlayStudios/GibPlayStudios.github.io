@@ -1,10 +1,10 @@
 /* The ad landing game at /Bitz/play/. Stands alone: no site header, footer or site.css. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; background: #211820; color: #fff3e8; }
+html, body { margin: 0; background: #fbe0c6; color: #3d2630; }
 body { font: 16px/1.4 ui-rounded, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 img, canvas { image-rendering: pixelated; }
-a { color: #fbdcc4; }
+a { color: #7a2442; }
 .play { display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 100vh; min-height: 100dvh;
   max-width: 440px; margin: 0 auto; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; }
 .top { display: flex; align-items: center; gap: 10px; align-self: stretch; }
@@ -12,21 +12,21 @@ a { color: #fbdcc4; }
 .top strong { font-size: 1.15rem; }
 .top a { margin-left: auto; font-size: 0.9rem; padding: 10px 0; }
 h1 { margin: 4px 0 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; min-height: 2.4em; display: grid; place-content: center; }
-.stage { position: relative; width: 100%; max-width: 46vh; aspect-ratio: 52 / 56; border-radius: 22px; overflow: hidden;
-  border: 3px solid #4a3a42; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage { position: relative; width: 100%; max-width: 46vh; aspect-ratio: 48 / 52; border-radius: 22px; overflow: hidden;
+  border: 3px solid #3d2630; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.tap { position: absolute; left: 50%; top: 64%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
+.tap { position: absolute; left: 50%; top: 56%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
 @keyframes tap { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 .meter { display: flex; gap: 12px; }
-.meter svg { width: 34px; height: 30px; fill: #5a4550; stroke: #d9c3b8; stroke-width: 0.5; transition: transform 0.2s; }
-.meter svg.on { fill: #ff6f91; stroke: #ffd3de; transform: scale(1.15); }
+.meter svg { width: 34px; height: 30px; fill: #fff4ea; stroke: #7a4a40; stroke-width: 0.7; transition: transform 0.2s; }
+.meter svg.on { fill: #e0446b; stroke: #7a1f3d; transform: scale(1.15); }
 .float { position: absolute; width: 27px; height: 24px; margin: -12px 0 0 -13px; fill: #ff6f91; stroke: #7a2442; stroke-width: 0.5;
   pointer-events: none; animation: float 0.9s ease-out forwards; }
 @keyframes float { to { transform: translateY(-70px); opacity: 0; } }
-.sound { background: none; border: 1px solid #6b5660; border-radius: 12px; color: #fbdcc4; font: inherit; font-size: 0.9rem; padding: 11px 14px; cursor: pointer; }
-.btn { font: 700 1.05rem/1 inherit; color: #211820; background: #fbdcc4; border: 0; border-radius: 14px; padding: 16px 28px; cursor: pointer; }
-.btn:focus-visible, a:focus-visible { outline: 3px solid #ffd57e; outline-offset: 3px; }
+.sound { background: none; border: 1px solid #9a6a5c; border-radius: 12px; color: #3d2630; font: inherit; font-size: 0.9rem; padding: 11px 14px; cursor: pointer; }
+.btn { font: 700 1.05rem/1 inherit; color: #fff3e8; background: #3d2630; border: 0; border-radius: 14px; padding: 16px 28px; cursor: pointer; }
+.btn:focus-visible, a:focus-visible { outline: 3px solid #a52a48; outline-offset: 3px; }
 
 /* The Home Screen Bitz jumps to */
 .home { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
@@ -44,10 +44,10 @@ h1 { margin: 4px 0 0; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; m
 .end { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .end p { margin: 0; max-width: 34ch; text-wrap: balance; }
 .store-badge img { display: block; height: 56px; width: auto; image-rendering: auto; }
-.note { font-size: 0.82rem; color: #cdb5a8; }
+.note { font-size: 0.82rem; color: #664450; }
 .still { width: 100%; border-radius: 22px; }
-.again { background: none; border: 0; color: #fbdcc4; font: inherit; text-decoration: underline; padding: 10px; cursor: pointer; }
-footer { margin-top: auto; font-size: 0.75rem; color: #b9a196; }
+.again { background: none; border: 0; color: #7a2442; font: inherit; text-decoration: underline; padding: 10px; cursor: pointer; }
+footer { margin-top: auto; font-size: 0.75rem; color: #6b4a52; }
 footer p { margin: 4px 0; }
 footer a { display: inline-block; padding: 6px 4px; }
 

@@ -2,6 +2,7 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
+  var VERSION = "p4";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
@@ -14,11 +15,11 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ctx = room.getContext("2d"), wctx = widget.getContext("2d");
 
-  // Frames from the stage sheet (assets/bitz/art/stage.js, autumn day, facing right). PET has closed eyes.
-  var SIT = [4, 4, 4, 4, 5, 4, 4, 4, 4, 14, 4, 4], PET = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26];
+  // The grown-up Bitz (tools/bitz-art): the sheet's first row sits and blinks, the second is petted, eyes closed.
+  var SIT = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], PET = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
   var CELL = 48, COLS = 12, SPOT = [80, 101], ANCHOR = [24, 43];
-  var VIEW = [54, 56];                    // top left corner of the 52x56 close-up of the 160x112 room
-  var W = 36, AT = [18, 30];              // the widget is 36x36 room pixels, with Bitz's feet at AT
+  var VIEW = [56, 61];                    // top left corner of the 48x52 close-up of the 160x112 room
+  var W = 36, AT = [18, 31];              // the widget is 36x36 room pixels, with Bitz's feet at AT
   var FULL = hearts.length;
   var love = 0, petUntil = 0, done = false, images = {}, timers = [];
   var lastPointer = null, lastStroke = 0, lastHeart = 0, lastButton = 0;
@@ -29,7 +30,7 @@
       var img = new Image();
       img.onload = function () { images[name] = img; ok(); };
       img.onerror = fail;
-      img.src = "/assets/bitz/art/" + name + ".png";
+      img.src = "/assets/play/" + name + ".png?v=" + VERSION;
     });
   }
 
@@ -39,13 +40,13 @@
   }
 
   function drawCat(target, f, x, y) {
-    target.drawImage(images["stage-autumn-day-cat"], (f % COLS) * CELL, Math.floor(f / COLS) * CELL, CELL, CELL, x, y, CELL, CELL);
+    target.drawImage(images["play-cat"], (f % COLS) * CELL, Math.floor(f / COLS) * CELL, CELL, CELL, x, y, CELL, CELL);
   }
 
   function drawScene(target, left, top, f) {
-    target.drawImage(images["stage-autumn-day-bg"], -left, -top);
+    target.drawImage(images["play-bg"], -left, -top);
     if (f !== null) drawCat(target, f, SPOT[0] - ANCHOR[0] - left, SPOT[1] - ANCHOR[1] - top);
-    target.drawImage(images["stage-autumn-day-fg"], -left, -top);
+    target.drawImage(images["play-fg"], -left, -top);
   }
 
   function draw(now) {
@@ -199,7 +200,7 @@
   }
 
   // The game replaces the end card only once its pictures are here.
-  Promise.all(["stage-autumn-day-bg", "stage-autumn-day-cat", "stage-autumn-day-fg"].map(load)).then(function () {
+  Promise.all(["play-bg", "play-cat", "play-fg"].map(load)).then(function () {
     root.querySelector(".still").hidden = true;
     stage.hidden = false;
     again.hidden = false;

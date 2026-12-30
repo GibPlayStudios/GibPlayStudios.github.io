@@ -294,3 +294,39 @@ let ogRoom = render(homeRoom(.living, hour: 13, month: 10),
 og.rect(38, 5, 164, 116, RGBA(hex: 0xF9EFE1))
 og.composite(ogRoom, x: 40, y: 7)
 save(og, "og-bitz", scale: 5)
+
+// MARK: - The ad page (/Bitz/play/): the grown-up Bitz
+//
+// Its own files (assets/play/), so the art on /Bitz/ stays as it is. The sheet's first row
+// is Bitz sitting (with one blink), the second is Bitz being petted: eyes closed, hearts.
+
+// The Christmas gift's pieces are left out: the presents stand right in front of Bitz.
+let grown: (inout BitzState, Date) -> Void = { state, _ in
+    state.companion.startedGrown = true
+    for gift: Decor in [.christmasTree, .giftPile, .holidayStockings, .gingerbreadHouse, .holidayWreath, .snowman] {
+        state.ownedDecor.remove(gift)
+    }
+}
+let adultRoom = homeRoom(.living, hour: 13, month: 10, configure: grown)
+let adultPetted = homeRoom(.living, hour: 13, month: 10) { state, date in
+    grown(&state, date)
+    state.lastPettedAt = date.addingTimeInterval(-1)
+}
+let adultRest = CatRenderState(x: stageSpot.x, y: stageSpot.y, facing: .right, mode: .resting(.sit, elapsed: 2))
+let adultStill = layers(adultRoom, cat: adultRest, time: 7.3)
+save(adultStill.background, "play-bg")
+save(adultStill.foreground, "play-fg")
+save(render(adultRoom, cat: adultRest, view: .living), "play-still")
+var adultSheet = PixelCanvas(width: columns * cell.width, height: 2 * cell.height)
+for (row, source) in [adultRoom, adultPetted].enumerated() {
+    for i in 0..<columns {
+        let t = row == 0 ? 1 + Double(i) * 0.25 : Double(i) * 0.25
+        let activity: RestActivity = row == 0 ? (i == 9 ? .slowBlink : .sit) : .celebrate
+        let state = CatRenderState(x: stageSpot.x, y: stageSpot.y, facing: .right, mode: .resting(activity, elapsed: t))
+        let lit = layers(source, cat: state, time: 7.3 + t).cat
+            .cropped(x: Int(stageSpot.x) - anchor.x, y: Int(stageSpot.y) - anchor.y, width: cell.width, height: cell.height)
+        adultSheet.composite(lit, x: i * cell.width, y: row * cell.height)
+    }
+}
+save(adultSheet, "play-cat")
+print("adult stage:", adultRoom.care.stage)

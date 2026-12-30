@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p3"
+PLAY_ASSET_VERSION = "p4"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -584,8 +584,8 @@ def play_page(lang):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>{title}</title>
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#211820">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbe0c6">
 <meta property="og:title" content="{title}">
 <meta property="og:url" content="{SITE + paths[lang]}">
 <meta property="og:image" content="{SITE}/assets/bitz/art/og-bitz.png">
@@ -601,9 +601,9 @@ def play_page(lang):
     <a href="{app_store_url(lang)}" data-skip>{store}</a>
   </div>
   <h1 aria-live="polite">{words['end']}</h1>
-  <img class="still pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt="{alt}">
+  <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
   <div class="stage" hidden>
-    <canvas class="room" width="52" height="56" role="img" aria-label="{alt}"></canvas>
+    <canvas class="room" width="48" height="52" role="img" aria-label="{alt}"></canvas>
     <span class="tap" aria-hidden="true"></span>
     <div class="home" aria-hidden="true" hidden>
       <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
