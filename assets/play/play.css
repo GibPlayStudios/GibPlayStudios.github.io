@@ -26,10 +26,11 @@ a { color: var(--ink); }
 .group > * { flex: none; }
 h1 { display: flex; align-items: flex-end; justify-content: center; min-height: 3.5rem; margin: 0; color: var(--title); font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
 .stage, .still { width: 38vh; max-width: 100%; aspect-ratio: 1; border-radius: 30px; box-shadow: 0 12px 30px rgba(20, 10, 24, 0.3); }
-@supports (width: 1cqh) { .stage, .still { width: min(100cqw, 100cqh - var(--rest, 218px)); } }
+@supports (width: 1cqh) { .stage, .still { width: min(100cqw, 100cqh - var(--rest, 234px)); } }
 .stage { position: relative; overflow: hidden; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1.5px solid var(--edge); border-radius: inherit; pointer-events: none; }
 .still { object-fit: cover; }
+.stage, .still { margin: var(--air, 8px) 0; }  /* a little air under the title and above the hearts */
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .tap { position: absolute; left: 50%; top: 54%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
@@ -71,7 +72,7 @@ footer a { display: inline-block; padding: 2px 4px; font-weight: 700; }
 
 /* Short screens, such as the browser inside Instagram or TikTok: everything else gets tighter so the square stays large. */
 @media (max-height: 640px) {
-  :root { --rest: 178px; }
+  :root { --rest: 188px; --air: 5px; }
   .play { gap: 4px; padding-top: 6px; }
   .group { gap: 5px; }
   h1 { min-height: 2.6rem; font-size: 1.1rem; }
