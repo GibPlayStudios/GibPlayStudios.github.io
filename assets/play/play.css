@@ -35,6 +35,8 @@ h1 { display: flex; align-items: flex-end; justify-content: center; min-height: 
 .stage { position: relative; overflow: hidden; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
 .stage::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1.5px solid var(--edge); border-radius: inherit; pointer-events: none; }
 .still { object-fit: cover; }
+.open { position: absolute; inset: 0; z-index: 3; border-radius: inherit; }
+.stage .open:focus-visible { outline-offset: -5px; }
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .tap { position: absolute; left: 50%; top: 54%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }

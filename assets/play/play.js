@@ -2,13 +2,13 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p14";
+  var VERSION = "p15";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
   var title = root.querySelector("h1"), stage = root.querySelector(".stage"), room = stage.querySelector("canvas.room");
   var tap = stage.querySelector(".tap"), home = stage.querySelector(".home"), slot = stage.querySelector(".slot");
-  var widget = slot.querySelector("canvas");
+  var widget = slot.querySelector("canvas"), open = stage.querySelector(".open");
   var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("svg"), button = root.querySelector("[data-pet]");
   var again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
   var sound = root.querySelector("[data-sound]");
@@ -151,6 +151,7 @@
     later(reduce.matches ? 0 : 900, function () {
       title.textContent = words.end;
       again.style.visibility = "";
+      open.hidden = false;                   // the whole Home Screen now opens the App Store too
       skip.classList.add("bounce");
       if (byKeyboard) skip.focus({ preventScroll: true });
       later(2000, function () { root.dataset.quiet = "1"; });
@@ -166,7 +167,7 @@
     hearts.forEach(function (h) { h.classList.remove("on"); });
     slot.classList.remove("full");
     skip.classList.remove("bounce");
-    home.hidden = true;
+    home.hidden = open.hidden = true;
     meter.hidden = button.hidden = tap.hidden = false;
     again.style.visibility = "hidden";       // keeps its place, so nothing moves between the two screens
     button.disabled = false;
