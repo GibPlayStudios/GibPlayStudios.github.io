@@ -28,6 +28,8 @@ ASSET_VERSION = "15"
 STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
+# The short game that ads open (/Bitz/play/).
+PLAY_ASSET_VERSION = "p1"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -543,7 +545,91 @@ def fill(text, page):
     return text
 
 
+def play_page(lang):
+    """The landing page for ads: a very short game, then the App Store. It stands alone (no site header, footer
+    or Christmas version) so it loads fast inside social apps. Not in the sitemap or search results."""
+    paths = urls("/Bitz/play/")
+    words = {
+        "start": tx(lang, "Stroke Bitz", "Bitz'i okşa", "Streichle Bitz", "Caresse Bitz"),
+        "purr": tx(lang, "Purrr… more!", "Mırrr… biraz daha!", "Schnurr … noch mal!", "Rrron… encore\u00a0!"),
+        "jump": tx(lang, "Off to your Home Screen!", "Ana ekranına geliyor!", "Ab auf deinen Home-Bildschirm!",
+                   "Direction ton écran d’accueil\u00a0!"),
+        "end": tx(lang, "Bitz can live on your Home Screen.", "Bitz ana ekranında yaşayabilir.",
+                  "Bitz kann auf deinem Home-Bildschirm wohnen.", "Bitz peut vivre sur ton écran d’accueil."),
+    }
+    data = " ".join(f'data-{key}="{html.escape(value)}"' for key, value in words.items())
+    title = tx(lang, "Play with Bitz, the pixel cat", "Piksel kedi Bitz ile oyna", "Spiel mit der Pixelkatze Bitz",
+               "Joue avec Bitz, le chat en pixels")
+    more = tx(lang, "Add the widget and check in on Bitz through the day.", "Widget'ı ekle, gün içinde Bitz'e göz at.",
+              "Füge das Widget hinzu und schau über den Tag bei Bitz vorbei.",
+              "Ajoute le widget et passe voir Bitz dans la journée.")
+    alt = tx(lang, "Bitz, an orange pixel cat, in a cozy living room.", "Sıcacık bir salonda turuncu piksel kedi Bitz.",
+             "Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.",
+             "Bitz, un chat en pixels orange, dans un salon douillet.")
+    store = tx(lang, "Get the app", "Uygulamayı indir", "App laden", "Obtenir l’app")
+    pet = tx(lang, "Pet Bitz", "Bitz'i sev", "Bitz kraulen", "Caresser Bitz")
+    again = tx(lang, "Play again", "Tekrar oyna", "Nochmal spielen", "Rejouer")
+    t = T[lang]
+    heart = '<img src="/assets/bitz/art/heart.png" alt="" width="5" height="5">'
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>{title}</title>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#211820">
+<meta property="og:title" content="{title}">
+<meta property="og:url" content="{SITE + paths[lang]}">
+<meta property="og:image" content="{SITE}/assets/bitz/art/og-bitz.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/bitz/art/icon-64.png">
+<link rel="stylesheet" href="/assets/play/play.css?v={PLAY_ASSET_VERSION}">
+<script src="/assets/play/play.js?v={PLAY_ASSET_VERSION}" defer></script>
+</head>
+<body>
+<main class="play" data-play {data}>
+  <div class="top">
+    <img src="/assets/bitz/art/icon-192.png" alt="" width="40" height="40">
+    <strong>Bitz</strong>
+    <a href="{app_store_url(lang)}" data-skip>{store}</a>
+  </div>
+  <h1 aria-live="polite">{words['end']}</h1>
+  <img class="still pixel" src="/assets/bitz/art/scene-autumn-day.png" width="160" height="112" alt="{alt}">
+  <div class="stage" hidden>
+    <canvas class="room" width="104" height="112" role="img" aria-label="{alt}"></canvas>
+    <span class="tap" aria-hidden="true"></span>
+    <div class="home" aria-hidden="true" hidden>
+      <i></i><i></i><i></i><i></i><div class="slot"><img src="/assets/bitz/art/widget-small-day.png" alt="" width="72" height="72"></div>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </div>
+  <div class="meter" aria-hidden="true" hidden>{heart * 3}</div>
+  <button type="button" class="btn" data-pet hidden>{pet}</button>
+  <div class="end">
+    <p>{more}</p>
+    {store_badge(lang)}
+    <p class="note">{availability_note(lang)}</p>
+    <button type="button" class="again" hidden>{again}</button>
+  </div>
+  <footer>
+    <p><a href="{t['bitz']}">{t['footer_bitz']}</a> · <a href="{t['privacy']}">{t['footer_privacy']}</a></p>
+    <p>{t['marks']}</p>
+  </footer>
+</main>
+</body>
+</html>
+"""
+
+
 def build():
+    for lang, path in urls("/Bitz/play/").items():
+        out = ROOT / (path + "index.html").lstrip("/")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(play_page(lang))
+        print("wrote", out.relative_to(ROOT))
     for page in PAGES:
         body = fill((ROOT / "src/pages" / page["src"]).read_text(), page)
         out = ROOT / page["out"]
@@ -555,17 +641,17 @@ def build():
                                   "<!--/email_off-->", "</body>", "</html>", ""]))
         print("wrote", page["out"])
 
-    urls = []
+    entries = []
     for page in PAGES:
         if page.get("noindex"):
             continue
         alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE + p}"/>'
                        for l, p in page["alternates"].items() if "#" not in p)
-        urls.append(f"  <url>\n    <loc>{SITE + page['path']}</loc>{alts}\n  </url>")
+        entries.append(f"  <url>\n    <loc>{SITE + page['path']}</loc>{alts}\n  </url>")
     (ROOT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
-        + "\n".join(urls) + "\n</urlset>\n")
+        + "\n".join(entries) + "\n</urlset>\n")
     print("wrote sitemap.xml")
     sources = {item["file"]: item["sha256"] for item in json.loads((ROOT / "config/bitz-docs-source.json").read_text())["sources"]}
     for path in sorted((ROOT / "src/pages").glob("*.html")):
