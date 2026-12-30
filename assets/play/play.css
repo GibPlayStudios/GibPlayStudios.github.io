@@ -1,43 +1,51 @@
 /* The ad landing game at /Bitz/play/. Stands alone: no site header, footer or site.css. */
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { background: #f0b183; }
-body { margin: 0; min-height: 100vh; min-height: 100dvh; color: #2a1426;
-  background: linear-gradient(180deg, #6d5a86, #c9738a 50%, #f0b183); }
+/* The palette. */
+:root { --bg1: #4a3a68; --bg2: #a35a7c; --bg3: #eaa77c; --title: #fff; --ink: #2a1426; --cta: #ffd66e; --cta-ink: #3d2240;
+  --edge: rgba(255, 255, 255, 0.34); --home1: #2b1d42; --home2: #5a3660; --home3: #7a4a66;
+  --heart: #e8506c; --empty: #ffe2d6; --line: #6d2c48; }
+html { background: var(--bg3); }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--ink);
+  background: linear-gradient(180deg, var(--bg1), var(--bg2) 50%, var(--bg3)); }
 body { font: 16px/1.4 ui-rounded, system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
 img, canvas { image-rendering: pixelated; }
-a { color: #2a1426; }
+a { color: var(--ink); }
 /* One screen, no scrolling: everything has its own height and the room takes what is left. */
 .play { display: flex; flex-direction: column; align-items: center; gap: 10px; height: 100vh; height: 100dvh; overflow: hidden;
   max-width: 440px; margin: 0 auto; padding: 10px 16px calc(8px + env(safe-area-inset-bottom)); text-align: center; }
 .play > :not(.area) { flex: none; }
 .top { display: flex; align-items: center; gap: 10px; align-self: stretch; }
 .top img { width: 36px; height: 36px; border-radius: 9px; image-rendering: auto; }
-.top strong { font-size: 1.1rem; color: #fff; }
-.sound { margin-left: auto; width: 40px; height: 40px; display: grid; place-content: center; padding: 0; background: none; border: 0; border-radius: 12px; color: #fff; cursor: pointer; }
+.top strong { font-size: 1.1rem; color: var(--title); }
+.sound { margin-left: auto; width: 40px; height: 40px; display: grid; place-content: center; padding: 0; background: none; border: 0; border-radius: 12px; color: var(--title); cursor: pointer; }
 .sound[aria-pressed="false"] .on, .sound[aria-pressed="true"] .off { display: none; }
-.area { flex: 1; min-height: 0; align-self: stretch; position: relative; display: flex; align-items: center; justify-content: center; container-type: size; }
-h1 { margin: 0; color: #fff; text-shadow: 0 1px 6px rgba(42, 20, 38, 0.45); font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
-.stage { position: relative; width: 44vh; max-width: 100%; aspect-ratio: 1; border-radius: 30px; overflow: hidden;
-  box-shadow: 0 12px 30px rgba(42, 20, 38, 0.35); background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
-@supports (width: 1cqh) { .stage { width: min(100cqw, 100cqh); } }
+/* Title, square, hearts and button stay together in the middle; the square takes the height the others leave. */
+.area { flex: 1; min-height: 0; align-self: stretch; container-type: size; }
+.group { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.group > * { flex: none; }
+h1 { display: flex; align-items: flex-end; justify-content: center; min-height: 3.5rem; margin: 0; color: var(--title); font-size: 1.45rem; line-height: 1.2; text-wrap: balance; }
+.stage, .still { width: 38vh; max-width: 100%; aspect-ratio: 1; border-radius: 30px; box-shadow: 0 12px 30px rgba(20, 10, 24, 0.3); }
+@supports (width: 1cqh) { .stage, .still { width: min(100cqw, 100cqh - var(--rest, 218px)); } }
+.stage { position: relative; overflow: hidden; background: #e9c8a6; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 1.5px solid var(--edge); border-radius: inherit; pointer-events: none; }
+.still { object-fit: cover; }
 .stage canvas.room { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
 .tap { position: absolute; left: 50%; top: 54%; width: 56px; height: 56px; margin: -28px; border-radius: 50%;
   border: 4px solid #fff; box-shadow: 0 0 0 3px rgba(33, 24, 32, 0.45); pointer-events: none; animation: tap 1.2s ease-out infinite; }
 @keyframes tap { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
 .meter { display: flex; gap: 12px; }
-.meter svg { width: 34px; height: 30px; fill: #ffe2d6; stroke: #7a3b52; stroke-width: 0.5; transition: transform 0.2s; }
-.meter svg.on { fill: #e24a68; stroke: #5c1530; transform: scale(1.15); }
-.float { position: absolute; width: 27px; height: 24px; margin: -12px 0 0 -13px; fill: #e24a68; stroke: #ffe2d6; stroke-width: 0.5;
+.meter svg { width: 34px; height: 30px; fill: var(--empty); stroke: var(--line); stroke-width: 0.5; transition: transform 0.2s; }
+.meter svg.on { fill: var(--heart); stroke: var(--line); transform: scale(1.15); }
+.float { position: absolute; width: 27px; height: 24px; margin: -12px 0 0 -13px; fill: var(--heart); stroke: var(--empty); stroke-width: 0.5;
   pointer-events: none; animation: float 0.9s ease-out forwards; }
 @keyframes float { to { transform: translateY(-70px); opacity: 0; } }
-button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--title); outline-offset: 3px; }
 
 /* The one main button: get the app */
-.get { align-self: stretch; }
-.cta { display: block; padding: 15px 16px; border-radius: 18px; background: #ffd66e; color: #46263c; font-weight: 800; font-size: 1.2rem;
-  text-decoration: none; box-shadow: 0 8px 20px rgba(42, 20, 38, 0.3); }
-.get.bounce .cta { animation: bounce 0.9s ease-in-out infinite; }
+.cta { display: block; align-self: stretch; padding: 15px 16px; border-radius: 18px; background: var(--cta); color: var(--cta-ink); font-weight: 800; font-size: 1.2rem;
+  text-decoration: none; box-shadow: 0 8px 20px rgba(20, 10, 24, 0.28); }
+.cta.bounce { animation: bounce 0.9s ease-in-out 3; }
 @keyframes bounce { 40% { transform: translateY(-6px) scale(1.02); } }
 
 /* Petting without a touch gesture: there for VoiceOver and keyboards, seen only when the keyboard reaches it. */
@@ -46,7 +54,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 
 /* The Home Screen Bitz jumps to */
 .home { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);
-  gap: 6%; padding: 8%; background: linear-gradient(160deg, #241a38, #3f3163 60%, #2f4a6b); animation: fade 0.35s ease-out; }
+  gap: 6%; padding: 8%; background: linear-gradient(160deg, var(--home1), var(--home2) 60%, var(--home3)); animation: fade 0.35s ease-out; }
 .home i { border-radius: 24%; background: rgba(255, 255, 255, 0.35); }
 .slot { grid-area: 2 / 2 / 4 / 4; border-radius: 18%; border: 3px dashed rgba(255, 255, 255, 0.8); overflow: hidden; }
 .slot canvas { display: block; width: 100%; height: 100%; opacity: 0; }
@@ -56,13 +64,20 @@ button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset:
 @keyframes fade { from { opacity: 0; } }
 @keyframes land { 40% { transform: scale(1.12); } }
 
-/* The end card. It is also what shows without JavaScript. */
-.end { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.store-badge img { display: block; height: 52px; width: auto; image-rendering: auto; }
-.still { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 22px; }
-.again { background: none; border: 0; color: #2a1426; font: inherit; font-size: 0.9rem; text-decoration: underline; padding: 8px 12px; cursor: pointer; }
-footer { font-size: 0.62rem; line-height: 1.35; color: #2a1426; text-wrap: balance; }
+.again { background: none; border: 0; color: var(--ink); font: inherit; font-size: 0.9rem; text-decoration: underline; padding: 6px 12px; cursor: pointer; }
+footer { font-size: 0.62rem; line-height: 1.35; color: var(--ink); text-wrap: balance; }
 footer p { margin: 2px 0 0; }
 footer a { display: inline-block; padding: 2px 4px; font-weight: 700; }
 
-@media (prefers-reduced-motion: reduce) { .tap, .home, .slot.full, .get.bounce .cta { animation: none; } .meter svg { transition: none; } }
+/* Short screens, such as the browser inside Instagram or TikTok: everything else gets tighter so the square stays large. */
+@media (max-height: 640px) {
+  :root { --rest: 178px; }
+  .play { gap: 4px; padding-top: 6px; }
+  .group { gap: 5px; }
+  h1 { min-height: 2.6rem; font-size: 1.1rem; }
+  .meter svg { width: 28px; height: 25px; }
+  .cta { padding: 11px 16px; font-size: 1.1rem; }
+  .again { padding: 3px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .tap, .home, .slot.full, .cta.bounce { animation: none; } .meter svg { transition: none; } }

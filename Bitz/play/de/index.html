@@ -8,13 +8,13 @@
 <meta name="robots" content="noindex">
 <title>Spiel mit der Pixelkatze Bitz</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#6d5a86">
+<meta name="theme-color" content="#4a3a68">
 <meta property="og:title" content="Spiel mit der Pixelkatze Bitz">
 <meta property="og:url" content="https://gibplay.com/Bitz/play/de/">
 <meta property="og:image" content="https://gibplay.com/assets/bitz/art/og-bitz.png">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/bitz/art/icon-64.png">
-<link rel="stylesheet" href="/assets/play/play.css?v=p9">
-<script src="/assets/play/play.js?v=p9" defer></script>
+<link rel="stylesheet" href="/assets/play/play.css?v=p11">
+<script src="/assets/play/play.js?v=p11" defer></script>
 </head>
 <body>
 <main class="play" data-play data-start="Bitz kraulen" data-purr="Schnurr … noch mal!" data-jump="Ab auf deinen Home-Bildschirm!" data-end="Bitz kann auf deinem Home-Bildschirm wohnen." data-sound-on="Schnurrton: an" data-sound-off="Schnurrton: aus">
@@ -23,28 +23,27 @@
     <strong>Bitz</strong>
     <button type="button" class="sound" data-sound aria-pressed="false" aria-label="Schnurrton: aus" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   </div>
-  <h1 aria-live="polite">Bitz kann auf deinem Home-Bildschirm wohnen.</h1>
   <div class="area">
-    <img class="still pixel" src="/assets/play/play-still.png?v=p9" width="160" height="112" alt="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.">
-    <div class="stage" hidden>
-      <canvas class="room" width="48" height="48" role="img" aria-label="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer."></canvas>
-      <span class="tap" aria-hidden="true"></span>
-      <div class="home" aria-hidden="true" hidden>
-        <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="group">
+      <h1 aria-live="polite">Bitz kann auf deinem Home-Bildschirm wohnen.</h1>
+      <img class="still pixel" src="/assets/play/play-still.png?v=p11" width="160" height="112" alt="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.">
+      <div class="stage" hidden>
+        <canvas class="room" width="48" height="48" role="img" aria-label="Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer."></canvas>
+        <span class="tap" aria-hidden="true"></span>
+        <div class="home" aria-hidden="true" hidden>
+          <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
       </div>
+      <div class="meter" aria-hidden="true" hidden><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg></div>
+      <a class="cta" href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606" data-skip>Bitz gratis adoptieren</a>
+      <button type="button" class="again" hidden>Nochmal spielen</button>
+      <button type="button" class="pet" data-pet hidden>Bitz kraulen</button>
     </div>
-    <button type="button" class="pet" data-pet hidden>Bitz kraulen</button>
-  </div>
-  <div class="meter" aria-hidden="true" hidden><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg><svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg></div>
-  <div class="get" data-skip hidden><a class="cta" href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606">Bitz gratis adoptieren</a></div>
-  <div class="end">
-    <a class="store-badge" href="https://apps.apple.com/de/app/bitz-pixel-cat/id6824056606"><img src="/assets/img/app-store-badge-de.svg" alt="Laden im App Store" width="120" height="40"></a>
-    <button type="button" class="again" hidden>Nochmal spielen</button>
   </div>
   <footer>
     <p>Kostenlos im App Store, optionale In-App-Käufe · iPhone und iPad</p>
-    <p>Apple, das Apple Logo, App Store, iPhone, iPad und iPadOS sind Marken von Apple Inc. <a href="/Bitz/privacy/de/">Datenschutz</a></p>
+    <p>Apple, App Store, iPhone und iPad sind Marken der Apple Inc. <a href="/Bitz/privacy/de/">Datenschutz</a></p>
   </footer>
 </main>
 </body>

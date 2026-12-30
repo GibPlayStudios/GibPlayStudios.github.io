@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p9"
+PLAY_ASSET_VERSION = "p11"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -573,7 +573,10 @@ def play_page(lang):
     pet = words["start"]
     again = tx(lang, "Play again", "Tekrar oyna", "Nochmal spielen", "Rejouer")
     t = T[lang]
-    apple = t["marks"].split(" Google Play")[0]  # the page names only Apple's marks
+    marks = tx(lang, "Apple, App Store, iPhone and iPad are trademarks of Apple Inc.",
+               "Apple, App Store, iPhone ve iPad, Apple Inc.'in ticari markalarıdır.",
+               "Apple, App Store, iPhone und iPad sind Marken der Apple Inc.",
+               "Apple, App Store, iPhone et iPad sont des marques d’Apple Inc.")
     speaker = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" '
                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'
                '<path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>')
@@ -590,7 +593,7 @@ def play_page(lang):
 <meta name="robots" content="noindex">
 <title>{title}</title>
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#6d5a86">
+<meta name="theme-color" content="#4a3a68">
 <meta property="og:title" content="{title}">
 <meta property="og:url" content="{SITE + paths[lang]}">
 <meta property="og:image" content="{SITE}/assets/bitz/art/og-bitz.png">
@@ -605,28 +608,27 @@ def play_page(lang):
     <strong>Bitz</strong>
     <button type="button" class="sound" data-sound aria-pressed="false" aria-label="{words['sound-off']}" hidden>{speaker}</button>
   </div>
-  <h1 aria-live="polite">{words['end']}</h1>
   <div class="area">
-    <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
-    <div class="stage" hidden>
-      <canvas class="room" width="48" height="48" role="img" aria-label="{alt}"></canvas>
-      <span class="tap" aria-hidden="true"></span>
-      <div class="home" aria-hidden="true" hidden>
-        <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <div class="group">
+      <h1 aria-live="polite">{words['end']}</h1>
+      <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
+      <div class="stage" hidden>
+        <canvas class="room" width="48" height="48" role="img" aria-label="{alt}"></canvas>
+        <span class="tap" aria-hidden="true"></span>
+        <div class="home" aria-hidden="true" hidden>
+          <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
       </div>
+      <div class="meter" aria-hidden="true" hidden>{heart * 5}</div>
+      <a class="cta" href="{app_store_url(lang)}" data-skip>{adopt}</a>
+      <button type="button" class="again" hidden>{again}</button>
+      <button type="button" class="pet" data-pet hidden>{pet}</button>
     </div>
-    <button type="button" class="pet" data-pet hidden>{pet}</button>
-  </div>
-  <div class="meter" aria-hidden="true" hidden>{heart * 5}</div>
-  <div class="get" data-skip hidden><a class="cta" href="{app_store_url(lang)}">{adopt}</a></div>
-  <div class="end">
-    {store_badge(lang)}
-    <button type="button" class="again" hidden>{again}</button>
   </div>
   <footer>
     <p>{free}</p>
-    <p>{apple} <a href="{t['privacy']}">{t['nav_privacy']}</a></p>
+    <p>{marks} <a href="{t['privacy']}">{t['nav_privacy']}</a></p>
   </footer>
 </main>
 </body>

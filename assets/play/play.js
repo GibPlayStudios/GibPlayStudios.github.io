@@ -2,7 +2,7 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p9";
+  var VERSION = "p11";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
@@ -10,7 +10,7 @@
   var tap = stage.querySelector(".tap"), home = stage.querySelector(".home"), slot = stage.querySelector(".slot");
   var widget = slot.querySelector("canvas");
   var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("svg"), button = root.querySelector("[data-pet]");
-  var end = root.querySelector(".end"), again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
+  var again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
   var sound = root.querySelector("[data-sound]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ctx = room.getContext("2d"), wctx = widget.getContext("2d");
@@ -52,7 +52,7 @@
   function draw(now) {
     if (!done) drawScene(ctx, VIEW[0], VIEW[1], frame(now, now < petUntil));
     else drawScene(wctx, SPOT[0] - AT[0], SPOT[1] - AT[1], slot.classList.contains("full") ? frame(now, true) : null);
-    if (volume) volume.gain.setTargetAtTime(soundOn && (now < petUntil || done && !end.dataset.quiet) ? 0.9 : 0, audio.currentTime, 0.12);
+    if (volume) volume.gain.setTargetAtTime(soundOn && (now < petUntil || done && !root.dataset.quiet) ? 0.9 : 0, audio.currentTime, 0.12);
     requestAnimationFrame(draw);
   }
 
@@ -82,7 +82,7 @@
       floatHeart(x === undefined ? box.width * (0.3 + Math.random() * 0.4) : x, y === undefined ? box.height * 0.45 : y);
     }
     hearts.forEach(function (h, i) { h.classList.toggle("on", love >= i + 1); });
-    if (love >= FULL) { button.disabled = true; skip.classList.add("bounce"); later(500, jump); }
+    if (love >= FULL) { button.disabled = true; later(500, jump); }
   }
 
   function at(e) {
@@ -120,7 +120,6 @@
     done = true;
     title.textContent = words.jump;
     button.hidden = true;
-    meter.style.visibility = "hidden";       // keeps its room, so the stage doesn't resize under the jump
     var box = stage.getBoundingClientRect(), unit = box.width / room.width;
     home.hidden = false;
     stage.querySelectorAll(".float").forEach(function (h) { h.remove(); });
@@ -151,10 +150,10 @@
     slot.classList.add("full");
     later(reduce.matches ? 0 : 900, function () {
       title.textContent = words.end;
-      end.hidden = false;
-      skip.hidden = meter.hidden = true;
-      if (byKeyboard) end.querySelector("a").focus({ preventScroll: true });
-      later(2000, function () { end.dataset.quiet = "1"; });
+      again.style.visibility = "";
+      skip.classList.add("bounce");
+      if (byKeyboard) skip.focus({ preventScroll: true });
+      later(2000, function () { root.dataset.quiet = "1"; });
     });
   }
 
@@ -162,14 +161,14 @@
     timers.forEach(clearTimeout);
     timers = [];
     love = 0; petUntil = 0; done = false; lastPointer = null; byKeyboard = false;
-    delete end.dataset.quiet;
+    delete root.dataset.quiet;
     stage.querySelectorAll(".jumper, .float").forEach(function (c) { c.remove(); });
     hearts.forEach(function (h) { h.classList.remove("on"); });
     slot.classList.remove("full");
     skip.classList.remove("bounce");
-    home.hidden = end.hidden = true;
-    meter.hidden = button.hidden = tap.hidden = skip.hidden = false;
-    meter.style.visibility = "";
+    home.hidden = true;
+    meter.hidden = button.hidden = tap.hidden = false;
+    again.style.visibility = "hidden";       // keeps its place, so nothing moves between the two screens
     button.disabled = false;
     title.textContent = words.start;
   }
