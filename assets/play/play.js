@@ -2,7 +2,7 @@
 // No network calls, storage or tracking. The purr is generated here; there is no recording.
 (function () {
   "use strict";
-  var VERSION = "p6";
+  var VERSION = "p8";
   var root = document.querySelector("[data-play]");
   if (!root) return;
   var words = root.dataset;
@@ -11,7 +11,7 @@
   var widget = slot.querySelector("canvas");
   var meter = root.querySelector(".meter"), hearts = meter.querySelectorAll("svg"), button = root.querySelector("[data-pet]");
   var end = root.querySelector(".end"), again = root.querySelector(".again"), skip = root.querySelector("[data-skip]");
-  var sound = root.querySelector("[data-sound]"), quiet = sound.parentNode;
+  var sound = root.querySelector("[data-sound]");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   var ctx = room.getContext("2d"), wctx = widget.getContext("2d");
 
@@ -23,7 +23,7 @@
   var FULL = hearts.length;
   var love = 0, petUntil = 0, done = false, images = {}, timers = [];
   var lastPointer = null, lastStroke = 0, lastHeart = 0, lastButton = 0;
-  var audio = null, volume = null, soundOn = false;
+  var audio = null, volume = null, soundOn = false, byKeyboard = false;
 
   function load(name) {
     return new Promise(function (ok, fail) {
@@ -109,7 +109,8 @@
     }
   }
 
-  function press() {
+  function press(e) {
+    byKeyboard = e.detail === 0;              // a keyboard or VoiceOver "click" has no click count
     var now = performance.now();
     if (now - lastButton < 400) return;
     lastButton = now;
@@ -121,9 +122,10 @@
   function jump() {
     done = true;
     title.textContent = words.jump;
+    button.hidden = true;
+    meter.style.visibility = "hidden";       // keeps its room, so the stage doesn't resize under the jump
     var box = stage.getBoundingClientRect(), unit = box.width / room.width;
     home.hidden = false;
-    meter.hidden = button.hidden = true;
     stage.querySelectorAll(".float").forEach(function (h) { h.remove(); });
     var to = slot.getBoundingClientRect(), small = to.width / W;
     if (reduce.matches) return land();
@@ -153,9 +155,8 @@
     later(reduce.matches ? 0 : 900, function () {
       title.textContent = words.end;
       end.hidden = false;
-      skip.hidden = quiet.hidden = true;
-      end.querySelector("a").focus({ preventScroll: true });
-      end.querySelector("a").scrollIntoView({ block: "nearest" });
+      skip.hidden = meter.hidden = true;
+      if (byKeyboard) end.querySelector("a").focus({ preventScroll: true });
       later(2000, function () { end.dataset.quiet = "1"; });
     });
   }
@@ -163,14 +164,15 @@
   function reset() {
     timers.forEach(clearTimeout);
     timers = [];
-    love = 0; petUntil = 0; done = false; lastPointer = null;
+    love = 0; petUntil = 0; done = false; lastPointer = null; byKeyboard = false;
     delete end.dataset.quiet;
     stage.querySelectorAll(".jumper, .float").forEach(function (c) { c.remove(); });
     hearts.forEach(function (h) { h.classList.remove("on"); });
     slot.classList.remove("full");
     skip.classList.remove("bounce");
     home.hidden = end.hidden = true;
-    meter.hidden = button.hidden = tap.hidden = skip.hidden = quiet.hidden = false;
+    meter.hidden = button.hidden = tap.hidden = skip.hidden = false;
+    meter.style.visibility = "";
     button.disabled = false;
     title.textContent = words.start;
   }
@@ -197,7 +199,7 @@
     soundOn = !soundOn;
     if (soundOn) { audio.resume(); petUntil = Math.max(petUntil, performance.now() + 900); }
     sound.setAttribute("aria-pressed", soundOn);
-    sound.textContent = soundOn ? words.soundOn : words.soundOff;
+    sound.setAttribute("aria-label", soundOn ? words.soundOn : words.soundOff);
   }
 
   // The game replaces the end card only once its pictures are here.
@@ -212,7 +214,7 @@
     stage.addEventListener("pointerup", function () { lastPointer = null; });
     button.addEventListener("click", press);
     sound.addEventListener("click", toggleSound);
-    again.addEventListener("click", function () { reset(); window.scrollTo(0, 0); });
+    again.addEventListener("click", reset);
     document.addEventListener("visibilitychange", function () {
       if (audio) audio[document.hidden || !soundOn ? "suspend" : "resume"]();
     });

@@ -29,7 +29,7 @@ STUDIO_ASSET_VERSION = "s21"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
-PLAY_ASSET_VERSION = "p6"
+PLAY_ASSET_VERSION = "p8"
 
 # Social media accounts. The footer of every page links to SOCIAL_SHOWN.
 # GibPlay's own account is kept here for later: to use it, set SOCIAL_SHOWN = "GibPlay" and rebuild.
@@ -562,9 +562,6 @@ def play_page(lang):
     data = " ".join(f'data-{key}="{html.escape(value)}"' for key, value in words.items())
     title = tx(lang, "Play with Bitz, the pixel cat", "Piksel kedi Bitz ile oyna", "Spiel mit der Pixelkatze Bitz",
                "Joue avec Bitz, le chat en pixels")
-    more = tx(lang, "Add the widget and check in on Bitz through the day.", "Widget'ı ekle, gün içinde Bitz'e göz at.",
-              "Füge das Widget hinzu und schau über den Tag bei Bitz vorbei.",
-              "Ajoute le widget et passe voir Bitz dans la journée.")
     alt = tx(lang, "Bitz, an orange pixel cat, in a cozy living room.", "Sıcacık bir salonda turuncu piksel kedi Bitz.",
              "Bitz, eine orange Pixelkatze, in einem gemütlichen Wohnzimmer.",
              "Bitz, un chat en pixels orange, dans un salon douillet.")
@@ -576,6 +573,10 @@ def play_page(lang):
     pet = words["start"]
     again = tx(lang, "Play again", "Tekrar oyna", "Nochmal spielen", "Rejouer")
     t = T[lang]
+    apple = t["marks"].split(" Google Play")[0]  # the page names only Apple's marks
+    speaker = ('<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>'
+               '<path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg>')
     # A pixel heart drawn inline, so it is there as soon as the page is.
     heart = ('<svg viewBox="-0.5 -0.5 10 9" shape-rendering="crispEdges" aria-hidden="true">'
              '<path d="M1 0h2v1h1v1h1V1h1V0h2v1h1v1h0v2H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V2h0V1h1z"/></svg>')
@@ -600,37 +601,32 @@ def play_page(lang):
 <body>
 <main class="play" data-play {data}>
   <div class="top">
-    <img src="/assets/bitz/art/icon-192.png" alt="" width="40" height="40">
+    <img src="/assets/bitz/art/icon-192.png" alt="" width="36" height="36">
     <strong>Bitz</strong>
+    <button type="button" class="sound" data-sound aria-pressed="false" aria-label="{words['sound-off']}" hidden>{speaker}</button>
   </div>
   <h1 aria-live="polite">{words['end']}</h1>
-  <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
-  <div class="stage" hidden>
-    <canvas class="room" width="48" height="52" role="img" aria-label="{alt}"></canvas>
-    <span class="tap" aria-hidden="true"></span>
-    <div class="home" aria-hidden="true" hidden>
-      <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
-      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  <div class="area">
+    <img class="still pixel" src="/assets/play/play-still.png?v={PLAY_ASSET_VERSION}" width="160" height="112" alt="{alt}">
+    <div class="stage" hidden>
+      <canvas class="room" width="48" height="52" role="img" aria-label="{alt}"></canvas>
+      <span class="tap" aria-hidden="true"></span>
+      <div class="home" aria-hidden="true" hidden>
+        <i></i><i></i><i></i><i></i><div class="slot"><canvas width="36" height="36"></canvas></div>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
     </div>
+    <button type="button" class="pet" data-pet hidden>{pet}</button>
   </div>
   <div class="meter" aria-hidden="true" hidden>{heart * 5}</div>
-  <div class="get" data-skip hidden>
-    <a class="cta" href="{app_store_url(lang)}">{adopt}</a>
-    <p>{free}</p>
-  </div>
-  <div class="quiet">
-    <button type="button" data-pet hidden>{pet}</button>
-    <button type="button" data-sound aria-pressed="false" hidden>{words['sound-off']}</button>
-  </div>
+  <div class="get" data-skip hidden><a class="cta" href="{app_store_url(lang)}">{adopt}</a></div>
   <div class="end">
-    <p>{more}</p>
     {store_badge(lang)}
-    <p class="note">{availability_note(lang)}</p>
     <button type="button" class="again" hidden>{again}</button>
   </div>
   <footer>
-    <p><a href="{t['bitz']}">{t['footer_bitz']}</a> · <a href="{t['privacy']}">{t['footer_privacy']}</a></p>
-    <p>{t['marks']}</p>
+    <p>{free}</p>
+    <p>{apple} <a href="{t['privacy']}">{t['nav_privacy']}</a></p>
   </footer>
 </main>
 </body>
