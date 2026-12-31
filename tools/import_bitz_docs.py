@@ -71,6 +71,28 @@ ANCHORS = {
     "Bitz on Android": "android", "Android'de Bitz": "android",
     "Providers and countries": "recipients", "Sağlayıcılar ve ülkeler": "recipients",
     "Charging Room and StandBy": "charging", "Şarj Odası ve StandBy": "charging",
+    "Scope": "scope", "Kapsam": "scope", "Data controller": "who", "Veri sorumlusu": "who",
+    "Personal data processed": "info", "İşlenen kişisel veriler": "info",
+    "Advertising": "ads", "Reklamlar": "ads",
+    "Information stored on the device": "device", "Cihazda saklanan bilgiler": "device",
+    "Optional features": "features", "İsteğe bağlı özellikler": "features",
+    "Games": "games", "Oyunlar": "games",
+    "Information specific to Bitz": "bitz", "Bitz'e özgü bilgiler": "bitz",
+    "Website and social media": "web", "Web sitesi ve sosyal medya": "web",
+    "Service providers and international transfers": "recipients", "Hizmet sağlayıcılar ve yurt dışına aktarım": "recipients",
+    "Purposes, legal bases and retention periods": "basis", "İşleme amaçları, hukuki sebepler ve saklama süreleri": "basis",
+    "Security": "security", "Güvenlik": "security", "Rights and requests": "rights", "Haklar ve başvuru": "rights",
+    "Türkiye": "kvkk",
+    "Scope and data controller": "scope", "Kapsam ve veri sorumlusu": "scope",
+    "The games and information on the device": "info", "Oyunlar ve cihazdaki bilgiler": "info",
+    "Support email, website and social media": "email", "Destek e-postası, web sitesi ve sosyal medya": "email",
+    "Transfers and security": "recipients", "Aktarım ve güvenlik": "recipients",
+    "Europe and other countries": "europe", "Avrupa ve diğer ülkeler": "europe",
+    "European Economic Area, United Kingdom and Switzerland": "europe",
+    "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre": "europe",
+    "United States and other countries": "usa", "Amerika Birleşik Devletleri ve diğer ülkeler": "usa",
+    "Children's privacy": "children", "Çocukların gizliliği": "children",
+    "Changes to this policy": "changes", "Politikadaki değişiklikler": "changes",
     "Purposes, legal bases and retention": "basis", "Amaçlar, hukuki sebepler ve saklama süreleri": "basis",
 }
 TOC_LABELS = {"Purchases (Apple)": "Purchases (Apple)", "Support email and these web pages": "Support email and web pages", "Information Apple shares with developers": "Information Apple shares",
@@ -128,7 +150,7 @@ def convert(part, lang, page):
                        (prefix + "charging", "Charging Room and StandBy" if lang == "en" else "Şarj Odası ve StandBy"))
     if page == "privacy":
         part = part.replace('<div class="callout">', f'<div class="callout" id="{prefix}short">', 1)
-        toc.insert(0, (prefix + "short", "In short" if lang == "en" else "Kısaca"))
+        toc.insert(0, (prefix + "short", "Summary" if lang == "en" else "Özet"))
     return part.strip(), toc
 
 
@@ -148,6 +170,9 @@ def import_page(page):
     other_en = ('<a href="/Bitz/privacy/">Privacy</a>' if page == "support" else '<a href="/Bitz/support/">Support</a>')
     other_tr = ('<a href="/Bitz/privacy/#tr">Gizlilik</a>' if page == "support" else '<a href="/Bitz/support/#tr">Destek</a>')
     toc_items = "\n".join(f'      <li><a href="#{a}">{label}</a></li>' for a, label in en_toc)
+    icon = ('<img class="pixel" src="/assets/bitz/art/icon-192.png" alt="" width="64" height="64">' if page == "support"
+            else '<img src="/assets/img/gibplay-logo-160.png" alt="" width="64" height="64">')
+    owner = "Bitz" if page == "support" else "GibPlay Studios"
     tr_link = "Türkçe destek →" if page == "support" else "Türkçe gizlilik politikası →"
     digest = hashlib.sha256(text.encode()).hexdigest()[:16]
 
@@ -156,8 +181,8 @@ def import_page(page):
 <section class="doc-hero" aria-labelledby="{page}-heading">
   <div class="wrap">
     <div class="bitz-title">
-      <img class="pixel" src="/assets/bitz/art/icon-192.png" alt="" width="64" height="64">
-      <p><strong>Bitz</strong>{kicker}</p>
+      {icon}
+      <p><strong>{owner}</strong>{kicker}</p>
     </div>
     <h1 id="{page}-heading">{title_en}</h1>
     <nav class="lang-nav" aria-label="Pages"><a href="/Bitz/">Bitz</a>{other_en}<a href="#tr" hreflang="tr" lang="tr">Türkçe</a></nav>
