@@ -451,18 +451,18 @@ p, li { text-wrap: pretty; }
 .game-card-soon { position: relative; }
 .game-card-soon .game-title h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .game-card-soon .actions { position: relative; z-index: 3; }
-/* Planet Theory card: the texts sit together (x = 16px between the letters),
-   with twice that (2x) under the tag and above the button. Margins differ
+/* Planet Theory card: the texts sit together (20px between the letters),
+   with 32px under the tag and above the button. Margins differ
    because the larger lines carry more empty space of their own. */
 .game-card-soon .game-tag { margin-bottom: 26px; }
-.game-card-soon .game-title { margin-bottom: 5px; }
-.game-card-soon .game-body .game-catch { margin-bottom: 4px; }
+.game-card-soon .game-title { margin-bottom: 9px; }
+.game-card-soon .game-body .game-catch { margin-bottom: 8px; }
 .game-card-soon .game-status-note { margin-bottom: 0; }
 .game-card-soon .game-body .actions { margin-top: 26px; }
 @media (min-width: 900px) {
   .game-card-soon .game-tag { margin-bottom: 24px; }
-  .game-card-soon .game-title { margin-bottom: 3px; }
-  .game-card-soon .game-body .game-catch { margin-bottom: 3px; }
+  .game-card-soon .game-title { margin-bottom: 7px; }
+  .game-card-soon .game-body .game-catch { margin-bottom: 7px; }
 }
 .planet-page h1 { margin: 0 0 16px; }
 @media (max-width: 899px) { .game-card-soon .soon-art .orbit { max-width: 420px; margin-inline: auto; } }
