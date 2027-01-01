@@ -450,7 +450,17 @@ p, li { text-wrap: pretty; }
 /* The whole Planet Theory card is a link to its page. */
 .game-card-soon { position: relative; }
 .game-card-soon .game-title h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-.game-card-soon .actions { position: relative; z-index: 3; margin-top: 16px; }
+.game-card-soon .actions { position: relative; z-index: 3; margin-top: 18px; }
+/* Planet Theory card: equal space between the letters, not the line boxes
+   (the larger lines carry more empty space, so their margins are smaller) */
+.game-card-soon .game-title { margin-bottom: 13px; }
+.game-card-soon .game-body .game-catch { margin-bottom: 12px; }
+.game-card-soon .game-status-note { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .game-card-soon .game-tag { margin-bottom: 16px; }
+  .game-card-soon .game-title { margin-bottom: 11px; }
+  .game-card-soon .game-body .game-catch { margin-bottom: 11px; }
+}
 .planet-page h1 { margin: 0 0 16px; }
 @media (max-width: 899px) { .game-card-soon .soon-art .orbit { max-width: 420px; margin-inline: auto; } }
 @media (max-width: 899px) { .hero-dots { margin-bottom: -10px; } }

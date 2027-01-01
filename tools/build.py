@@ -25,7 +25,7 @@ if RELEASE["status"] != "available":
 BADGE_WIDTH = {"en": 120, "tr": 151, "de": 120, "fr": 127}
 ASSET_VERSION = "15"
 # The studio homepage has its own version, so homepage-only changes never touch the Bitz pages.
-STUDIO_ASSET_VERSION = "s21"
+STUDIO_ASSET_VERSION = "s22"
 # The Christmas version (assets/js/xmas.js) turns itself on from 1 December to 6 January.
 XMAS_ASSET_VERSION = "x13"
 # The short game that ads open (/Bitz/play/).
